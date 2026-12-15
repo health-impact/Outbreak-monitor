@@ -1,4 +1,4 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -36,7 +36,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: var(--bg-base); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
 
-/* الترويسة الرئيسية الأنيقة */
+/* الترويسة الرئيسية */
 header {
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border);
@@ -153,9 +153,30 @@ h1 { font-size: 1.15rem; font-weight: 700; color: #fff; }
   z-index: 1000;
 }
 
-/* إزالة أي خلفية بيضاء للخريطة لضمان مظهر ليلي نقي بدون أي هالات */
-#map { flex: 1; width: 100%; min-height: 480px; background: #090e11 !important; }
-.leaflet-container { background: #090e11 !important; }
+#map { flex: 1; width: 100%; min-height: 480px; background: #0b1115 !important; }
+.leaflet-container { background: #0b1115 !important; font-family: "IBM Plex Sans Arabic", sans-serif; }
+
+/* تحويل خريطة قوقل ماب إلى الوضع الليلي التكتيكي مع الحفاظ على وضوح الأسماء والحدود العربية */
+.google-dark-tiles {
+  filter: invert(90%) hue-rotate(180deg) brightness(94%) contrast(96%);
+}
+
+/* تنسيق أداة التبديل بين أنماط خرائط قوقل */
+.leaflet-control-layers {
+  background: rgba(16, 25, 30, 0.95) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  padding: 6px 10px !important;
+  font-size: 0.8rem !important;
+}
+.leaflet-control-layers-expanded label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  cursor: pointer;
+}
 
 .map-legend {
   position: absolute;
@@ -312,7 +333,7 @@ th, td { padding: 10px 16px; border-bottom: 1px solid var(--border); text-align:
 th { background: var(--bg-card); color: var(--text-muted); font-weight: 600; }
 tr:hover { background: var(--bg-card-hover); }
 
-/* نافذة تقرير الموقف الاستراتيجي الرسمي - مستقلة تماماً بدون تبعية مؤسسية */
+/* نافذة تقرير الموقف الاستراتيجي الرسمي */
 #sitrep-modal {
   display: none;
   position: fixed;
@@ -445,6 +466,64 @@ tr:hover { background: var(--bg-card-hover); }
   }
   .sitrep-modal-controls { display: none !important; }
 }
+
+/* ===== إضافات: حالة البيانات والشفافية والمنهجية ===== */
+.status-pill.warn {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--c-yellow);
+  border-color: var(--c-yellow);
+}
+.status-pill.warn .pulse-dot {
+  background: var(--c-yellow);
+  box-shadow: 0 0 8px var(--c-yellow);
+}
+.data-banner {
+  display: none;
+  margin: 14px 24px 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid var(--c-yellow);
+  color: #fcd34d;
+}
+.data-banner.danger {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: var(--c-red);
+  color: #fca5a5;
+}
+.method-box {
+  margin: 14px 24px 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: #cbd5e1;
+}
+.method-box summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--accent);
+}
+.method-box p { margin-top: 8px; }
+.method-box ul { margin: 8px 18px 0 0; }
+.page-footer {
+  padding: 14px 24px 22px;
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.table-note {
+  padding: 10px 18px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
 </style>
 </head>
 <body>
@@ -454,7 +533,7 @@ tr:hover { background: var(--bg-card-hover); }
     <span class="brand-badge">منظومة رصد | RASAD</span>
     <div>
       <h1>الإنذار المبكر والتنبؤ بالأوبئة العابرة للحدود</h1>
-      <div class="subhead">غرفة العمليات المركزية — الاستخبارات الوبائية ومراقبة المنافذ</div>
+      <div class="subhead">غرفة العمليات المركزية — للمراقبة الوبائية للمنافذ</div>
     </div>
   </div>
   <div class="header-tools">
@@ -462,18 +541,26 @@ tr:hover { background: var(--bg-card-hover); }
       <span>📄</span>
       <span>تقرير موقف رسمي (SitRep)</span>
     </button>
-    <div class="status-pill">
+    <div class="status-pill" id="status-pill">
       <div class="pulse-dot"></div>
-      <span>الرصد الميداني نشط</span>
+      <span id="status-text">الرصد الميداني نشط</span>
     </div>
   </div>
 </header>
 
+<noscript>
+  <div style="margin:14px 24px 0; padding:10px 14px; border:1px solid #ef4444; border-radius:8px; background:rgba(239,68,68,0.1); color:#fca5a5; font-size:0.85rem;">
+    ⚠️ هذه اللوحة تحتاج إلى تفعيل جافاسكربت لعرض المؤشرات والجداول والخريطة. لا تعتمد على الصفحة بدون تفعيله.
+  </div>
+</noscript>
+
+<div class="data-banner" id="data-banner"></div>
+
 <div class="kpi-row">
   <div class="kpi-card">
     <span class="kpi-title">مؤشر الخطر العام</span>
-    <div class="kpi-value" id="kpi-national" style="color:var(--c-orange)">24.7% <span class="badge bg-green">رصد</span></div>
-    <span class="kpi-sub">أعلى تهديد قادم من الحدود الجنوبية</span>
+    <div class="kpi-value" id="kpi-national" style="color:var(--c-orange)">23.2% <span class="badge bg-green">رصد</span></div>
+    <span class="kpi-sub" id="kpi-national-sub">أعلى تهديد قادم من الحدود الجنوبية</span>
   </div>
   <div class="kpi-card">
     <span class="kpi-title">بؤر الخطر الحرج (المستوى الأحمر)</span>
@@ -486,17 +573,30 @@ tr:hover { background: var(--bg-card-hover); }
     <span class="kpi-sub" id="kpi-dominant-sub">منفذ العوينات البري — بلدية الكفرة</span>
   </div>
   <div class="kpi-card">
-    <span class="kpi-title">المصادر الدولية المتصلة</span>
-    <div class="kpi-value" style="color:var(--c-green)">100%</div>
-    <span class="kpi-sub">WHO GHO, Africa CDC, HDX, Open-Meteo</span>
+    <span class="kpi-title">حالة مصادر البيانات</span>
+    <div class="kpi-value" id="kpi-sources" style="color:var(--text-muted)">جاري التحقق</div>
+    <span class="kpi-sub" id="kpi-sources-sub">WHO GHO, Africa CDC, HDX, Open-Meteo</span>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-title">آخر تحديث للبيانات</span>
+    <div class="kpi-value" id="kpi-updated" style="font-size:1.05rem; color:var(--text-muted)">جاري التحميل</div>
+    <span class="kpi-sub" id="kpi-updated-sub">&nbsp;</span>
   </div>
 </div>
+
+<details class="method-box" id="method-box">
+  <summary>كيف يُحسب المؤشر؟ (المنهجية وحدود البيانات)</summary>
+  <!-- TODO: ضع هنا المعادلة والأوزان الفعلية، أو أضف الحقل methodology في ملف data/risk_data.json ليُعرض تلقائياً -->
+  <p>المؤشر قيمة مركّبة تُحسب آلياً بنماذج تنبؤ رياضية تعتمد على بيانات التفشي المنشورة والطقس اللحظي، ثم تُقارن بعتبات المستويات الأربعة الظاهرة في مفتاح الخريطة.</p>
+  <p>هو تقدير احتمالي للخطر وليس عدد حالات مؤكدة، ولا يعني بالضرورة وجود حالة داخل المنفذ. المنظومة أداة دعم قرار ولا تُغني عن الإبلاغ الرسمي عبر القنوات المعتمدة.</p>
+  <div id="method-dynamic"></div>
+</details>
 
 <div class="main-layout">
   <div class="map-container-box">
     <div class="map-header">
-      <div style="font-weight:600; font-size:0.9rem;">الخريطة الحرارية التفاعلية للمنافذ وبؤر العبور</div>
-      <span style="font-size:0.75rem; color:var(--text-muted);">انقر على أي منفذ لعرض بيانات التنبؤ والطقس الميداني</span>
+      <div style="font-weight:600; font-size:0.9rem;">خريطة قوقل الحرارية التفاعلية للمنافذ وبؤر العبور</div>
+      <span style="font-size:0.75rem; color:var(--text-muted);">يمكنك التبديل بين الخريطة الليلية أو القمر الصناعي من الزاوية</span>
     </div>
     <div id="map"></div>
     <div class="map-legend">
@@ -532,6 +632,14 @@ tr:hover { background: var(--bg-card-hover); }
 
     <div class="card">
       <div class="card-title">
+        <span>اتجاه المؤشر العام</span>
+        <span style="font-size:0.72rem; color:var(--text-muted); font-weight:normal;" id="trend-range"></span>
+      </div>
+      <div id="trend-box" style="font-size:0.78rem; color:var(--text-muted);">لا يوجد سجل كافٍ بعد (يتراكم يومياً).</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
         <span>أحدث بلاغ طوارئ فوري (Flash Dispatch)</span>
       </div>
       <div class="dispatch-box">
@@ -557,17 +665,24 @@ tr:hover { background: var(--bg-card-hover); }
             <th>الاسم بالإنجليزية</th>
             <th>الفئة الرسمية</th>
             <th>طبيعة الانتقال والعبور</th>
-            <th>فترة الحضانة القصوى</th>
+            <th>فترة الحضانة (تقريبية)</th>
             <th>مستوى الخطورة المرجعي</th>
           </tr>
         </thead>
         <tbody id="table-body"></tbody>
       </table>
     </div>
+    <div class="table-note">
+      القيم الواردة (فترة الحضانة، معدل الوفيات CFR) مرجعية تقريبية لأغراض الفرز الأولي، وتختلف حسب المصدر والسلالة والفئة العمرية؛ يُرجع في التأكيد إلى أدلة منظمة الصحة العالمية (WHO) ومراكز السيطرة على الأمراض (CDC) والإرشادات الوطنية.
+    </div>
   </div>
 </div>
 
-<!-- نافذة تقرير الموقف الاستراتيجي الرسمي - مستقلة تماماً بدون مؤسسات -->
+<footer class="page-footer">
+  منظومة رصد أداة دعم قرار تعتمد على نمذجة تقديرية وبيانات منشورة من مصادر خارجية، وليست بديلاً عن الإبلاغ الرسمي ولا عن التقييم الوبائي الميداني المؤكد.
+</footer>
+
+<!-- نافذة تقرير الموقف الاستراتيجي الرسمي -->
 <div id="sitrep-modal">
   <div class="sitrep-sheet">
     <div class="sitrep-modal-controls">
@@ -577,7 +692,7 @@ tr:hover { background: var(--bg-card-hover); }
 
     <div class="sitrep-official-head">
       <div class="sitrep-gov">
-        منظومة رصد المستقلة للإنذار المبكر<br>
+                منظومة رصد المستقلة للإنذار المبكر<br>
         غرفة العمليات المركزية والتحليل الوبائي<br>
         بروتوكول تقييم المخاطر العابرة للحدود
       </div>
@@ -588,6 +703,7 @@ tr:hover { background: var(--bg-card-hover); }
       <div>
         <div class="sitrep-stamp">تقرير مقيّد</div>
         <div style="font-size:0.75rem; color:#475569; margin-top:4px;" id="sitrep-date-stamp"></div>
+        <div style="font-size:0.72rem; color:#475569; margin-top:2px;" id="sitrep-ref-stamp"></div>
       </div>
     </div>
 
@@ -599,11 +715,7 @@ tr:hover { background: var(--bg-card-hover); }
     <div class="sitrep-section">
       <h3>أولاً: ملخص الموقف العام ومؤشر التهديد الحاكم</h3>
       <p style="font-size:0.85rem; line-height:1.6; color:#1e293b;">
-        بناءً على عمليات الرصد الميداني ومطابقة نماذج التنبؤ الرياضية والطقس اللحظي، يستقر مؤشر الخطر العام عند <strong><span id="rep-national-score">24.7%</span> (مستوى الرصد والتأهب الوقائي)</strong>. تم تسجيل أعلى تهديد وبائي حاكم باتجاه الحدود الجنوبية الشرقية (قطاع السودان - منفذ العوينات البري).
-      </p>
-    </div>
-
-    <div class="sitrep-section">
+        بناءً على عمليات الرصد الميداني ومطابقة نماذج التنبؤ الرياضية والطقس اللحظي، يستقر مؤشر الخطر العام عند <strong><span id="rep-national-score">23.2%</span> (<span id="rep-national-label">مستوى الرصد والتأهب الوقائي</span>)</strong>. تم تسجيل أعلى تهديد وبائي حاكم باتجاه <span id="rep-top-sector">الحدود الجنوبية الشرقية (قطاع السودان - منفذ العوينات البري)</span>.
       <h3>ثانياً: جدول تقييم قطاعات الحدود والمنافذ البرية</h3>
       <table class="sitrep-table">
         <thead>
@@ -621,14 +733,14 @@ tr:hover { background: var(--bg-card-hover); }
 
     <div class="sitrep-section">
       <h3>ثالثاً: الإجراءات والقرارات التنفيذية الموصى بها</h3>
-      <ul style="font-size:0.85rem; line-height:1.7; padding-right:20px; color:#1e293b;">
+      <ul id="sitrep-actions" style="font-size:0.85rem; line-height:1.7; padding-right:20px; color:#1e293b;">
         <li><strong>منفذ العوينات البري (الكفرة):</strong> الإبقاء على حالة الاستنفار الصحي من الدرجة الثانية وتكثيف الكشف السريري للوافدين.</li>
         <li><strong>الإمداد الميداني:</strong> تعزيز مخزون الكفرة وتازربو بأدوية الطوارئ ومحاليل التروية وكواشف الـ RDTs.</li>
         <li><strong>المنافذ الحدودية:</strong> توجيه أي حالة اشتباه مباشرة لنقاط العزل والفرز الميداني فور وصولها.</li>
       </ul>
     </div>
 
-    <div class="sitrep-signatures">
+        <div class="sitrep-signatures">
       <div>
         إعداد: وحدة الرصد والتحليل الميداني<br>
         <span style="font-weight:normal; font-size:0.8rem;">غرفة العمليات المركزية</span>
@@ -636,14 +748,19 @@ tr:hover { background: var(--bg-card-hover); }
       <div style="text-align: left;">
         اعتماد: المشرف العام على المنظومة<br>
         <span style="font-weight:normal; font-size:0.8rem;">منظومة رصد للأمن الصحي</span>
+        <div style="margin-top:22px; border-top:1px solid #94a3b8; padding-top:4px; font-weight:normal; font-size:0.72rem; color:#64748b;">التوقيع والختم (لا يُعدّ التقرير معتمداً بدونهما)</div>
       </div>
-    </div>
-  </div>
-</div>
-
-<script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch(function() {});
+    for (var i = 0; i < regs.length; i++) {
+      regs[i].unregister();
+    }
+  });
+}
+if ('caches' in window) {
+  caches.keys().then(function(names) {
+    for (var j = 0; j < names.length; j++) {
+      caches.delete(names[j]);
+    }
+  });
 }
 
 var ALL_DISEASES = [
@@ -660,343 +777,31 @@ var ALL_DISEASES = [
   {code:"IMM-11", ar:"الحصبة الألمانية", en:"Rubella", tier:"فوري (24h)", mode:"تنفسي / رذاذ", inc:"21 يوم", bench:"0.2% CFR"},
   {code:"IMM-12", ar:"داء الكلب", en:"Rabies", tier:"فوري (24h)", mode:"حيواني / عقر", inc:"90 يوم", bench:"99% CFR"},
   {code:"IMM-13", ar:"لدغة الثعبان", en:"Snake Bite", tier:"فوري (24h)", mode:"بيئي محلي", inc:"يوم واحد", bench:"2% CFR"},
-  {code:"IMM-14", ar:"لدغة العقرب", en:"Scorpion Bite", tier:"فوري (24h)", mode:"بيئي محلي", inc:"يوم واحد", bench:"0.8% CFR"},
-  {code:"IMM-15", ar:"الكزاز الوليدي", en:"Tetanus Neonatorum", tier:"فوري (24h)", mode:"رعاية ولادة غير آمنة", inc:"14 يوم", bench:"70% CFR"},
-  {code:"IMM-16", ar:"التيفوس الوبائي", en:"Epidemic Typhus", tier:"فوري (24h)", mode:"نواقل (قمل) واكتظاظ", inc:"14 يوم", bench:"15% CFR"},
-  {code:"IMM-17", ar:"الشاهوق (السعال الديكي)", en:"Whooping Cough", tier:"فوري (24h)", mode:"تنفسي / رذاذ", inc:"10 أيام", bench:"1% CFR"},
-  {code:"IMM-18", ar:"الحمى الصفراء", en:"Yellow Fever", tier:"فوري (24h)", mode:"نواقل (بعوض الزاعجة)", inc:"6 أيام", bench:"25% CFR"},
-  {code:"IMM-19", ar:"طوارئ وبائية مستجدة / جدري القردة", en:"PHEIC / Mpox / Novel", tier:"فوري (24h)", mode:"مستجد / تلامس وثيق", inc:"21 يوم", bench:"10% CFR"},
-  {code:"WKL-01", ar:"الإسهالات الحادة", en:"Acute Diarrhea", tier:"أسبوعي", mode:"مائي غذائي", inc:"3 أيام", bench:"مؤشر كوليرا"},
-  {code:"WKL-02", ar:"الزحار الأميبي", en:"Amoebiasis", tier:"أسبوعي", mode:"مائي / طفيلي", inc:"28 يوم", bench:"0.3% CFR"},
-  {code:"WKL-03", ar:"عضة الحيوان", en:"Animal Bite", tier:"أسبوعي", mode:"مؤشر استباقي للسعار", inc:"يومان", bench:"استباقي"},
-  {code:"WKL-04", ar:"الحمى المالطية (البروسيلا)", en:"Brucellosis", tier:"أسبوعي", mode:"ألبان ومواشي حدودية", inc:"60 يوم", bench:"1% CFR"},
-  {code:"WKL-05", ar:"الجديري المائي", en:"Chickenpox", tier:"أسبوعي", mode:"تنفسي / تلامس", inc:"21 يوم", bench:"0.05% CFR"},
-  {code:"WKL-06", ar:"الليشمانيا الجلدية", en:"Cutaneous Leishmaniasis", tier:"أسبوعي", mode:"نواقل (ذبابة الرمل)", inc:"180 يوم", bench:"قرحة شرقية"},
-  {code:"WKL-07", ar:"الأكياس العدارية المائية", en:"Echinococcosis", tier:"أسبوعي", mode:"طفيلي حيواني المنشأ", inc:"10 سنوات", bench:"مزمن"},
-  {code:"WKL-08", ar:"السيلان", en:"Gonococcal Infection", tier:"أسبوعي", mode:"منقول جنسياً", inc:"14 يوم", bench:"فحص سريري"},
-  {code:"WKL-09", ar:"التهاب الكبد الفيروسي أ", en:"Hepatitis A", tier:"أسبوعي", mode:"مائي غذائي في النزوح", inc:"50 يوم", bench:"0.3% CFR"},
-  {code:"WKL-10", ar:"التهاب الكبد الفيروسي ب", en:"Hepatitis B", tier:"أسبوعي", mode:"دم وسوائل الجسم", inc:"180 يوم", bench:"فحص منافذ"},
-  {code:"WKL-11", ar:"التهاب الكبد الفيروسي ج", en:"Hepatitis C", tier:"أسبوعي", mode:"دم وسوائل الجسم", inc:"180 يوم", bench:"فحص منافذ"},
-  {code:"WKL-12", ar:"متلازمة العوز المناعي (الإيدز)", en:"HIV (AIDS)", tier:"أسبوعي", mode:"دم / منقول جنسياً", inc:"10 سنوات", bench:"رصد مزمن"},
-  {code:"WKL-13", ar:"الأنفلونزا الموسمية", en:"Influenza (Seasonal)", tier:"أسبوعي", mode:"تنفسي موسمي عابر", inc:"4 أيام", bench:"0.1% CFR"},
-  {code:"WKL-14", ar:"الجذام", en:"Leprosy", tier:"أسبوعي", mode:"مخالطة لصيقة مزمنة", inc:"20 سنة", bench:"نادر وافد"},
-  {code:"WKL-15", ar:"البرداء (الملاريا)", en:"Malaria", tier:"أسبوعي", mode:"نواقل (أنوفيليس) ومناخ", inc:"30 يوم", bench:"2% CFR"},
-  {code:"WKL-16", ar:"الدرن المقاوم للأدوية (MDR-TB)", en:"MDR-TB", tier:"أسبوعي", mode:"تنفسي عالي الخطورة", inc:"180 يوم", bench:"15% CFR"},
-  {code:"WKL-17", ar:"النكاف", en:"Mumps", tier:"أسبوعي", mode:"تنفسي / رذاذ", inc:"25 يوم", bench:"0.05% CFR"},
-  {code:"WKL-18", ar:"الكزاز غير الوليدي", en:"Other Tetanus", tier:"أسبوعي", mode:"جروح وتلوث ترابي", inc:"21 يوم", bench:"20% CFR"},
-  {code:"WKL-19", ar:"الدرن الرئوي (السل)", en:"Pulmonary Tuberculosis", tier:"أسبوعي", mode:"تنفسي / نزوح سكاني", inc:"180 يوم", bench:"5% CFR"},
-  {code:"WKL-20", ar:"حمى الريكتسيا", en:"Rickettsioses", tier:"أسبوعي", mode:"نواقل (قراد وبراغيث)", inc:"14 يوم", bench:"2.5% CFR"},
-  {code:"WKL-21", ar:"البلهارسيا", en:"Schistosomiasis", tier:"أسبوعي", mode:"مائي / قواقع عذبة", inc:"60 يوم", bench:"طفيلي"},
-  {code:"WKL-22", ar:"الزهري", en:"Syphilis", tier:"أسبوعي", mode:"منقول جنسياً", inc:"90 يوم", bench:"فحص وقائي"},
-  {code:"WKL-23", ar:"الدرن خارج الرئة", en:"Extra-Pulmonary TB", tier:"أسبوعي", mode:"انتشار داخلي غير معدي", inc:"سنة", bench:"5% CFR"},
-  {code:"WKL-24", ar:"التيفويد والباراتيفويد", en:"Typhoid & Paratyphoid", tier:"أسبوعي", mode:"مائي غذائي ملوث", inc:"30 يوم", bench:"1.5% CFR"},
-  {code:"WKL-25", ar:"التهاب كبدي غير محدد (E)", en:"Hepatitis Unspecified (E)", tier:"أسبوعي", mode:"مائي وبائي بمخيمات النزوح", inc:"60 يوم", bench:"4% CFR"},
-  {code:"WKL-26", ar:"الليشمانيا الحشوية (الكالازار)", en:"Visceral Leishmaniasis", tier:"أسبوعي", mode:"نواقل (ذبابة الرمل) فتاك", inc:"240 يوم", bench:"10% CFR"},
-  {code:"WKL-27", ar:"الفيروس التنفسي المخلوي (RSV)", en:"Respiratory Syncytial Virus", tier:"أسبوعي", mode:"تنفسي رذاذي أطفال", inc:"8 أيام", bench:"0.2% CFR"},
-  {code:"WKL-28", ar:"التهاب الدماغ (غرب النيل)", en:"Encephalitis / West Nile", tier:"أسبوعي", mode:"نواقل بعوض وطيور", inc:"14 يوم", bench:"8% CFR"},
-  {code:"WKL-29", ar:"كوفيد-19", en:"COVID-19", tier:"أسبوعي", mode:"تنفسي سريع الانتشار", inc:"14 يوم", bench:"1% CFR"}
-];
-
-// تهيئة الخريطة الليلية باستخدام خادم CartoDB Dark Matter لضمان خلو الخريطة من أي بقع أو هالات بيضاء
-var map = L.map('map', { zoomControl: false }).setView([27.2, 17.5], 5.4);
-L.control.zoom({ position: 'topleft' }).addTo(map);
-
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-  attribution: 'Rasad EWS &copy; CARTO',
-  subdomains: 'abcd',
-  maxZoom: 16
-}).addTo(map);
-
-var heatLayer = null;
-var markersGroup = L.layerGroup().addTo(map);
-var currentGlobalData = null;
-
-function renderDiseasesTable(data) {
-  var tbody = document.getElementById('table-body');
-  if (!tbody) return;
-  tbody.innerHTML = '';
-  data.forEach(function(d) {
-    var tr = document.createElement('tr');
-    tr.innerHTML = 
-      '<td><strong>' + d.code + '</strong></td>' +
-      '<td>' + d.ar + '</td>' +
-      '<td style="color:var(--text-muted)">' + d.en + '</td>' +
-      '<td><span style="font-size:0.8rem; color:' + (d.tier.indexOf('فوري') !== -1 ? 'var(--c-red)' : 'var(--c-yellow)') + '; font-weight:600;">' + d.tier + '</span></td>' +
-      '<td>' + d.mode + '</td>' +
-      '<td>' + d.inc + '</td>' +
-      '<td><span style="font-size:0.8rem; color:var(--text-muted);">' + d.bench + '</span></td>';
-    tbody.appendChild(tr);
-  });
-}
-
-function filterTable() {
-  var q = document.getElementById('search-disease').value.toLowerCase().trim();
-  var filtered = ALL_DISEASES.filter(function(d) { 
-    return d.ar.indexOf(q) !== -1 || d.en.toLowerCase().indexOf(q) !== -1 || d.code.toLowerCase().indexOf(q) !== -1 || d.mode.indexOf(q) !== -1;
-  });
-  renderDiseasesTable(filtered);
-}
-
-function copyDispatch() {
-  var text = document.getElementById('flash-text').innerText;
-  navigator.clipboard.writeText(text).then(function() {
-    alert("تم نسخ نص البلاغ بنجاح للتعميم الميداني!");
-  });
-}
-
-function updateSOPMatrix(level, topSector) {
-  var badgeEl = document.getElementById('sop-active-level');
-  var itemsEl = document.getElementById('sop-items');
-  if (!badgeEl || !itemsEl) return;
-  
-  var topPortName = topSector.ports.split('—')[0].trim();
-  var topMuni = Array.isArray(topSector.municipalities) ? topSector.municipalities.join('، ') : topSector.municipalities;
-
-  var protocols = {
-    green: {
-      label: "رصد روتيني (0% - 24%)",
-      cssClass: "bg-green",
-      actions: [
-        "مواصلة الرصد الوبائي الروتيني وتسجيل القادمين عبر المنافذ الحدودية.",
-        "التحقق الدوري من كفاءة خطوط الاتصال وأجهزة التفتيش الصحي.",
-        "تحديث ومطابقة سجلات تدفق المسافرين والوافدين بالمنافذ."
-      ]
-    },
-    yellow: {
-      label: "تنبيه مبكر (25% - 49%)",
-      cssClass: "bg-yellow",
-      actions: [
-        "إخطار فوري لمكتب الرقابة الميداني في (" + topPortName + ") برفع اليقظة.",
-        "تفعيل الفحص السريري العشوائي للمسافرين القادمين عبر " + topSector.name + ".",
-        "مراجعة المخزون الاستراتيجي لأدوية الطوارئ وكواشف الفحص بمستشفيات (" + topMuni + ").",
-        "إلزام وسائل النقل وسائقي الشاحنات بالتبليغ الفوري عن أي حالات مشتبهة قبل عبور البوابات."
-      ]
-    },
-    orange: {
-      label: "تأهب مرتفع (50% - 74%)",
-      cssClass: "bg-orange",
-      actions: [
-        "تطبيق الفحص الحراري الإجباري 100% لكافة العابرين بمنفذ (" + topPortName + ").",
-        "تفعيل وتشغيل غرف العزل المؤقت والفرز الميداني داخل المنفذ الحدودي.",
-        "رفع درجة الجاهزية القصوى لأقسام الإسعاف في مستشفيات بلديات (" + topMuni + ").",
-        "إرسال عينات مخبرية عاجلة للمختبرات المرجعية لأي متلازمة وبائية مطابقة."
-      ]
-    },
-    red: {
-      label: "طوارئ قصوى (75% - 100%)",
-      cssClass: "bg-red",
-      actions: [
-        "إعلان حالة الطوارئ الصحية ونشر فرق الاستجابة السريعة (RRT) فوراً بالمنفذ.",
-        "تنسيق إجراءات الحجر الميداني عند بوابات الدخول لضبط التدفق البشري.",
-        "إطلاق الجسر الطبي الإمدادي العاجل لتزويد المراكز الميدانية بحصص الإسناد الدوائي واللقاحات.",
-        "انعقاد غرفة الطوارئ وإصدار بلاغات الموقف كل 6 ساعات."
-      ]
-    }
-  };
-
-  var p = protocols[level] || protocols.yellow;
-  badgeEl.className = "badge " + p.cssClass;
-  badgeEl.textContent = p.label;
-  
-  itemsEl.innerHTML = p.actions.map(function(act) { 
-    return '<li class="sop-item">' + act + '</li>'; 
-  }).join('');
-}
-
-function openSitRepModal() {
-  if (!currentGlobalData) return;
-  
-  var d = new Date();
-  document.getElementById('sitrep-date-stamp').textContent = 'التاريخ: ' + d.toLocaleDateString('ar-LY') + ' — ' + d.toLocaleTimeString('ar-LY');
-  document.getElementById('rep-national-score').textContent = currentGlobalData.national_score + '%';
-  
-  var tbody = document.getElementById('sitrep-table-body');
-  tbody.innerHTML = '';
-  currentGlobalData.sectors.forEach(function(s) {
-    var tr = document.createElement('tr');
-    var lvlColor = s.level === 'red' ? '#dc2626' : (s.level === 'orange' ? '#ea580c' : (s.level === 'yellow' ? '#ca8a04' : '#16a34a'));
-    var lvlName = s.level === 'red' ? 'طوارئ قصوى' : (s.level === 'orange' ? 'تأهب مرتفع' : (s.level === 'yellow' ? 'تنبيه مبكر' : 'رصد روتيني'));
-    tr.innerHTML = 
-      '<td><strong>' + s.name + '</strong></td>' +
-      '<td>' + s.ports + '</td>' +
-      '<td>' + s.threat + '</td>' +
-      '<td><strong>' + s.score + '%</strong></td>' +
-      '<td><span style="font-weight:700; color:' + lvlColor + '">' + lvlName + '</span></td>';
-    tbody.appendChild(tr);
-  });
-
-  document.getElementById('sitrep-modal').style.display = 'flex';
-}
-
-function closeSitRepModal() {
-  document.getElementById('sitrep-modal').style.display = 'none';
-}
-
-function applyData(data) {
-  currentGlobalData = data;
-
-  if (data.flash_report) {
-    document.getElementById('flash-text').textContent = data.flash_report;
-  }
-  
-  if (data.national_score !== undefined) {
-    var kpi = document.getElementById('kpi-national');
-    var badgeClass = data.national_score >= 50 ? 'bg-orange' : 'bg-green';
-    var badgeLabel = data.national_score >= 75 ? 'طوارئ' : (data.national_score >= 50 ? 'تأهب' : 'رصد');
-    kpi.innerHTML = data.national_score + '% <span class="badge ' + badgeClass + '">' + badgeLabel + '</span>';
-  }
-
-  // تحديث كرت الخطر الحرج
-  var redSectors = data.sectors.filter(function(s) { return s.level === 'red'; });
-  var criticalEl = document.getElementById('kpi-critical');
-  var criticalSub = document.getElementById('kpi-critical-sub');
-
-  if (criticalEl && criticalSub) {
-    if (redSectors.length > 0) {
-      criticalEl.style.color = 'var(--c-red)';
-      var sectorNames = redSectors.map(function(s) { return s.name.split(' ')[1] || s.name; }).join('، ');
-      criticalEl.innerHTML = String(redSectors.length).padStart(2, '0') + ' <span style="font-size:0.85rem; font-weight:normal">قطاع (' + sectorNames + ')</span>';
-      criticalSub.textContent = 'المنافذ: ' + redSectors.map(function(s) { return s.ports; }).join(' — ');
-    } else {
-      criticalEl.style.color = 'var(--c-green)';
-      criticalEl.innerHTML = '00 <span style="font-size:0.85rem; font-weight:normal">لا توجد بؤر حرجة</span>';
-      criticalSub.textContent = 'كافة القطاعات تحت عتبة الطوارئ القصوى';
-    }
-  }
-
-  // تحديث كرت القطاع الحاكم ومصفوفة SOPs
-  var topSector = data.sectors[0];
-  var dominantEl = document.getElementById('kpi-dominant');
-  var dominantSub = document.getElementById('kpi-dominant-sub');
-  if (topSector && dominantEl) {
-    var colorMapVar = { red: 'var(--c-red)', orange: 'var(--c-orange)', yellow: 'var(--c-yellow)', green: 'var(--c-green)' };
-    dominantEl.style.color = colorMapVar[topSector.level] || 'var(--accent)';
-    var shortName = topSector.name.split(' ')[1] || topSector.name;
-    dominantEl.innerHTML = shortName + ' <span style="font-size:0.85rem; font-weight:normal">(' + topSector.score + '%)</span>';
-    dominantSub.textContent = topSector.ports.split('—')[0] + ' — التهديد: ' + topSector.threat.split(' ')[0];
-    updateSOPMatrix(topSector.level, topSector);
-  }
-
-  // تحديث القائمة الجانبية وتوليد الخريطة الحرارية التفاعلية الحقيقية
-  var sectorContainer = document.getElementById('sectors-list');
-  sectorContainer.innerHTML = '';
-  markersGroup.clearLayers();
-  
-  var heatPoints = [];
-  var colorMapHex = { red: '#ef4444', orange: '#f97316', yellow: '#f59e0b', green: '#10b981' };
-
-  data.sectors.forEach(function(sec) {
-    var baseIntensity = Math.max(0.2, sec.score / 100.0);
-    var lat = sec.coords[0];
-    var lng = sec.coords[1];
-
-    // نشر سحابة حرارية واقعية تحيط بالمنفذ ومسار العبور الحدودي
-    heatPoints.push([lat, lng, baseIntensity]);
-    heatPoints.push([lat + 0.35, lng + 0.25, baseIntensity * 0.85]);
-    heatPoints.push([lat - 0.35, lng - 0.25, baseIntensity * 0.85]);
-    heatPoints.push([lat + 0.25, lng - 0.35, baseIntensity * 0.75]);
-    heatPoints.push([lat - 0.25, lng + 0.35, baseIntensity * 0.75]);
-    heatPoints.push([lat, lng + 0.5, baseIntensity * 0.7]);
-    heatPoints.push([lat, lng - 0.5, baseIntensity * 0.7]);
-
-    // هالة إشعاعية تكتيكية شفافة بلون الخطر المحسوب (بدون أي لون أبيض نهائياً)
-    L.circleMarker(sec.coords, {
-      radius: 20,
-      fillColor: colorMapHex[sec.level] || '#00b4d8',
-      color: colorMapHex[sec.level] || '#00b4d8',
-      weight: 1,
-      opacity: 0.4,
-      fillOpacity: 0.15
-    }).addTo(markersGroup);
-
-    // النواة التكتيكية للمنفذ الحدودي
-    var marker = L.circleMarker(sec.coords, {
-      radius: 6,
-      fillColor: colorMapHex[sec.level] || '#00b4d8',
-      color: colorMapHex[sec.level] || '#00b4d8',
-      weight: 2,
-      opacity: 1,
-      fillOpacity: 0.95
-    }).addTo(markersGroup);
-
-    var popupContent = 
-      '<div style="direction:rtl; text-align:right; font-family:sans-serif; font-size:13px; color:#111;">' +
-        '<b style="font-size:14px; color:' + colorMapHex[sec.level] + '">' + sec.name + '</b><br>' +
-        '<b>المنفذ المستهدف:</b> ' + sec.ports + '<br>' +
-        '<b>البلديات المهددة:</b> ' + (Array.isArray(sec.municipalities) ? sec.municipalities.join('، ') : sec.municipalities) + '<br>' +
-        '<b>التهديد الحاكم:</b> ' + sec.threat + '<br>' +
-        '<b>مؤشر التهديد:</b> <b>' + sec.score + '%</b>' +
-      '</div>';
-    marker.bindPopup(popupContent);
-
-    var item = document.createElement('div');
-    item.className = 'sector-item';
-    item.onclick = function() { map.flyTo(sec.coords, 8, { duration: 1.2 }); };
-    item.innerHTML = 
-      '<div>' +
-        '<div class="sector-name">' + sec.name + '</div>' +
-        '<div class="sector-ports">' + sec.ports + '</div>' +
-        '<div style="font-size:0.75rem; color:' + (sec.level === 'red' ? 'var(--c-red)' : 'var(--accent)') + '; margin-top:2px;">التهديد: ' + sec.threat + '</div>' +
-      '</div>' +
-      '<span class="badge bg-' + sec.level + '">' + sec.score + '%</span>';
-    sectorContainer.appendChild(item);
-  });
-
-  // رسم طبقة التأثير الحراري التوهجي (Epidemiological Heatmap Glow)
-  if (heatLayer) {
-    map.removeLayer(heatLayer);
-  }
-  heatLayer = L.heatLayer(heatPoints, {
-    radius: 65,
-    blur: 35,
-    maxZoom: 9,
-    max: 0.65,
-    minOpacity: 0.35,
-    gradient: {
-      0.15: '#00b4d8',
-      0.30: '#10b981',
-      0.50: '#f59e0b',
-      0.70: '#f97316',
-      0.88: '#ef4444'
-    }
-  }).addTo(map);
-
-  map.invalidateSize();
-}
-
-async function initDashboard() {
-  renderDiseasesTable(ALL_DISEASES);
-  setTimeout(function() { map.invalidateSize(); }, 350);
-  
-  var fallback = {
-    national_score: 24.7,
-    flash_report: "🚨 بلاغ استخباري عاجل لغرفة العمليات المركزية:\nالمرض الحاكم: الهيضة (الكوليرا) IMM-03\nالقطاع: قطاع السودان (الجنوب الشرقي)\nالمنافذ: منفذ العوينات البري — مطار الكفرة\nالبلديات المهددة: الكفرة، تازربو، ربيانة\nالمؤشر المحسوب: 42.0% (مستوى التنبيه المبكر)\nالطقس الميداني: 26.6°C، رطوبة 23%\nالتوجيه الميداني: تفعيل بروتوكول التدخل الأصفر بالمنافذ الجنوبية ومراجعة مخزون محاليل Ringer Lactate فوراً بمستشفى الكفرة العام.",
-    sectors: [
-      { id: "SD", name: "قطاع السودان (الجنوب الشرقي)", ports: "منفذ العوينات البري — مطار الكفرة", municipalities: ["الكفرة"], threat: "الهيضة (الكوليرا) IMM-03", score: 42.0, level: "yellow", coords: [24.18, 23.30] },
-      { id: "TD", name: "قطاع تشاد (الجنوب)", ports: "منفذ التوم البري — القطرون", municipalities: ["مرزق", "القطرون"], threat: "البرداء (الملاريا) WKL-15", score: 28.5, level: "yellow", coords: [24.93, 14.64] },
-      { id: "NE", name: "قطاع النيجر (الجنوب الغربي)", ports: "منفذ تومو الحدودي — غات", municipalities: ["غات"], threat: "الالتهاب السحائي IMM-07", score: 21.0, level: "green", coords: [24.96, 10.18] },
-      { id: "TN", name: "قطاع تونس (الشمال الغربي)", ports: "منفذ رأس جدير — منفذ وازن", municipalities: ["زوارة", "نالوت"], threat: "الحصبة IMM-06", score: 18.2, level: "green", coords: [33.15, 11.57] },
-      { id: "EG", name: "قطاع مصر (الشرق)", ports: "منفذ امساعد البري — طبرق", municipalities: ["امساعد", "طبرق"], threat: "الأنفلونزا WKL-13", score: 14.5, level: "green", coords: [31.58, 25.05] },
-      { id: "DZ", name: "قطاع الجزائر (الغرب)", ports: "منفذ غدامس البري — الدبداب", municipalities: ["غدامس"], threat: "الحميات النزفية IMM-09", score: 11.0, level: "green", coords: [30.13, 9.50] }
-    ]
-  };
+  var timer = controller ? setTimeout(function() { controller.abort(); }, 8000) : null;
 
   try {
-    var res = await fetch('data/risk_data.json?' + Date.now());
+    var res = await fetch('data/risk_data.json?' + Date.now(), controller ? { signal: controller.signal } : undefined);
+    if (timer) clearTimeout(timer);
     if (res.ok) {
       var data = await res.json();
-      applyData(data);
-      return;
+      if (data && Array.isArray(data.sectors) && data.sectors.length) {
+        applyData(data, true, '');
+        return;
+      }
+      failReason = 'ملف البيانات غير مكتمل';
+    } else {
+      failReason = 'استجابة الخادم: ' + res.status;
     }
   } catch (e) {
+    if (timer) clearTimeout(timer);
+    failReason = (e && e.name === 'AbortError') ? 'انتهت مهلة الاتصال' : 'تعذّر الاتصال بملف البيانات أو قراءته';
     console.log("استخدام البيانات الاحتياطية الميدانية");
   }
 
-  applyData(fallback);
+  applyData(fallback, false, failReason);
 }
 
 initDashboard();
 </script>
 </body>
-</html>
-
+    </html>
