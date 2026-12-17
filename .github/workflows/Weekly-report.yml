@@ -1,0 +1,55 @@
+name: Weekly PDF Report
+
+on:
+  schedule:
+    - cron: '0 6 * * 0'   # كل أحد 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: weekly-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install fonts and PDF tools
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y fonts-noto-core fonts-dejavu-core wkhtmltopdf
+
+      - name: Generate weekly report
+        run: python -m ews.report
+
+      - name: Commit & Push report
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "Rasad EWS Bot"
+          git add reports/
+          if git diff --staged --quiet; then
+            echo "لا توجد تغييرات للدفع"
+            exit 0
+          fi
+          git commit -m "chore: weekly PDF report"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push
+
+      - name: Trigger GitHub Pages build
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "تعذّر طلب بناء Pages (غير حرج)"
