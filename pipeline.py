@@ -123,6 +123,78 @@ def fetch_don(limit=100):
     return out
 
 
+ECDC_URL = "https://www.ecdc.europa.eu/en/public-health-events/2006-EIP-00031"
+_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+          "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12}
+ECDC_RX = re.compile(
+    r"(?<![A-Za-z])(?<!South )(?P<country>Sudan|Chad|Niger|Egypt|Tunisia|Algeria|Libya)\s*:\s*"
+    r"Since (?P<since>\d{1,2} [A-Za-z]+ \d{4}) and as of (?P<asof>\d{1,2} [A-Za-z]+ \d{4}),\s*"
+    r"(?P<cases>\d[\d ]*) new cases?"
+    r"(?:,\s*including (?P<deaths>[A-Za-z0-9 ]+?) new deaths?)?"
+)
+
+
+def http_get_text(url, attempts=3):
+    last = None
+    for i in range(attempts):
+        try:
+            r = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
+            r.raise_for_status()
+            return r.text
+        except Exception as e:  # noqa: BLE001
+            last = e
+            if i < attempts - 1:
+                time.sleep(2 * (i + 1))
+    raise last
+
+
+def _num(s):
+    s = (s or "").strip().lower()
+    if not s:
+        return None
+    if s in _WORDS:
+        return _WORDS[s]
+    s = s.replace(" ", "")
+    return int(s) if s.isdigit() else None
+
+
+def parse_ecdc(html_text):
+    """يستخرج أرقام الدول المراقبة من صفحة ECDC الشهرية للكوليرا."""
+    import html as htmllib
+    t = re.sub(r"(?is)<(script|style).*?</\1>", " ", html_text)
+    t = re.sub(r"<[^>]+>", " ", t)
+    t = htmllib.unescape(t)
+    t = re.sub(r"[\u00a0\u202f\u2009]", " ", t)
+    t = re.sub(r"\s+", " ", t)
+    out = {}
+    for m in ECDC_RX.finditer(t):
+        try:
+            since = datetime.strptime(m.group("since"), "%d %B %Y").replace(tzinfo=timezone.utc)
+            asof = datetime.strptime(m.group("asof"), "%d %B %Y").replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        cases = _num(m.group("cases"))
+        if cases is None:
+            continue
+        days = max(1, (asof - since).days)
+        out[m.group("country")] = {
+            "cases": cases,
+            "deaths": _num(m.group("deaths")),
+            "since": since.date().isoformat(),
+            "as_of": asof.date().isoformat(),
+            "days": days,
+            "cases_14d_eq": int(round(cases * 14 / days)),
+            "age_days": (NOW - asof).days,
+        }
+    if not re.search(r"cholera", t, re.I):
+        raise ValueError("الصفحة المُحمَّلة لا تبدو صفحة الكوليرا المتوقعة")
+    return out
+
+
+def fetch_ecdc_cholera():
+    return parse_ecdc(http_get_text(ECDC_URL))
+
+
 # ---------------------------------------------------------------- الحساب
 def climate_suitability(kind, w):
     if not w:
@@ -214,8 +286,16 @@ def build():
         don_err = f"{type(e).__name__}: {e}"
         print(f"تحذير: فشل WHO DON — {don_err}", file=sys.stderr)
 
+    ecdc, ecdc_err = None, None
+    try:
+        ecdc = fetch_ecdc_cholera()
+    except Exception as e:  # noqa: BLE001
+        ecdc_err = f"{type(e).__name__}: {e}"
+        print(f"تحذير: فشل ECDC — {ecdc_err}", file=sys.stderr)
+
     weather_ok, weather_fail = 0, 0
     manual_fresh = 0
+    ecdc_used = 0
     sectors = []
 
     for s in cfg["sectors"]:
@@ -229,18 +309,31 @@ def build():
             weather_fail += 1
             print(f"تحذير: فشل الطقس ({s['id']}) — {type(e).__name__}: {e}", file=sys.stderr)
 
-        # النشاط الوبائي
+        # النشاط الوبائي (الأولوية: يدوي حديث ثم ECDC ثم WHO DON)
         m = manual_entry(manual, s["id"], cfg["manual_stale_days"])
         case_act = 0.0
         if m and m["fresh"]:
             case_act = clamp(math.log1p(m["cases"]) / math.log1p(dis["cases_ref"]))
             manual_fresh += 1
+
+        e = None
+        if ecdc and s["threat_code"] in cfg.get("ecdc_codes", []):
+            e = ecdc.get(s.get("ecdc_name", ""))
+            if e and e["age_days"] > cfg.get("ecdc_stale_days", 60):
+                e = None
+        ecdc_act = 0.0
+        if e:
+            ecdc_act = clamp(math.log1p(e["cases_14d_eq"]) / math.log1p(dis["cases_ref"]))
+            ecdc_used += 1
+
         d_sig, d_matches = don_signal(
             don_items, s["country_regex"], dis["keywords"], cfg["don_hot_days"], cfg["don_warm_days"]
         )
-        activity = max(case_act, d_sig)
+        activity = max(case_act, ecdc_act, d_sig)
         if m and m["fresh"]:
             confidence, evidence = "high", "manual"
+        elif e:
+            confidence, evidence = "medium", "ecdc"
         elif d_sig > 0:
             confidence, evidence = "medium", "who_don"
         else:
@@ -266,9 +359,10 @@ def build():
             "coords": s["coords"],
             "weather": w,
             "epi": {
-                "cases_14d": int(m["cases"]) if m else None,
-                "cfr_percent": m["cfr"] if m else None,
-                "as_of": m["as_of"] if m else None,
+                "cases_14d": int(m["cases"]) if m else (e["cases_14d_eq"] if e else None),
+                "cfr_percent": m["cfr"] if m else (round(100 * e["deaths"] / e["cases"], 1) if e and e["deaths"] is not None and e["cases"] else None),
+                "as_of": m["as_of"] if m else (e["as_of"] if e else None),
+                "window": ({"cases": e["cases"], "deaths": e["deaths"], "since": e["since"], "as_of": e["as_of"]} if e else None),
                 "climate_suitability": round(clim, 2),
                 "activity": round(activity, 2),
                 "severity": sev,
@@ -279,7 +373,7 @@ def build():
         })
 
     # لا نكتب ملفاً بلا أي مصدر يعمل
-    if weather_ok == 0 and don_items is None and manual_fresh == 0:
+    if weather_ok == 0 and don_items is None and ecdc is None and manual_fresh == 0:
         print("::error::فشلت كل المصادر ولا توجد بيانات يدوية حديثة — لن يُكتب ملف جديد", file=sys.stderr)
         sys.exit(1)
 
@@ -306,6 +400,8 @@ def build():
          "note": f"{weather_ok}/{weather_ok + weather_fail} قطاعات"},
         {"name": "WHO DON", "status": "ok" if don_items is not None else "error", "last_sync": stamp(),
          "note": don_err or f"{len(don_items)} إشعاراً"},
+        {"name": "ECDC (كوليرا)", "status": "ok" if ecdc is not None else "error", "last_sync": stamp(),
+         "note": ecdc_err or f"{ecdc_used} قطاعات بأرقام حديثة"},
         {"name": "إدخال يدوي", "status": "ok" if manual_fresh else "error", "last_sync": stamp(),
          "note": f"{manual_fresh} قطاعات بأرقام حديثة"},
     ]
@@ -317,6 +413,8 @@ def build():
         "النشاط الوبائي: من أرقام الحالات المدخلة يدوياً (إن كانت أحدث من %d يوماً)، أو من إشعارات WHO DON عن الدولة والمرض "
         "(%d يوماً = 0.8، %d يوماً = 0.4)، والأعلى منهما. غياب الإشعارات لا يعني غياب الخطر، ويُعلَّم القطاع بلا بيانات."
         % (cfg["manual_stale_days"], cfg["don_hot_days"], cfg["don_warm_days"]),
+        "أرقام الكوليرا من التحديث الشهري لـ ECDC (تُحوَّل إلى معدل 14 يوماً، وتُهمل إن كانت أقدم من %d يوماً)."
+        % cfg.get("ecdc_stale_days", 60),
         "الطقس من Open-Meteo. جداول الشدة وحركة العبور مبدئية وقيد المعايرة.",
         "المستويات: أقل من %d رصد روتيني، %d–%d تنبيه مبكر، %d–%d تأهب مرتفع، %d فأكثر طوارئ قصوى."
         % (th["yellow"], th["yellow"], th["orange"] - 1, th["orange"], th["red"] - 1, th["red"]),
