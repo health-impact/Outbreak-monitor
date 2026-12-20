@@ -1,0 +1,127 @@
+name: Sync Outbreak & Risk Data
+
+on:
+  schedule:
+    - cron: '5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+# يمنع تشغيلين متزامنين يتعارضان عند الدفع
+concurrency:
+  group: sync-risk-data
+  cancel-in-progress: false
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          else
+            pip install pyyaml requests
+          fi
+
+      - name: Run Risk Engine
+        run: |
+          set -e
+          if [ -f "ews/pipeline.py" ]; then
+            python -m ews.pipeline
+          elif [ -f "pipeline.py" ]; then
+            python pipeline.py
+          else
+            echo "::error::لم يُعثر على ews/pipeline.py ولا pipeline.py — لا يوجد محرك لتوليد البيانات"
+            exit 1
+          fi
+          mkdir -p data
+          if [ -f "risk_data.json" ]; then
+            cp risk_data.json data/risk_data.json
+          fi
+
+      - name: Validate & normalize output
+        run: |
+          python - <<'PY'
+          import json, sys, datetime
+
+          path = "data/risk_data.json"
+          try:
+              with open(path, encoding="utf-8") as f:
+                  d = json.load(f)
+          except Exception as e:
+              print(f"::error::{path} غير موجود أو ليس JSON صالحاً: {e}")
+              sys.exit(1)
+
+          if not d.get("sectors"):
+              print("::error::الملف لا يحتوي على قطاعات (sectors)")
+              sys.exit(1)
+
+          if d.get("national_score") is None:
+              print("::error::الحقل national_score مفقود")
+              sys.exit(1)
+
+          ts = d.get("updated_at")
+          if not ts:
+              print("::error::الحقل updated_at مفقود")
+              sys.exit(1)
+          t = datetime.datetime.fromisoformat(ts.replace("Z", "+00:00"))
+          if t.tzinfo is None:
+              t = t.replace(tzinfo=datetime.timezone.utc)
+          age_h = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 3600
+          print(f"updated_at={ts}  age_hours={age_h:.1f}")
+          if age_h > 12:
+              print(f"::error::البيانات قديمة ({age_h:.0f} ساعة) — المحرك لم يحدّث الملف")
+              sys.exit(1)
+
+          # ترتيب القطاعات تنازلياً حسب المؤشر
+          d["sectors"].sort(key=lambda s: -float(s.get("score", 0)))
+          with open(path, "w", encoding="utf-8") as f:
+              json.dump(d, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          PY
+
+      - name: Send alerts (Telegram / Email)
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python -m ews.alerts
+
+      - name: Commit & Push updated data
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "Rasad EWS Bot"
+          git add data/
+          if git diff --staged --quiet; then
+            echo "لا توجد تغييرات للدفع"
+            exit 0
+          fi
+          git commit -m "chore: update epidemiological risk data"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push
+
+      - name: Trigger GitHub Pages build
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "تعذّر طلب بناء Pages (غير حرج)"
