@@ -1,0 +1,195 @@
+{
+  "thresholds": {
+    "yellow": 25,
+    "orange": 50,
+    "red": 75
+  },
+  "weights": {
+    "severity": 0.45,
+    "climate": 0.2,
+    "mobility": 0.35
+  },
+  "manual_stale_days": 30,
+  "don_hot_days": 60,
+  "don_warm_days": 180,
+  "diseases": {
+    "IMM-03": {
+      "name": "الهيضة (الكوليرا)",
+      "keywords": [
+        "cholera"
+      ],
+      "severity": 0.7,
+      "climate": "waterborne",
+      "cases_ref": 5000
+    },
+    "WKL-15": {
+      "name": "البرداء (الملاريا)",
+      "keywords": [
+        "malaria"
+      ],
+      "severity": 0.4,
+      "climate": "vector",
+      "cases_ref": 20000
+    },
+    "IMM-07": {
+      "name": "الالتهاب السحائي الوبائي",
+      "keywords": [
+        "meningitis",
+        "meningococcal"
+      ],
+      "severity": 0.8,
+      "climate": "dry",
+      "cases_ref": 1000
+    },
+    "IMM-06": {
+      "name": "الحصبة",
+      "keywords": [
+        "measles"
+      ],
+      "severity": 0.5,
+      "climate": "default",
+      "cases_ref": 2000
+    },
+    "WKL-13": {
+      "name": "الأنفلونزا الموسمية",
+      "keywords": [
+        "influenza"
+      ],
+      "severity": 0.2,
+      "climate": "cool",
+      "cases_ref": 5000
+    },
+    "IMM-09": {
+      "name": "الحميات النزفية الفيروسية",
+      "keywords": [
+        "hemorrhagic",
+        "ebola",
+        "marburg",
+        "lassa",
+        "crimean",
+        "rift valley"
+      ],
+      "severity": 1.0,
+      "climate": "default",
+      "cases_ref": 100
+    }
+  },
+  "sectors": [
+    {
+      "id": "SD",
+      "name": "قطاع السودان (الجنوب الشرقي)",
+      "country_regex": "(?<!South )\\bSudan\\b",
+      "ports": "منفذ العوينات البري — مطار الكفرة",
+      "municipalities": [
+        "الكفرة",
+        "تازربو",
+        "ربيانة"
+      ],
+      "threat_code": "IMM-03",
+      "coords": [
+        24.18,
+        23.3
+      ],
+      "mobility": 0.5,
+      "ecdc_name": "Sudan"
+    },
+    {
+      "id": "TD",
+      "name": "قطاع تشاد (الجنوب)",
+      "country_regex": "\\bChad\\b",
+      "ports": "المنفذ الحدودي مع تشاد — القطرون",
+      "municipalities": [
+        "مرزق",
+        "القطرون",
+        "سبها"
+      ],
+      "threat_code": "WKL-15",
+      "coords": [
+        24.93,
+        14.64
+      ],
+      "mobility": 0.5,
+      "ecdc_name": "Chad"
+    },
+    {
+      "id": "NE",
+      "name": "قطاع النيجر (الجنوب الغربي)",
+      "country_regex": "\\bNiger\\b",
+      "ports": "منفذ التوم الحدودي — غات",
+      "municipalities": [
+        "غات",
+        "أوباري"
+      ],
+      "threat_code": "IMM-07",
+      "coords": [
+        24.96,
+        10.18
+      ],
+      "mobility": 0.5,
+      "ecdc_name": "Niger"
+    },
+    {
+      "id": "TN",
+      "name": "قطاع تونس (الشمال الغربي)",
+      "country_regex": "\\bTunisia\\b",
+      "ports": "منفذ رأس جدير — منفذ وازن",
+      "municipalities": [
+        "زوارة",
+        "نالوت"
+      ],
+      "threat_code": "IMM-06",
+      "coords": [
+        33.15,
+        11.57
+      ],
+      "mobility": 0.5,
+      "ecdc_name": "Tunisia"
+    },
+    {
+      "id": "EG",
+      "name": "قطاع مصر (الشرق)",
+      "country_regex": "\\bEgypt\\b",
+      "ports": "منفذ امساعد البري — ميناء طبرق",
+      "municipalities": [
+        "امساعد",
+        "طبرق",
+        "الجغبوب"
+      ],
+      "threat_code": "WKL-13",
+      "coords": [
+        31.58,
+        25.05
+      ],
+      "mobility": 0.5,
+      "ecdc_name": "Egypt"
+    },
+    {
+      "id": "DZ",
+      "name": "قطاع الجزائر (الغرب)",
+      "country_regex": "\\bAlgeria\\b",
+      "ports": "منفذ غدامس البري — الدبداب",
+      "municipalities": [
+        "غدامس",
+        "درج"
+      ],
+      "threat_code": "IMM-09",
+      "coords": [
+        30.13,
+        9.5
+      ],
+      "mobility": 0.5,
+      "ecdc_name": "Algeria"
+    }
+  ],
+  "ecdc_codes": [
+    "IMM-03"
+  ],
+  "ecdc_stale_days": 60,
+  "alerts": {
+    "mode": "auto",
+    "min_level": "yellow",
+    "cooldown_hours": 24,
+    "max_data_age_hours": 3,
+    "site_url": "https://health-impact.github.io/Outbreak-monitor1/"
+  }
+}
