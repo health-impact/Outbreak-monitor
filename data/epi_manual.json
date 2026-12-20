@@ -1,0 +1,11 @@
+{
+  "_readme": "إدخال يدوي اختياري لأرقام آخر 14 يوماً من تقارير WHO / Africa CDC. املأ cases_14d و as_of (YYYY-MM-DD) و source لأي قطاع. تُهمل القيم إذا كانت as_of أقدم من 30 يوماً أو كانت null.",
+  "sectors": {
+    "SD": { "cases_14d": null, "cfr_percent": null, "as_of": null, "source": "" },
+    "TD": { "cases_14d": null, "cfr_percent": null, "as_of": null, "source": "" },
+    "NE": { "cases_14d": null, "cfr_percent": null, "as_of": null, "source": "" },
+    "TN": { "cases_14d": null, "cfr_percent": null, "as_of": null, "source": "" },
+    "EG": { "cases_14d": null, "cfr_percent": null, "as_of": null, "source": "" },
+    "DZ": { "cases_14d": null, "cfr_percent": null, "as_of": null, "source": "" }
+  }
+}
