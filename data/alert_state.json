@@ -1,0 +1,13 @@
+{
+ "levels": {
+  "SD": "green",
+  "TD": "green",
+  "NE": "green",
+  "TN": "green",
+  "EG": "green",
+  "DZ": "green"
+ },
+ "last_alert": {},
+ "last_alert_level": {},
+ "updated_at": "2026-12-20T19:08:30.305267+00:00"
+}
