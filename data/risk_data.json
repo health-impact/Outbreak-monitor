@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T21:36:08.942714+00:00",
+  "updated_at": "2026-12-22T03:11:32.883554+00:00",
   "national_score": 0.0,
   "national_max": {
     "id": "SD",
@@ -17,25 +17,25 @@
     {
       "name": "Open-Meteo",
       "status": "ok",
-      "last_sync": "2026-12-21 21:36 UTC",
+      "last_sync": "2026-12-22 03:11 UTC",
       "note": "6/6 قطاعات"
     },
     {
       "name": "WHO DON",
       "status": "ok",
-      "last_sync": "2026-12-21 21:36 UTC",
+      "last_sync": "2026-12-22 03:11 UTC",
       "note": "100 إشعاراً"
     },
     {
       "name": "ECDC (كوليرا)",
       "status": "ok",
-      "last_sync": "2026-12-21 21:36 UTC",
+      "last_sync": "2026-12-22 03:11 UTC",
       "note": "0 قطاعات بأرقام حديثة"
     },
     {
       "name": "إدخال يدوي",
       "status": "error",
-      "last_sync": "2026-12-21 21:36 UTC",
+      "last_sync": "2026-12-22 03:11 UTC",
       "note": "0 قطاعات بأرقام حديثة"
     }
   ],
@@ -59,8 +59,8 @@
         23.3
       ],
       "weather": {
-        "temp_c": 14.9,
-        "humidity": 25,
+        "temp_c": 10.0,
+        "humidity": 36,
         "rain_mm": 0.0
       },
       "epi": {
@@ -68,7 +68,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.12,
+        "climate_suitability": 0.0,
         "activity": 0.0,
         "severity": 0.7,
         "mobility": 0.5,
@@ -95,8 +95,8 @@
         14.64
       ],
       "weather": {
-        "temp_c": 15.8,
-        "humidity": 29,
+        "temp_c": 11.0,
+        "humidity": 44,
         "rain_mm": 0.0
       },
       "epi": {
@@ -104,7 +104,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.08,
+        "climate_suitability": 0.0,
         "activity": 0.0,
         "severity": 0.4,
         "mobility": 0.5,
@@ -130,8 +130,8 @@
         10.18
       ],
       "weather": {
-        "temp_c": 11.9,
-        "humidity": 41,
+        "temp_c": 7.5,
+        "humidity": 57,
         "rain_mm": 0.0
       },
       "epi": {
@@ -139,7 +139,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.48,
+        "climate_suitability": 0.22,
         "activity": 0.0,
         "severity": 0.8,
         "mobility": 0.5,
@@ -165,8 +165,8 @@
         11.57
       ],
       "weather": {
-        "temp_c": 13.6,
-        "humidity": 60,
+        "temp_c": 11.6,
+        "humidity": 61,
         "rain_mm": 0.0
       },
       "epi": {
@@ -201,8 +201,8 @@
         25.05
       ],
       "weather": {
-        "temp_c": 13.4,
-        "humidity": 72,
+        "temp_c": 11.1,
+        "humidity": 75,
         "rain_mm": 0.0
       },
       "epi": {
@@ -210,7 +210,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.58,
+        "climate_suitability": 0.7,
         "activity": 0.0,
         "severity": 0.2,
         "mobility": 0.5,
@@ -236,8 +236,8 @@
         9.5
       ],
       "weather": {
-        "temp_c": 9.6,
-        "humidity": 57,
+        "temp_c": 6.7,
+        "humidity": 66,
         "rain_mm": 0.0
       },
       "epi": {
@@ -254,5 +254,5 @@
       }
     }
   ],
-  "flash_report": "🚨 بلاغ عاجل لإدارة الرصد والاستجابة السريعة:\nالمرض: الهيضة (الكوليرا) (IMM-03)\nالقطاع: قطاع السودان (الجنوب الشرقي)\nالمنافذ المستهدفة: منفذ العوينات البري — مطار الكفرة\nالبلديات المهددة: الكفرة، تازربو، ربيانة\nمؤشر التهديد المحسوب: 0.0% (المستوى: GREEN)\nالطقس الميداني بالمنفذ: 14.9°C، رطوبة 25%\nتنبيه: لا توجد بيانات وبائية حديثة لهذا القطاع؛ المؤشر لا يعني غياب الخطر.\nالتوجيه: مواصلة الرصد الروتيني وتسجيل القادمين عبر المنافذ."
+  "flash_report": "🚨 بلاغ عاجل لإدارة الرصد والاستجابة السريعة:\nالمرض: الهيضة (الكوليرا) (IMM-03)\nالقطاع: قطاع السودان (الجنوب الشرقي)\nالمنافذ المستهدفة: منفذ العوينات البري — مطار الكفرة\nالبلديات المهددة: الكفرة، تازربو، ربيانة\nمؤشر التهديد المحسوب: 0.0% (المستوى: GREEN)\nالطقس الميداني بالمنفذ: 10.0°C، رطوبة 36%\nتنبيه: لا توجد بيانات وبائية حديثة لهذا القطاع؛ المؤشر لا يعني غياب الخطر.\nالتوجيه: مواصلة الرصد الروتيني وتسجيل القادمين عبر المنافذ."
 }
