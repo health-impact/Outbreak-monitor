@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T19:00:57.611341+00:00",
+  "updated_at": "2026-12-22T23:46:28.011106+00:00",
   "national_score": 0.0,
   "national_max": {
     "id": "SD",
@@ -17,25 +17,25 @@
     {
       "name": "Open-Meteo",
       "status": "ok",
-      "last_sync": "2026-12-22 19:00 UTC",
+      "last_sync": "2026-12-22 23:46 UTC",
       "note": "6/6 قطاعات"
     },
     {
       "name": "WHO DON",
       "status": "ok",
-      "last_sync": "2026-12-22 19:00 UTC",
+      "last_sync": "2026-12-22 23:46 UTC",
       "note": "100 إشعاراً"
     },
     {
       "name": "ECDC (كوليرا)",
       "status": "ok",
-      "last_sync": "2026-12-22 19:00 UTC",
+      "last_sync": "2026-12-22 23:46 UTC",
       "note": "0 قطاعات بأرقام حديثة"
     },
     {
       "name": "إدخال يدوي",
       "status": "error",
-      "last_sync": "2026-12-22 19:00 UTC",
+      "last_sync": "2026-12-22 23:46 UTC",
       "note": "0 قطاعات بأرقام حديثة"
     }
   ],
@@ -59,8 +59,8 @@
         23.3
       ],
       "weather": {
-        "temp_c": 19.1,
-        "humidity": 16,
+        "temp_c": 14.0,
+        "humidity": 23,
         "rain_mm": 0.0
       },
       "epi": {
@@ -68,7 +68,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.22,
+        "climate_suitability": 0.1,
         "activity": 0.0,
         "severity": 0.7,
         "mobility": 0.5,
@@ -95,8 +95,8 @@
         14.64
       ],
       "weather": {
-        "temp_c": 14.8,
-        "humidity": 32,
+        "temp_c": 9.9,
+        "humidity": 43,
         "rain_mm": 0.0
       },
       "epi": {
@@ -130,8 +130,8 @@
         10.18
       ],
       "weather": {
-        "temp_c": 15.0,
-        "humidity": 36,
+        "temp_c": 9.3,
+        "humidity": 52,
         "rain_mm": 0.0
       },
       "epi": {
@@ -139,7 +139,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.57,
+        "climate_suitability": 0.3,
         "activity": 0.0,
         "severity": 0.8,
         "mobility": 0.5,
@@ -165,8 +165,8 @@
         11.57
       ],
       "weather": {
-        "temp_c": 15.7,
-        "humidity": 41,
+        "temp_c": 13.2,
+        "humidity": 50,
         "rain_mm": 0.0
       },
       "epi": {
@@ -201,8 +201,8 @@
         25.05
       ],
       "weather": {
-        "temp_c": 14.1,
-        "humidity": 69,
+        "temp_c": 13.3,
+        "humidity": 76,
         "rain_mm": 0.0
       },
       "epi": {
@@ -210,7 +210,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.55,
+        "climate_suitability": 0.58,
         "activity": 0.0,
         "severity": 0.2,
         "mobility": 0.5,
@@ -236,8 +236,8 @@
         9.5
       ],
       "weather": {
-        "temp_c": 12.9,
-        "humidity": 42,
+        "temp_c": 12.0,
+        "humidity": 43,
         "rain_mm": 0.0
       },
       "epi": {
@@ -254,5 +254,5 @@
       }
     }
   ],
-  "flash_report": "🚨 بلاغ عاجل لإدارة الرصد والاستجابة السريعة:\nالمرض: الهيضة (الكوليرا) (IMM-03)\nالقطاع: قطاع السودان (الجنوب الشرقي)\nالمنافذ المستهدفة: منفذ العوينات البري — مطار الكفرة\nالبلديات المهددة: الكفرة، تازربو، ربيانة\nمؤشر التهديد المحسوب: 0.0% (المستوى: GREEN)\nالطقس الميداني بالمنفذ: 19.1°C، رطوبة 16%\nتنبيه: لا توجد بيانات وبائية حديثة لهذا القطاع؛ المؤشر لا يعني غياب الخطر.\nالتوجيه: مواصلة الرصد الروتيني وتسجيل القادمين عبر المنافذ."
+  "flash_report": "🚨 بلاغ عاجل لإدارة الرصد والاستجابة السريعة:\nالمرض: الهيضة (الكوليرا) (IMM-03)\nالقطاع: قطاع السودان (الجنوب الشرقي)\nالمنافذ المستهدفة: منفذ العوينات البري — مطار الكفرة\nالبلديات المهددة: الكفرة، تازربو، ربيانة\nمؤشر التهديد المحسوب: 0.0% (المستوى: GREEN)\nالطقس الميداني بالمنفذ: 14.0°C، رطوبة 23%\nتنبيه: لا توجد بيانات وبائية حديثة لهذا القطاع؛ المؤشر لا يعني غياب الخطر.\nالتوجيه: مواصلة الرصد الروتيني وتسجيل القادمين عبر المنافذ."
 }
