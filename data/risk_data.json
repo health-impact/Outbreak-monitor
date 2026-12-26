@@ -1,42 +1,53 @@
 {
-  "updated_at": "2026-12-26T09:38:32.145318+00:00",
-  "national_score": 0.0,
+  "updated_at": "2026-12-26T13:24:57.018517+00:00",
+  "national_score": 7.7,
   "national_max": {
     "id": "SD",
-    "score": 0.0
+    "score": 46.1
+  },
+  "events_summary": {
+    "total": 14,
+    "verified": 12
   },
   "methodology": [
     "المؤشر العام = المتوسط الحسابي لمؤشرات القطاعات الست؛ ويُعرض أعلى قطاع بجانبه.",
-    "مؤشر القطاع = 100 × النشاط الوبائي × (0.45×شدة المرض + 0.20×الملاءمة المناخية + 0.35×حركة العبور).",
-    "النشاط الوبائي: من أرقام الحالات المدخلة يدوياً (إن كانت أحدث من 30 يوماً)، أو من إشعارات WHO DON عن الدولة والمرض (60 يوماً = 0.8، 180 يوماً = 0.4)، والأعلى منهما. غياب الإشعارات لا يعني غياب الخطر، ويُعلَّم القطاع بلا بيانات.",
-    "أرقام الكوليرا من التحديث الشهري لـ ECDC (تُحوَّل إلى معدل 14 يوماً، وتُهمل إن كانت أقدم من 60 يوماً).",
-    "الطقس من Open-Meteo. جداول الشدة وحركة العبور مبدئية وقيد المعايرة.",
+    "لكل قطاع تُقيَّم الأمراض الـ 48، ومؤشر القطاع = أعلى مؤشر مرض: 100 × النشاط الوبائي × (0.45×الشدة + 0.20×الملاءمة المناخية + 0.35×حركة العبور).",
+    "النشاط الوبائي = الأعلى من: أرقام يدوية حديثة (≤30 يوماً)، أرقام الكوليرا من ECDC (≤60 يوماً)، أو أحداث معتمدة.",
+    "الحدث المعتمد = من مصدر رسمي، أو مؤكد من مصدرين مستقلين على الأقل لنفس الدولة والمرض. الأخبار غير المؤكدة تُعرض ولا تدخل في الحساب.",
+    "إشارة الحدث: رسمي 0.8 (≤60 يوماً) أو 0.4 (≤180)؛ مؤكد بمصدرين 0.6 (≤14) أو 0.3 (≤45).",
+    "غياب الأحداث لا يعني غياب الخطر؛ يُعلَّم القطاع بلا بيانات. جداول الشدة وحركة العبور مبدئية قيد المعايرة.",
     "المستويات: أقل من 25 رصد روتيني، 25–49 تنبيه مبكر، 50–74 تأهب مرتفع، 75 فأكثر طوارئ قصوى."
   ],
   "sources": [
     {
       "name": "Open-Meteo",
       "status": "ok",
-      "last_sync": "2026-12-26 09:38 UTC",
+      "last_sync": "2026-12-26 13:24 UTC",
       "note": "6/6 قطاعات"
     },
     {
       "name": "WHO DON",
       "status": "ok",
-      "last_sync": "2026-12-26 09:38 UTC",
+      "last_sync": "2026-12-26 13:24 UTC",
       "note": "100 إشعاراً"
     },
     {
       "name": "ECDC (كوليرا)",
+      "status": "error",
+      "last_sync": "2026-12-26 13:24 UTC",
+      "note": "HTTPError: 429 Client Error: Too Many Requests for url: https://www.ecdc.europa.eu/en/public-health-events/2006-EIP-00031"
+    },
+    {
+      "name": "أخبار (Google News)",
       "status": "ok",
-      "last_sync": "2026-12-26 09:38 UTC",
-      "note": "0 قطاعات بأرقام حديثة"
+      "last_sync": "2026-12-26 13:24 UTC",
+      "note": "9/9 دول"
     },
     {
       "name": "إدخال يدوي",
       "status": "error",
-      "last_sync": "2026-12-26 09:38 UTC",
-      "note": "0 قطاعات بأرقام حديثة"
+      "last_sync": "2026-12-26 13:24 UTC",
+      "note": "0 إدخالات حديثة"
     }
   ],
   "sectors": [
@@ -49,18 +60,18 @@
         "تازربو",
         "ربيانة"
       ],
-      "threat": "الهيضة (الكوليرا) (IMM-03)",
-      "threat_code": "IMM-03",
-      "score": 0.0,
-      "level": "green",
-      "confidence": "none",
+      "threat": "الشلل الرخو الحاد (IMM-01)",
+      "threat_code": "IMM-01",
+      "score": 46.1,
+      "level": "yellow",
+      "confidence": "medium",
       "coords": [
         24.18,
         23.3
       ],
       "weather": {
-        "temp_c": 16.1,
-        "humidity": 47,
+        "temp_c": 18.6,
+        "humidity": 37,
         "rain_mm": 0.0
       },
       "epi": {
@@ -68,13 +79,26 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.15,
-        "activity": 0.0,
-        "severity": 0.7,
+        "climate_suitability": 0.21,
+        "activity": 0.8,
+        "severity": 0.8,
         "mobility": 0.5,
-        "evidence": "none",
-        "don_matches": 0
-      }
+        "evidence": "events",
+        "events": 1
+      },
+      "diseases": [
+        {
+          "code": "IMM-01",
+          "name": "الشلل الرخو الحاد",
+          "score": 46.1,
+          "activity": 0.8,
+          "severity": 0.8,
+          "climate_suitability": 0.21,
+          "evidence": "events",
+          "events": 1
+        }
+      ],
+      "verified_events_30d": 1
     },
     {
       "id": "TD",
@@ -95,8 +119,8 @@
         14.64
       ],
       "weather": {
-        "temp_c": 12.5,
-        "humidity": 52,
+        "temp_c": 17.1,
+        "humidity": 35,
         "rain_mm": 0.0
       },
       "epi": {
@@ -104,13 +128,15 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.0,
+        "climate_suitability": 0.23,
         "activity": 0.0,
         "severity": 0.4,
         "mobility": 0.5,
         "evidence": "none",
-        "don_matches": 0
-      }
+        "events": 0
+      },
+      "diseases": [],
+      "verified_events_30d": 0
     },
     {
       "id": "NE",
@@ -130,8 +156,8 @@
         10.18
       ],
       "weather": {
-        "temp_c": 11.5,
-        "humidity": 51,
+        "temp_c": 17.5,
+        "humidity": 33,
         "rain_mm": 0.0
       },
       "epi": {
@@ -139,13 +165,15 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.32,
+        "climate_suitability": 0.62,
         "activity": 0.0,
         "severity": 0.8,
         "mobility": 0.5,
         "evidence": "none",
-        "don_matches": 0
-      }
+        "events": 0
+      },
+      "diseases": [],
+      "verified_events_30d": 0
     },
     {
       "id": "TN",
@@ -165,8 +193,8 @@
         11.57
       ],
       "weather": {
-        "temp_c": 14.8,
-        "humidity": 65,
+        "temp_c": 15.7,
+        "humidity": 80,
         "rain_mm": 0.0
       },
       "epi": {
@@ -174,13 +202,15 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.3,
+        "climate_suitability": 0.47,
         "activity": 0.0,
         "severity": 0.5,
         "mobility": 0.5,
         "evidence": "none",
-        "don_matches": 0
-      }
+        "events": 0
+      },
+      "diseases": [],
+      "verified_events_30d": 0
     },
     {
       "id": "EG",
@@ -201,8 +231,8 @@
         25.05
       ],
       "weather": {
-        "temp_c": 13.3,
-        "humidity": 75,
+        "temp_c": 16.0,
+        "humidity": 58,
         "rain_mm": 0.0
       },
       "epi": {
@@ -210,13 +240,15 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.58,
+        "climate_suitability": 0.45,
         "activity": 0.0,
         "severity": 0.2,
         "mobility": 0.5,
         "evidence": "none",
-        "don_matches": 0
-      }
+        "events": 0
+      },
+      "diseases": [],
+      "verified_events_30d": 0
     },
     {
       "id": "DZ",
@@ -236,8 +268,8 @@
         9.5
       ],
       "weather": {
-        "temp_c": 10.3,
-        "humidity": 61,
+        "temp_c": 15.7,
+        "humidity": 42,
         "rain_mm": 0.0
       },
       "epi": {
@@ -245,14 +277,16 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.3,
+        "climate_suitability": 0.08,
         "activity": 0.0,
         "severity": 1.0,
         "mobility": 0.5,
         "evidence": "none",
-        "don_matches": 0
-      }
+        "events": 0
+      },
+      "diseases": [],
+      "verified_events_30d": 0
     }
   ],
-  "flash_report": "🚨 بلاغ عاجل لإدارة الرصد والاستجابة السريعة:\nالمرض: الهيضة (الكوليرا) (IMM-03)\nالقطاع: قطاع السودان (الجنوب الشرقي)\nالمنافذ المستهدفة: منفذ العوينات البري — مطار الكفرة\nالبلديات المهددة: الكفرة، تازربو، ربيانة\nمؤشر التهديد المحسوب: 0.0% (المستوى: GREEN)\nالطقس الميداني بالمنفذ: 16.1°C، رطوبة 47%\nتنبيه: لا توجد بيانات وبائية حديثة لهذا القطاع؛ المؤشر لا يعني غياب الخطر.\nالتوجيه: مواصلة الرصد الروتيني وتسجيل القادمين عبر المنافذ."
+  "flash_report": "🚨 بلاغ عاجل لإدارة الرصد والاستجابة السريعة:\nالمرض: الشلل الرخو الحاد (IMM-01)\nالقطاع: قطاع السودان (الجنوب الشرقي)\nالمنافذ المستهدفة: منفذ العوينات البري — مطار الكفرة\nالبلديات المهددة: الكفرة، تازربو، ربيانة\nمؤشر التهديد المحسوب: 46.1% (المستوى: YELLOW)\nالطقس الميداني بالمنفذ: 18.6°C، رطوبة 37%\nالتوجيه: تفعيل الرصد النشط وفحص الوافدين فوراً، وتأمين المخزون الوقائي بمستشفى القطاع."
 }
