@@ -1,0 +1,239 @@
+"""طبقة الأحداث — تجمع أخبار التفشي كل ساعة وتصنّفها وتتحقق منها.
+
+المصادر:
+  - إشعارات WHO DON (تُمرَّر من المحرك).
+  - Google News RSS: استعلام لكل دولة (بدون مفتاح).
+  - خلاصات RSS/Atom إضافية من config.json → news.extra_feeds (اختياري).
+
+قاعدة الاعتماد (قرارك السابق): لا يُحتسب حدث إلا إذا كان
+  (أ) من مصدر رسمي (نطاق في official_domains)، أو
+  (ب) مؤكداً من مصدرين مستقلين (ناشران مختلفان) لنفس الدولة والمرض.
+الأحداث غير المؤكدة تُعرض بوسم "غير مؤكد" ولا تدخل في حساب المؤشر.
+"""
+import hashlib
+import html as htmllib
+import re
+import sys
+import time
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from urllib.parse import quote_plus, urlparse
+
+import requests
+
+HEADERS = {"User-Agent": "RASAD-EWS/1.0"}
+TIMEOUT = 25
+OUTBREAK_TERMS = re.compile(
+    r"outbreak|epidemic|cases|deaths?|surge|cluster|alert|confirmed|spread|infections?|infected|"
+    r"emergency|warns?|rising|suspected|contagious",
+    re.I,
+)
+
+
+def _get_text(url, attempts=3):
+    last = None
+    for i in range(attempts):
+        try:
+            r = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
+            r.raise_for_status()
+            return r.text
+        except Exception as e:  # noqa: BLE001
+            last = e
+            if i < attempts - 1:
+                time.sleep(2 * (i + 1))
+    raise last
+
+
+def strip_tags(s):
+    s = re.sub(r"<[^>]+>", " ", s or "")
+    s = htmllib.unescape(s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def domain_of(url):
+    try:
+        d = urlparse(url).netloc.lower()
+    except ValueError:
+        return ""
+    return d[4:] if d.startswith("www.") else d
+
+
+def is_official(domain, official_domains):
+    return any(domain == d or domain.endswith("." + d) for d in official_domains)
+
+
+def _parse_date(s):
+    if not s:
+        return None
+    s = s.strip()
+    try:
+        dt = parsedate_to_datetime(s)
+    except (TypeError, ValueError):
+        try:
+            dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    if dt is None:
+        return None
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
+def parse_feed(xml_text):
+    """يقرأ RSS 2.0 أو Atom ويرجع قائمة عناصر موحّدة."""
+    root = ET.fromstring(xml_text)
+    items = []
+    for it in root.iter():
+        tag = it.tag.split("}")[-1]
+        if tag not in ("item", "entry"):
+            continue
+
+        def txt(name):
+            for ch in it:
+                if ch.tag.split("}")[-1] == name:
+                    return (ch.text or "").strip()
+            return ""
+
+        link = txt("link")
+        if not link:  # Atom: <link href="..."/>
+            for ch in it:
+                if ch.tag.split("}")[-1] == "link" and ch.attrib.get("href"):
+                    link = ch.attrib["href"]
+                    break
+        src_name, src_url = "", ""
+        for ch in it:
+            if ch.tag.split("}")[-1] == "source":
+                src_name = (ch.text or "").strip()
+                src_url = ch.attrib.get("url", "")
+        items.append({
+            "title": strip_tags(txt("title")),
+            "link": link,
+            "date": _parse_date(txt("pubDate") or txt("updated") or txt("published")),
+            "summary": strip_tags(txt("description") or txt("summary")),
+            "source_name": src_name,
+            "source_url": src_url,
+        })
+    return items
+
+
+def build_matchers(registry, countries):
+    dis = []
+    for code, d in registry.items():
+        kws = d.get("keywords") or []
+        if kws:
+            rx = re.compile(r"\b(?:" + "|".join(re.escape(k) for k in kws) + r")\b", re.I)
+            dis.append((code, rx))
+    ctr = [(c["id"], re.compile(c["regex"])) for c in countries]
+    return dis, ctr
+
+
+def classify(text, dis_matchers, ctr_matchers):
+    codes = [code for code, rx in dis_matchers if rx.search(text)]
+    # الكزاز: الوليدي مقابل غير الوليدي
+    if "WKL-18" in codes and re.search(r"neonatal", text, re.I):
+        codes = [c for c in codes if c != "WKL-18"] + (["IMM-15"] if "IMM-15" not in codes else [])
+    if "IMM-15" in codes and "WKL-18" in codes:
+        codes.remove("WKL-18")
+    # السل المقاوم يغطي السل العادي
+    if "WKL-16" in codes and "WKL-19" in codes:
+        codes.remove("WKL-19")
+    # الأنفلونزا ضمن إنفلونزا الطيور
+    ctrs = [cid for cid, rx in ctr_matchers if rx.search(text)]
+    return codes[:3], ctrs[:3]
+
+
+def google_news_url(country_en):
+    q = f'{country_en} (outbreak OR epidemic OR cholera OR measles OR meningitis OR malaria OR "hemorrhagic fever" OR "disease") when:14d'
+    return "https://news.google.com/rss/search?q=" + quote_plus(q) + "&hl=en&gl=US&ceid=US:en"
+
+
+def collect(cfg, registry, now, don_items=None):
+    """يرجع (الأحداث، حالة المصادر)."""
+    news_cfg = cfg.get("news", {})
+    countries = cfg.get("countries", [])
+    official = cfg.get("official_domains", [])
+    dis_m, ctr_m = build_matchers(registry, countries)
+    raw = []       # (feed_kind, item)
+    status = []
+
+    # --- WHO DON (رسمي دائماً، ويتجاوز شرط كلمات التفشي)
+    if don_items is not None:
+        for it in don_items:
+            raw.append(("don", {
+                "title": it["title"], "link": it.get("url") or "https://www.who.int/emergencies/disease-outbreak-news",
+                "date": it["date"], "summary": "", "source_name": "WHO", "source_url": "https://www.who.int"}))
+
+    # --- Google News
+    if news_cfg.get("google_news", True):
+        ok, fail, last_err = 0, 0, None
+        for c in countries:
+            try:
+                for it in parse_feed(_get_text(google_news_url(c["en"]))):
+                    raw.append(("news", it))
+                ok += 1
+            except Exception as e:  # noqa: BLE001
+                fail += 1
+                last_err = f"{type(e).__name__}: {e}"
+                print(f"تحذير: فشل Google News ({c['en']}) — {last_err}", file=sys.stderr)
+        status.append({"name": "أخبار (Google News)", "ok": ok > 0,
+                       "note": f"{ok}/{ok + fail} دول" + (f" — {last_err}" if last_err and not ok else "")})
+
+    # --- خلاصات إضافية
+    for f in news_cfg.get("extra_feeds", []):
+        try:
+            items = parse_feed(_get_text(f["url"]))
+            kind = "official_feed" if f.get("official") else "news"
+            for it in items:
+                it["source_name"] = it["source_name"] or f.get("name", "")
+                raw.append((kind, it))
+            status.append({"name": f.get("name", f["url"]), "ok": True, "note": f"{len(items)} عنصراً"})
+        except Exception as e:  # noqa: BLE001
+            status.append({"name": f.get("name", f["url"]), "ok": False, "note": f"{type(e).__name__}: {e}"})
+            print(f"تحذير: فشل الخلاصة {f.get('name')} — {e}", file=sys.stderr)
+
+    # --- تصنيف وإزالة التكرار
+    events = {}
+    off_max = news_cfg.get("official_max_days", 180)
+    news_max = news_cfg.get("news_max_days", 45)
+    for kind, it in raw:
+        dt = it.get("date")
+        if not dt or not it.get("title"):
+            continue
+        text = it["title"] + " " + it.get("summary", "")
+        if kind == "news" and not OUTBREAK_TERMS.search(text):
+            continue
+        codes, ctrs = classify(text, dis_m, ctr_m)
+        if not codes or not ctrs:
+            continue
+        pub_domain = domain_of(it.get("source_url")) or domain_of(it.get("link"))
+        official_item = kind in ("don", "official_feed") or is_official(pub_domain, official)
+        age = (now - dt).days
+        if age < 0:
+            age = 0
+        if age > (off_max if official_item else news_max):
+            continue
+        for cid in ctrs:
+            for code in codes:
+                key = hashlib.sha1(f"{it['title'].lower()}|{pub_domain}|{cid}|{code}".encode("utf-8")).hexdigest()[:12]
+                if key in events:
+                    continue
+                events[key] = {
+                    "id": key, "date": dt, "country_id": cid, "disease_code": code,
+                    "title": it["title"], "source": it.get("source_name") or pub_domain,
+                    "domain": pub_domain, "url": it.get("link", ""), "official": official_item,
+                }
+
+    # --- التحقق: رسمي أو مصدران مستقلان (خلال نافذة الأخبار)
+    min_src = news_cfg.get("verify_min_sources", 2)
+    groups = {}
+    for e in events.values():
+        if (now - e["date"]).days <= news_max:
+            groups.setdefault((e["country_id"], e["disease_code"]), set()).add(e["domain"])
+    out = []
+    for e in events.values():
+        n = len(groups.get((e["country_id"], e["disease_code"]), set()) or {e["domain"]})
+        e["sources_count"] = n
+        e["verified"] = bool(e["official"] or n >= min_src)
+        out.append(e)
+    out.sort(key=lambda e: e["date"], reverse=True)
+    return out, status
