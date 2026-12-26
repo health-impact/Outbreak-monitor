@@ -1,11 +1,41 @@
 {
-  "_readme": "إدخال يدوي اختياري لأرقام آخر 14 يوماً من تقارير WHO / Africa CDC. املأ cases_14d و as_of (YYYY-MM-DD) و source لأي قطاع. تُهمل القيم إذا كانت as_of أقدم من 30 يوماً أو كانت null.",
+  "_readme": "إدخال يدوي اختياري لأرقام آخر 14 يوماً من تقارير رسمية. الصيغة البسيطة: لكل قطاع cases_14d و cfr_percent و as_of (YYYY-MM-DD) و source، وتنطبق على المرض الافتراضي للقطاع. ولمرض معيّن استخدم رمزه: \"SD\": {\"IMM-03\": {\"cases_14d\": 0, \"cfr_percent\": 0, \"as_of\": \"2026-12-20\", \"source\": \"...\"}}. تُهمل القيم إذا كانت as_of أقدم من 30 يوماً أو كانت null.",
   "sectors": {
-    "SD": { "cases_14d": null, "cfr_percent": null, "as_of": null, "source": "" },
-    "TD": { "cases_14d": null, "cfr_percent": null, "as_of": null, "source": "" },
-    "NE": { "cases_14d": null, "cfr_percent": null, "as_of": null, "source": "" },
-    "TN": { "cases_14d": null, "cfr_percent": null, "as_of": null, "source": "" },
-    "EG": { "cases_14d": null, "cfr_percent": null, "as_of": null, "source": "" },
-    "DZ": { "cases_14d": null, "cfr_percent": null, "as_of": null, "source": "" }
+    "SD": {
+      "cases_14d": null,
+      "cfr_percent": null,
+      "as_of": null,
+      "source": ""
+    },
+    "TD": {
+      "cases_14d": null,
+      "cfr_percent": null,
+      "as_of": null,
+      "source": ""
+    },
+    "NE": {
+      "cases_14d": null,
+      "cfr_percent": null,
+      "as_of": null,
+      "source": ""
+    },
+    "TN": {
+      "cases_14d": null,
+      "cfr_percent": null,
+      "as_of": null,
+      "source": ""
+    },
+    "EG": {
+      "cases_14d": null,
+      "cfr_percent": null,
+      "as_of": null,
+      "source": ""
+    },
+    "DZ": {
+      "cases_14d": null,
+      "cfr_percent": null,
+      "as_of": null,
+      "source": ""
+    }
   }
 }
