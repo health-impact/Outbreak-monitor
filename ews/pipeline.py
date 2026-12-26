@@ -22,6 +22,11 @@ from pathlib import Path
 
 import requests
 
+try:
+    from . import events as ev
+except ImportError:  # التشغيل كملف مباشر
+    import events as ev
+
 def find_root():
     """يحدد جذر المستودع حتى لو وُضع الملف في غير مكانه المعتاد."""
     here = Path(__file__).resolve().parent
@@ -36,6 +41,8 @@ CONFIG_PATH = next((c for c in (ROOT / "ews" / "config.json", ROOT / "config.jso
 MANUAL_PATH = ROOT / "data" / "epi_manual.json"
 OUT_PATH = ROOT / "data" / "risk_data.json"
 HISTORY_PATH = ROOT / "data" / "history.json"
+EVENTS_PATH = ROOT / "data" / "events.json"
+REGISTRY_PATH = next((c for c in (ROOT / "ews" / "registry.json", ROOT / "registry.json") if c.exists()), ROOT / "ews" / "registry.json")
 
 HEADERS = {"User-Agent": "RASAD-EWS/1.0"}
 TIMEOUT = 25
@@ -125,8 +132,10 @@ def fetch_don(limit=100):
     for it in items:
         title = it.get("Title") or it.get("title") or ""
         dt = parse_dt(it.get("PublicationDateAndTime") or it.get("PublicationDate") or it.get("publicationDate"))
+        slug = it.get("UrlName") or it.get("urlName") or ""
         if title and dt:
-            out.append({"title": title, "date": dt})
+            out.append({"title": title, "date": dt,
+                        "url": ("https://www.who.int/emergencies/disease-outbreak-news/item/" + slug) if slug else ""})
     if not out:
         raise ValueError("لم يرجع المصدر أي عناصر قابلة للقراءة")
     return out
@@ -228,44 +237,40 @@ def climate_suitability(kind, w):
     return 0.3
 
 
-def don_signal(don_items, country_regex, keywords, hot_days, warm_days):
-    """يرجع (قيمة الإشارة، عدد التطابقات) من إشعارات WHO DON."""
-    if not don_items:
-        return 0.0, 0
-    rx = re.compile(country_regex)
-    kws = [k.lower() for k in keywords]
-    best_age = None
-    matches = 0
-    for it in don_items:
-        title = it["title"]
-        if rx.search(title) and any(k in title.lower() for k in kws):
-            matches += 1
-            age = (NOW - it["date"]).days
-            if best_age is None or age < best_age:
-                best_age = age
-    if best_age is None:
-        return 0.0, 0
-    if best_age <= hot_days:
-        return 0.8, matches
-    if best_age <= warm_days:
-        return 0.4, matches
-    return 0.0, matches
-
-
-def manual_entry(manual, sector_id, stale_days):
-    e = ((manual or {}).get("sectors") or {}).get(sector_id) or {}
+def manual_lookup(manual, sid, code, default_code, stale_days):
+    """إدخال يدوي: بصيغة قديمة (للمرض الافتراضي للقطاع) أو بصيغة لكل مرض {"IMM-03": {...}}."""
+    sec = ((manual or {}).get("sectors") or {}).get(sid) or {}
+    e = None
+    if isinstance(sec.get(code), dict):
+        e = sec[code]
+    elif "cases_14d" in sec and code == default_code:
+        e = sec
+    if not e:
+        return None
     cases = e.get("cases_14d")
     as_of = parse_dt(e.get("as_of"))
     if cases is None or as_of is None:
         return None
     age = (NOW - as_of).days
-    return {
-        "cases": float(cases),
-        "cfr": e.get("cfr_percent"),
-        "as_of": as_of.date().isoformat(),
-        "fresh": age <= stale_days,
-        "source": e.get("source", ""),
-    }
+    return {"cases": float(cases), "cfr": e.get("cfr_percent"), "as_of": as_of.date().isoformat(),
+            "fresh": age <= stale_days, "source": e.get("source", "")}
+
+
+def event_signal(events, cid, code, sig):
+    """أعلى إشارة من الأحداث المعتمدة (رسمية أو مؤكدة بمصدرين) لدولة ومرض."""
+    best, n = 0.0, 0
+    for e in events:
+        if e["country_id"] != cid or e["disease_code"] != code or not e["verified"]:
+            continue
+        age = max(0, (NOW - e["date"]).days)
+        if e["official"]:
+            v = 0.8 if age <= sig["official_hot_days"] else (0.4 if age <= sig["official_warm_days"] else 0.0)
+        else:
+            v = 0.6 if age <= sig["verified_hot_days"] else (0.3 if age <= sig["verified_warm_days"] else 0.0)
+        if v > 0:
+            n += 1
+        best = max(best, v)
+    return best, n
 
 
 def level_of(score, th):
@@ -291,9 +296,16 @@ def build():
             except OSError:
                 print(f"المجلد غير موجود: {base}", file=sys.stderr)
         sys.exit(1)
+    reg_file = load_json(REGISTRY_PATH)
+    if not reg_file or not reg_file.get("diseases"):
+        print("::error::ews/registry.json غير موجود أو فارغ", file=sys.stderr)
+        sys.exit(1)
+    registry = reg_file["diseases"]
     manual = load_json(MANUAL_PATH, {})
     wts = cfg["weights"]
     th = cfg["thresholds"]
+    sig = cfg["event_signals"]
+    countries = {c["id"]: c for c in cfg["countries"]}
 
     # --- الموصلات
     don_items, don_err = None, None
@@ -310,87 +322,100 @@ def build():
         ecdc_err = f"{type(e).__name__}: {e}"
         print(f"تحذير: فشل ECDC — {ecdc_err}", file=sys.stderr)
 
+    events, news_status = ev.collect(cfg, registry, NOW, don_items)
+    news_ok = any(s["ok"] for s in news_status)
+
     weather_ok, weather_fail = 0, 0
     manual_fresh = 0
     ecdc_used = 0
     sectors = []
 
     for s in cfg["sectors"]:
-        dis = cfg["diseases"][s["threat_code"]]
-
+        sid = s["id"]
         try:
             w = fetch_weather(*s["coords"])
             weather_ok += 1
         except Exception as e:  # noqa: BLE001
             w = None
             weather_fail += 1
-            print(f"تحذير: فشل الطقس ({s['id']}) — {type(e).__name__}: {e}", file=sys.stderr)
+            print(f"تحذير: فشل الطقس ({sid}) — {type(e).__name__}: {e}", file=sys.stderr)
 
-        # النشاط الوبائي (الأولوية: يدوي حديث ثم ECDC ثم WHO DON)
-        m = manual_entry(manual, s["id"], cfg["manual_stale_days"])
-        case_act = 0.0
-        if m and m["fresh"]:
-            case_act = clamp(math.log1p(m["cases"]) / math.log1p(dis["cases_ref"]))
-            manual_fresh += 1
-
-        e = None
-        if ecdc and s["threat_code"] in cfg.get("ecdc_codes", []):
-            e = ecdc.get(s.get("ecdc_name", ""))
-            if e and e["age_days"] > cfg.get("ecdc_stale_days", 60):
-                e = None
-        ecdc_act = 0.0
-        if e:
-            ecdc_act = clamp(math.log1p(e["cases_14d_eq"]) / math.log1p(dis["cases_ref"]))
-            ecdc_used += 1
-
-        d_sig, d_matches = don_signal(
-            don_items, s["country_regex"], dis["keywords"], cfg["don_hot_days"], cfg["don_warm_days"]
-        )
-        activity = max(case_act, ecdc_act, d_sig)
-        if m and m["fresh"]:
-            confidence, evidence = "high", "manual"
-        elif e:
-            confidence, evidence = "medium", "ecdc"
-        elif d_sig > 0:
-            confidence, evidence = "medium", "who_don"
-        else:
-            confidence, evidence = "none", "none"
-
-        clim = climate_suitability(dis["climate"], w)
-        sev = dis["severity"]
         mob = s["mobility"]
-        modifiers = wts["severity"] * sev + wts["climate"] * clim + wts["mobility"] * mob
-        score = round(100 * activity * modifiers, 1)
-        lvl = level_of(score, th)
+        found = []
+        for code, d in registry.items():
+            m = manual_lookup(manual, sid, code, s["threat_code"], cfg["manual_stale_days"])
+            case_act = 0.0
+            if m and m["fresh"]:
+                case_act = clamp(math.log1p(m["cases"]) / math.log1p(d["cases_ref"]))
 
-        sectors.append({
-            "id": s["id"],
-            "name": s["name"],
-            "ports": s["ports"],
-            "municipalities": s["municipalities"],
-            "threat": f"{dis['name']} ({s['threat_code']})",
-            "threat_code": s["threat_code"],
-            "score": score,
-            "level": lvl,
-            "confidence": confidence,
-            "coords": s["coords"],
-            "weather": w,
-            "epi": {
-                "cases_14d": int(m["cases"]) if m else (e["cases_14d_eq"] if e else None),
-                "cfr_percent": m["cfr"] if m else (round(100 * e["deaths"] / e["cases"], 1) if e and e["deaths"] is not None and e["cases"] else None),
-                "as_of": m["as_of"] if m else (e["as_of"] if e else None),
+            e = None
+            if ecdc and code in cfg.get("ecdc_codes", []):
+                e = ecdc.get(s.get("ecdc_name", ""))
+                if e and e["age_days"] > cfg.get("ecdc_stale_days", 60):
+                    e = None
+            ecdc_act = clamp(math.log1p(e["cases_14d_eq"]) / math.log1p(d["cases_ref"])) if e else 0.0
+
+            ev_act, ev_n = event_signal(events, sid, code, sig)
+            activity = max(case_act, ecdc_act, ev_act)
+            if activity <= 0:
+                continue
+
+            if m and m["fresh"] and case_act >= max(ecdc_act, ev_act):
+                evidence = "manual"
+            elif e and ecdc_act >= ev_act:
+                evidence = "ecdc"
+            else:
+                evidence = "events"
+
+            clim = climate_suitability(d["climate"], w)
+            modifiers = wts["severity"] * d["severity"] + wts["climate"] * clim + wts["mobility"] * mob
+            found.append({
+                "code": code, "name": d["ar"], "score": round(100 * activity * modifiers, 1),
+                "activity": round(activity, 2), "severity": d["severity"], "climate_suitability": round(clim, 2),
+                "evidence": evidence, "events": ev_n, "_m": m, "_e": e,
+            })
+            if m and m["fresh"]:
+                manual_fresh += 1
+            if e:
+                ecdc_used += 1
+
+        found.sort(key=lambda x: -x["score"])
+        top = found[0] if found else None
+        if top:
+            code = top["code"]
+            score = top["score"]
+            confidence = "high" if top["evidence"] == "manual" else "medium"
+            m, e = top["_m"], top["_e"]
+            epi = {
+                "cases_14d": int(m["cases"]) if m and m["fresh"] else (e["cases_14d_eq"] if e else None),
+                "cfr_percent": m["cfr"] if m and m["fresh"] else (
+                    round(100 * e["deaths"] / e["cases"], 1) if e and e["deaths"] is not None and e["cases"] else None),
+                "as_of": m["as_of"] if m and m["fresh"] else (e["as_of"] if e else None),
                 "window": ({"cases": e["cases"], "deaths": e["deaths"], "since": e["since"], "as_of": e["as_of"]} if e else None),
-                "climate_suitability": round(clim, 2),
-                "activity": round(activity, 2),
-                "severity": sev,
-                "mobility": mob,
-                "evidence": evidence,
-                "don_matches": d_matches,
-            },
+                "climate_suitability": top["climate_suitability"], "activity": top["activity"],
+                "severity": top["severity"], "mobility": mob, "evidence": top["evidence"], "events": top["events"],
+            }
+        else:
+            code = s["threat_code"]
+            score = 0.0
+            confidence = "none"
+            d0 = registry[code]
+            epi = {"cases_14d": None, "cfr_percent": None, "as_of": None, "window": None,
+                   "climate_suitability": round(climate_suitability(d0["climate"], w), 2), "activity": 0.0,
+                   "severity": d0["severity"], "mobility": mob, "evidence": "none", "events": 0}
+
+        verified_recent = sum(1 for e in events if e["country_id"] == sid and e["verified"] and (NOW - e["date"]).days <= 30)
+        sectors.append({
+            "id": sid, "name": s["name"], "ports": s["ports"], "municipalities": s["municipalities"],
+            "threat": f"{registry[code]['ar']} ({code})", "threat_code": code,
+            "score": score, "level": level_of(score, th), "confidence": confidence,
+            "coords": s["coords"], "weather": w, "epi": epi,
+            "diseases": [{k: v for k, v in x.items() if not k.startswith("_")} for x in found[:3]],
+            "verified_events_30d": verified_recent,
         })
 
     # لا نكتب ملفاً بلا أي مصدر يعمل
-    if weather_ok == 0 and don_items is None and ecdc is None and manual_fresh == 0:
+    if weather_ok == 0 and don_items is None and ecdc is None and not news_ok and manual_fresh == 0:
         print("::error::فشلت كل المصادر ولا توجد بيانات يدوية حديثة — لن يُكتب ملف جديد", file=sys.stderr)
         sys.exit(1)
 
@@ -406,46 +431,63 @@ def build():
         "البلديات المهددة: " + "، ".join(top["municipalities"]),
         f"مؤشر التهديد المحسوب: {top['score']}% (المستوى: {LEVEL_LABEL[top['level']]})",
     ]
+    if len(top.get("diseases", [])) > 1:
+        lines.append("أمراض أخرى مرصودة: " + "، ".join(f"{x['name']} ({x['score']}%)" for x in top["diseases"][1:]))
     if top["weather"]:
         lines.append(f"الطقس الميداني بالمنفذ: {top['weather']['temp_c']}°C، رطوبة {top['weather']['humidity']}%")
     if top["confidence"] == "none":
         lines.append("تنبيه: لا توجد بيانات وبائية حديثة لهذا القطاع؛ المؤشر لا يعني غياب الخطر.")
     lines.append("التوجيه: " + DIRECTIVE[top["level"]])
 
+    nver = sum(1 for e in events if e["verified"])
     sources = [
         {"name": "Open-Meteo", "status": "ok" if weather_ok else "error", "last_sync": stamp(),
          "note": f"{weather_ok}/{weather_ok + weather_fail} قطاعات"},
         {"name": "WHO DON", "status": "ok" if don_items is not None else "error", "last_sync": stamp(),
          "note": don_err or f"{len(don_items)} إشعاراً"},
         {"name": "ECDC (كوليرا)", "status": "ok" if ecdc is not None else "error", "last_sync": stamp(),
-         "note": ecdc_err or f"{ecdc_used} قطاعات بأرقام حديثة"},
-        {"name": "إدخال يدوي", "status": "ok" if manual_fresh else "error", "last_sync": stamp(),
-         "note": f"{manual_fresh} قطاعات بأرقام حديثة"},
+         "note": ecdc_err or f"{ecdc_used} حالات بأرقام حديثة"},
     ]
+    for ns in news_status:
+        sources.append({"name": ns["name"], "status": "ok" if ns["ok"] else "error", "last_sync": stamp(), "note": ns["note"]})
+    sources.append({"name": "إدخال يدوي", "status": "ok" if manual_fresh else "error", "last_sync": stamp(),
+                    "note": f"{manual_fresh} إدخالات حديثة"})
 
     methodology = [
         "المؤشر العام = المتوسط الحسابي لمؤشرات القطاعات الست؛ ويُعرض أعلى قطاع بجانبه.",
-        "مؤشر القطاع = 100 × النشاط الوبائي × (%.2f×شدة المرض + %.2f×الملاءمة المناخية + %.2f×حركة العبور)."
+        "لكل قطاع تُقيَّم الأمراض الـ 48، ومؤشر القطاع = أعلى مؤشر مرض: 100 × النشاط الوبائي × (%.2f×الشدة + %.2f×الملاءمة المناخية + %.2f×حركة العبور)."
         % (wts["severity"], wts["climate"], wts["mobility"]),
-        "النشاط الوبائي: من أرقام الحالات المدخلة يدوياً (إن كانت أحدث من %d يوماً)، أو من إشعارات WHO DON عن الدولة والمرض "
-        "(%d يوماً = 0.8، %d يوماً = 0.4)، والأعلى منهما. غياب الإشعارات لا يعني غياب الخطر، ويُعلَّم القطاع بلا بيانات."
-        % (cfg["manual_stale_days"], cfg["don_hot_days"], cfg["don_warm_days"]),
-        "أرقام الكوليرا من التحديث الشهري لـ ECDC (تُحوَّل إلى معدل 14 يوماً، وتُهمل إن كانت أقدم من %d يوماً)."
-        % cfg.get("ecdc_stale_days", 60),
-        "الطقس من Open-Meteo. جداول الشدة وحركة العبور مبدئية وقيد المعايرة.",
+        "النشاط الوبائي = الأعلى من: أرقام يدوية حديثة (≤%d يوماً)، أرقام الكوليرا من ECDC (≤%d يوماً)، أو أحداث معتمدة."
+        % (cfg["manual_stale_days"], cfg.get("ecdc_stale_days", 60)),
+        "الحدث المعتمد = من مصدر رسمي، أو مؤكد من مصدرين مستقلين على الأقل لنفس الدولة والمرض. الأخبار غير المؤكدة تُعرض ولا تدخل في الحساب.",
+        "إشارة الحدث: رسمي 0.8 (≤%d يوماً) أو 0.4 (≤%d)؛ مؤكد بمصدرين 0.6 (≤%d) أو 0.3 (≤%d)."
+        % (sig["official_hot_days"], sig["official_warm_days"], sig["verified_hot_days"], sig["verified_warm_days"]),
+        "غياب الأحداث لا يعني غياب الخطر؛ يُعلَّم القطاع بلا بيانات. جداول الشدة وحركة العبور مبدئية قيد المعايرة.",
         "المستويات: أقل من %d رصد روتيني، %d–%d تنبيه مبكر، %d–%d تأهب مرتفع، %d فأكثر طوارئ قصوى."
         % (th["yellow"], th["yellow"], th["orange"] - 1, th["orange"], th["red"] - 1, th["red"]),
     ]
+
+    store = cfg.get("news", {}).get("store_items", 80)
+    ev_out = []
+    for e in events[:store]:
+        c = countries.get(e["country_id"], {})
+        ev_out.append({
+            "id": e["id"], "date": e["date"].isoformat(), "country_id": e["country_id"], "country": c.get("ar", e["country_id"]),
+            "role": c.get("role", ""), "disease_code": e["disease_code"], "disease": registry[e["disease_code"]]["ar"],
+            "tier": registry[e["disease_code"]]["tier"], "title": e["title"], "source": e["source"], "url": e["url"],
+            "official": e["official"], "sources_count": e["sources_count"], "verified": e["verified"],
+        })
 
     return {
         "updated_at": NOW.isoformat(),
         "national_score": national,
         "national_max": {"id": top["id"], "score": top["score"]},
+        "events_summary": {"total": len(events), "verified": nver},
         "methodology": methodology,
         "sources": sources,
         "sectors": sectors,
         "flash_report": "\n".join(lines),
-    }
+    }, ev_out
 
 
 def update_history(data, keep_days=120):
@@ -469,13 +511,17 @@ def update_history(data, keep_days=120):
 
 
 def main():
-    data = build()
+    data, ev_out = build()
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
         f.write("\n")
+    with open(EVENTS_PATH, "w", encoding="utf-8") as f:
+        json.dump({"updated_at": data["updated_at"], "events": ev_out}, f, ensure_ascii=False, indent=1)
+        f.write("\n")
     update_history(data)
-    print(f"تم: {OUT_PATH} — المؤشر العام {data['national_score']}% — أعلى قطاع {data['sectors'][0]['id']}")
+    print(f"تم: {OUT_PATH} — المؤشر العام {data['national_score']}% — أعلى قطاع {data['sectors'][0]['id']} "
+          f"— أحداث: {data['events_summary']['total']} (معتمدة {data['events_summary']['verified']})")
 
 
 if __name__ == "__main__":
