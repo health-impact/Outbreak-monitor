@@ -37,6 +37,7 @@ ROOT = find_root()
 CONFIG_PATH = next((c for c in (ROOT / "ews" / "config.json", ROOT / "config.json") if c.exists()), ROOT / "ews" / "config.json")
 DATA_PATH = ROOT / "data" / "risk_data.json"
 STATE_PATH = ROOT / "data" / "alert_state.json"
+EVENTS_PATH = ROOT / "data" / "events.json"
 
 RANK = {"green": 0, "yellow": 1, "orange": 2, "red": 3}
 LABEL = {"green": "رصد روتيني", "yellow": "تنبيه مبكر", "orange": "تأهب مرتفع", "red": "طوارئ قصوى"}
@@ -130,6 +131,57 @@ def send_email(subject, text):
         return False
 
 
+def compose_event(e, site_url):
+    kind = "رسمي" if e.get("official") else f"مؤكد بـ {e.get('sources_count', 2)} مصادر"
+    lines = [
+        f"📰 حدث تفشٍّ جديد معتمد — {e['disease']} — {e['country']}",
+        e["title"],
+        f"المصدر: {e.get('source', '')} ({kind})",
+    ]
+    if e.get("url"):
+        lines.append(e["url"])
+    lines += ["", "هذا خبر مرصود آلياً وليس تأكيداً ميدانياً؛ يُراجَع من الفريق المختص قبل أي إجراء."]
+    if site_url:
+        lines.append(site_url)
+    return "\n".join(lines)
+
+
+def process_events(state, acfg, mode):
+    """تنبيه بالأحداث المعتمدة الجديدة (أمراض الإبلاغ الفوري، أو أي حدث داخل ليبيا)."""
+    ev = (load_json(EVENTS_PATH, {}) or {}).get("events", [])
+    cand = [e for e in ev if e.get("verified") and (e.get("tier") == "immediate" or e.get("role") == "domestic")]
+    seen = state.get("seen_events")
+    if seen is None:  # أول تشغيل: نسجّل الموجود بصمت
+        state["seen_events"] = [e["id"] for e in cand]
+        return
+    seen_set = set(seen)
+    fresh = []
+    for e in cand:
+        if e["id"] in seen_set:
+            continue
+        d = parse_dt(e.get("date"))
+        if d and (NOW - d) <= timedelta(days=7):
+            fresh.append(e)
+        else:
+            seen.append(e["id"])  # قديم: لا نُنبّه به
+    for e in fresh[:5]:
+        text = compose_event(e, acfg.get("site_url", ""))
+        subject = f"[رصد] حدث تفشٍّ — {e['disease']} — {e['country']}"
+        if mode == "dry_run":
+            print("--- DRY RUN (حدث) ---\n" + text + "\n---------------")
+            seen.append(e["id"])
+            continue
+        tg = send_telegram(text)
+        em = send_email(subject, text)
+        configured = [r for r in (tg, em) if r is not None]
+        if configured and any(configured):
+            seen.append(e["id"])
+            print(f"أُرسل تنبيه حدث: {e['country_id']} {e['disease_code']}")
+        elif not configured:
+            print("حدث جديد لكن لم تُضبط قنوات الإرسال (الأسرار).")
+    state["seen_events"] = seen[-500:]
+
+
 def run():
     cfg = load_json(CONFIG_PATH, {})
     acfg = cfg.get("alerts", {})
@@ -195,6 +247,7 @@ def run():
             if RANK[new_level] <= RANK[old_level]:
                 state["levels"][sid] = new_level
 
+    process_events(state, acfg, mode)
     state["updated_at"] = NOW.isoformat()
     STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(STATE_PATH, "w", encoding="utf-8") as f:
