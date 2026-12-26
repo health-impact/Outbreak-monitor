@@ -1,0 +1,572 @@
+{
+ "_readme": "سجل الأمراض الـ 48. القيم (severity, climate, cases_ref) مقترحات مبدئية قيد المعايرة؛ عدّلها حسب خبرتك. keywords فارغة = لا تصنيف آلي من الأخبار لهذا المرض.",
+ "diseases": {
+  "IMM-01": {
+   "ar": "الشلل الرخو الحاد",
+   "en": "Acute Flaccid Paralysis",
+   "tier": "immediate",
+   "keywords": [
+    "acute flaccid paralysis",
+    "poliovirus",
+    "polio"
+   ],
+   "severity": 0.8,
+   "climate": "waterborne",
+   "cases_ref": 50
+  },
+  "IMM-02": {
+   "ar": "الجمرة الخبيثة",
+   "en": "Anthrax",
+   "tier": "immediate",
+   "keywords": [
+    "anthrax"
+   ],
+   "severity": 0.7,
+   "climate": "default",
+   "cases_ref": 100
+  },
+  "IMM-03": {
+   "ar": "الهيضة (الكوليرا)",
+   "en": "Cholera",
+   "tier": "immediate",
+   "keywords": [
+    "cholera"
+   ],
+   "severity": 0.7,
+   "climate": "waterborne",
+   "cases_ref": 5000
+  },
+  "IMM-04": {
+   "ar": "الخناق (الدفتيريا)",
+   "en": "Diphtheria",
+   "tier": "immediate",
+   "keywords": [
+    "diphtheria"
+   ],
+   "severity": 0.7,
+   "climate": "cool",
+   "cases_ref": 200
+  },
+  "IMM-05": {
+   "ar": "التسمم الغذائي",
+   "en": "Food Poisoning",
+   "tier": "immediate",
+   "keywords": [
+    "food poisoning",
+    "foodborne",
+    "food-borne"
+   ],
+   "severity": 0.3,
+   "climate": "waterborne",
+   "cases_ref": 1000
+  },
+  "IMM-06": {
+   "ar": "الحصبة",
+   "en": "Measles",
+   "tier": "immediate",
+   "keywords": [
+    "measles"
+   ],
+   "severity": 0.5,
+   "climate": "cool",
+   "cases_ref": 2000
+  },
+  "IMM-07": {
+   "ar": "الالتهاب السحائي الوبائي",
+   "en": "Meningococcal Meningitis",
+   "tier": "immediate",
+   "keywords": [
+    "meningococcal",
+    "meningitis"
+   ],
+   "severity": 0.8,
+   "climate": "dry",
+   "cases_ref": 1000
+  },
+  "IMM-08": {
+   "ar": "التهاب السحايا بالمكورات الأخرى",
+   "en": "Meningitis Unspecified",
+   "tier": "immediate",
+   "keywords": [],
+   "severity": 0.6,
+   "climate": "dry",
+   "cases_ref": 1000
+  },
+  "IMM-09": {
+   "ar": "الحميات النزفية الفيروسية",
+   "en": "Viral Hemorrhagic Fevers",
+   "tier": "immediate",
+   "keywords": [
+    "hemorrhagic fever",
+    "haemorrhagic fever",
+    "ebola",
+    "marburg",
+    "lassa",
+    "crimean-congo",
+    "crimean congo",
+    "rift valley"
+   ],
+   "severity": 1.0,
+   "climate": "vector",
+   "cases_ref": 100
+  },
+  "IMM-10": {
+   "ar": "الطاعون",
+   "en": "Plague",
+   "tier": "immediate",
+   "keywords": [
+    "plague"
+   ],
+   "severity": 1.0,
+   "climate": "vector",
+   "cases_ref": 50
+  },
+  "IMM-11": {
+   "ar": "الحصبة الألمانية",
+   "en": "Rubella",
+   "tier": "immediate",
+   "keywords": [
+    "rubella"
+   ],
+   "severity": 0.3,
+   "climate": "cool",
+   "cases_ref": 1000
+  },
+  "IMM-12": {
+   "ar": "داء الكلب",
+   "en": "Rabies",
+   "tier": "immediate",
+   "keywords": [
+    "rabies"
+   ],
+   "severity": 1.0,
+   "climate": "default",
+   "cases_ref": 100
+  },
+  "IMM-13": {
+   "ar": "لدغة الثعبان",
+   "en": "Snake Bite",
+   "tier": "immediate",
+   "keywords": [
+    "snakebite",
+    "snake bite"
+   ],
+   "severity": 0.3,
+   "climate": "default",
+   "cases_ref": 1000
+  },
+  "IMM-14": {
+   "ar": "لدغة العقرب",
+   "en": "Scorpion Bite",
+   "tier": "immediate",
+   "keywords": [
+    "scorpion sting",
+    "scorpion bite"
+   ],
+   "severity": 0.3,
+   "climate": "default",
+   "cases_ref": 1000
+  },
+  "IMM-15": {
+   "ar": "الكزاز الوليدي",
+   "en": "Tetanus Neonatorum",
+   "tier": "immediate",
+   "keywords": [
+    "neonatal tetanus"
+   ],
+   "severity": 0.6,
+   "climate": "default",
+   "cases_ref": 1000
+  },
+  "IMM-16": {
+   "ar": "التيفوس الوبائي",
+   "en": "Epidemic Typhus",
+   "tier": "immediate",
+   "keywords": [
+    "epidemic typhus",
+    "louse-borne typhus"
+   ],
+   "severity": 0.6,
+   "climate": "vector",
+   "cases_ref": 1000
+  },
+  "IMM-17": {
+   "ar": "الشاهوق (السعال الديكي)",
+   "en": "Whooping Cough",
+   "tier": "immediate",
+   "keywords": [
+    "whooping cough",
+    "pertussis"
+   ],
+   "severity": 0.4,
+   "climate": "cool",
+   "cases_ref": 1000
+  },
+  "IMM-18": {
+   "ar": "الحمى الصفراء",
+   "en": "Yellow Fever",
+   "tier": "immediate",
+   "keywords": [
+    "yellow fever"
+   ],
+   "severity": 0.8,
+   "climate": "vector",
+   "cases_ref": 200
+  },
+  "IMM-19": {
+   "ar": "طوارئ وبائية مستجدة / جدري القردة",
+   "en": "PHEIC / Mpox / Novel",
+   "tier": "immediate",
+   "keywords": [
+    "mpox",
+    "monkeypox",
+    "novel virus",
+    "novel coronavirus",
+    "pheic"
+   ],
+   "severity": 0.8,
+   "climate": "default",
+   "cases_ref": 500
+  },
+  "WKL-01": {
+   "ar": "الإسهالات الحادة",
+   "en": "Acute Diarrhea",
+   "tier": "weekly",
+   "keywords": [
+    "acute watery diarrhoea",
+    "acute watery diarrhea",
+    "diarrhoeal disease",
+    "diarrheal disease"
+   ],
+   "severity": 0.25,
+   "climate": "waterborne",
+   "cases_ref": 5000
+  },
+  "WKL-02": {
+   "ar": "الزحار الأميبي",
+   "en": "Amoebiasis",
+   "tier": "weekly",
+   "keywords": [
+    "amoebiasis",
+    "amebiasis",
+    "amoebic dysentery"
+   ],
+   "severity": 0.25,
+   "climate": "waterborne",
+   "cases_ref": 5000
+  },
+  "WKL-03": {
+   "ar": "عضة الحيوان",
+   "en": "Animal Bite",
+   "tier": "weekly",
+   "keywords": [
+    "animal bite",
+    "dog bite"
+   ],
+   "severity": 0.25,
+   "climate": "default",
+   "cases_ref": 5000
+  },
+  "WKL-04": {
+   "ar": "الحمى المالطية (البروسيلا)",
+   "en": "Brucellosis",
+   "tier": "weekly",
+   "keywords": [
+    "brucellosis"
+   ],
+   "severity": 0.25,
+   "climate": "default",
+   "cases_ref": 5000
+  },
+  "WKL-05": {
+   "ar": "الجديري المائي",
+   "en": "Chickenpox",
+   "tier": "weekly",
+   "keywords": [
+    "chickenpox",
+    "varicella"
+   ],
+   "severity": 0.25,
+   "climate": "cool",
+   "cases_ref": 5000
+  },
+  "WKL-06": {
+   "ar": "الليشمانيا الجلدية",
+   "en": "Cutaneous Leishmaniasis",
+   "tier": "weekly",
+   "keywords": [
+    "cutaneous leishmaniasis"
+   ],
+   "severity": 0.25,
+   "climate": "vector",
+   "cases_ref": 5000
+  },
+  "WKL-07": {
+   "ar": "الأكياس العدارية المائية",
+   "en": "Echinococcosis",
+   "tier": "weekly",
+   "keywords": [
+    "echinococcosis",
+    "hydatid"
+   ],
+   "severity": 0.25,
+   "climate": "default",
+   "cases_ref": 5000
+  },
+  "WKL-08": {
+   "ar": "السيلان",
+   "en": "Gonococcal Infection",
+   "tier": "weekly",
+   "keywords": [
+    "gonorrhoea",
+    "gonorrhea"
+   ],
+   "severity": 0.25,
+   "climate": "default",
+   "cases_ref": 5000
+  },
+  "WKL-09": {
+   "ar": "التهاب الكبد الفيروسي أ",
+   "en": "Hepatitis A",
+   "tier": "weekly",
+   "keywords": [
+    "hepatitis a"
+   ],
+   "severity": 0.25,
+   "climate": "waterborne",
+   "cases_ref": 5000
+  },
+  "WKL-10": {
+   "ar": "التهاب الكبد الفيروسي ب",
+   "en": "Hepatitis B",
+   "tier": "weekly",
+   "keywords": [
+    "hepatitis b"
+   ],
+   "severity": 0.25,
+   "climate": "default",
+   "cases_ref": 5000
+  },
+  "WKL-11": {
+   "ar": "التهاب الكبد الفيروسي ج",
+   "en": "Hepatitis C",
+   "tier": "weekly",
+   "keywords": [
+    "hepatitis c"
+   ],
+   "severity": 0.25,
+   "climate": "default",
+   "cases_ref": 5000
+  },
+  "WKL-12": {
+   "ar": "متلازمة العوز المناعي (الإيدز)",
+   "en": "HIV (AIDS)",
+   "tier": "weekly",
+   "keywords": [
+    "hiv"
+   ],
+   "severity": 0.4,
+   "climate": "default",
+   "cases_ref": 5000
+  },
+  "WKL-13": {
+   "ar": "الأنفلونزا الموسمية",
+   "en": "Influenza (Seasonal)",
+   "tier": "weekly",
+   "keywords": [
+    "avian influenza",
+    "bird flu",
+    "h5n1",
+    "influenza"
+   ],
+   "severity": 0.2,
+   "climate": "cool",
+   "cases_ref": 5000
+  },
+  "WKL-14": {
+   "ar": "الجذام",
+   "en": "Leprosy",
+   "tier": "weekly",
+   "keywords": [
+    "leprosy"
+   ],
+   "severity": 0.25,
+   "climate": "default",
+   "cases_ref": 5000
+  },
+  "WKL-15": {
+   "ar": "البرداء (الملاريا)",
+   "en": "Malaria",
+   "tier": "weekly",
+   "keywords": [
+    "malaria"
+   ],
+   "severity": 0.4,
+   "climate": "vector",
+   "cases_ref": 20000
+  },
+  "WKL-16": {
+   "ar": "الدرن المقاوم للأدوية (MDR-TB)",
+   "en": "MDR-TB",
+   "tier": "weekly",
+   "keywords": [
+    "drug-resistant tuberculosis",
+    "mdr-tb",
+    "multidrug-resistant tuberculosis"
+   ],
+   "severity": 0.6,
+   "climate": "cool",
+   "cases_ref": 5000
+  },
+  "WKL-17": {
+   "ar": "النكاف",
+   "en": "Mumps",
+   "tier": "weekly",
+   "keywords": [
+    "mumps"
+   ],
+   "severity": 0.25,
+   "climate": "cool",
+   "cases_ref": 5000
+  },
+  "WKL-18": {
+   "ar": "الكزاز غير الوليدي",
+   "en": "Other Tetanus",
+   "tier": "weekly",
+   "keywords": [
+    "tetanus"
+   ],
+   "severity": 0.5,
+   "climate": "default",
+   "cases_ref": 5000
+  },
+  "WKL-19": {
+   "ar": "الدرن الرئوي (السل)",
+   "en": "Pulmonary Tuberculosis",
+   "tier": "weekly",
+   "keywords": [
+    "tuberculosis"
+   ],
+   "severity": 0.4,
+   "climate": "cool",
+   "cases_ref": 5000
+  },
+  "WKL-20": {
+   "ar": "حمى الريكتسيا",
+   "en": "Rickettsioses",
+   "tier": "weekly",
+   "keywords": [
+    "rickettsia",
+    "rickettsioses",
+    "spotted fever"
+   ],
+   "severity": 0.25,
+   "climate": "vector",
+   "cases_ref": 5000
+  },
+  "WKL-21": {
+   "ar": "البلهارسيا",
+   "en": "Schistosomiasis",
+   "tier": "weekly",
+   "keywords": [
+    "schistosomiasis",
+    "bilharzia"
+   ],
+   "severity": 0.25,
+   "climate": "waterborne",
+   "cases_ref": 5000
+  },
+  "WKL-22": {
+   "ar": "الزهري",
+   "en": "Syphilis",
+   "tier": "weekly",
+   "keywords": [
+    "syphilis"
+   ],
+   "severity": 0.25,
+   "climate": "default",
+   "cases_ref": 5000
+  },
+  "WKL-23": {
+   "ar": "الدرن خارج الرئة",
+   "en": "Extra-Pulmonary TB",
+   "tier": "weekly",
+   "keywords": [],
+   "severity": 0.3,
+   "climate": "default",
+   "cases_ref": 5000
+  },
+  "WKL-24": {
+   "ar": "التيفويد والباراتيفويد",
+   "en": "Typhoid & Paratyphoid",
+   "tier": "weekly",
+   "keywords": [
+    "typhoid",
+    "paratyphoid"
+   ],
+   "severity": 0.4,
+   "climate": "waterborne",
+   "cases_ref": 5000
+  },
+  "WKL-25": {
+   "ar": "التهاب كبدي غير محدد (E)",
+   "en": "Hepatitis Unspecified (E)",
+   "tier": "weekly",
+   "keywords": [
+    "hepatitis e"
+   ],
+   "severity": 0.3,
+   "climate": "waterborne",
+   "cases_ref": 5000
+  },
+  "WKL-26": {
+   "ar": "الليشمانيا الحشوية (الكالازار)",
+   "en": "Visceral Leishmaniasis",
+   "tier": "weekly",
+   "keywords": [
+    "visceral leishmaniasis",
+    "kala-azar",
+    "kala azar"
+   ],
+   "severity": 0.5,
+   "climate": "vector",
+   "cases_ref": 5000
+  },
+  "WKL-27": {
+   "ar": "الفيروس التنفسي المخلوي (RSV)",
+   "en": "Respiratory Syncytial Virus",
+   "tier": "weekly",
+   "keywords": [
+    "respiratory syncytial",
+    "rsv"
+   ],
+   "severity": 0.25,
+   "climate": "cool",
+   "cases_ref": 5000
+  },
+  "WKL-28": {
+   "ar": "التهاب الدماغ (غرب النيل)",
+   "en": "Encephalitis / West Nile",
+   "tier": "weekly",
+   "keywords": [
+    "west nile"
+   ],
+   "severity": 0.5,
+   "climate": "vector",
+   "cases_ref": 5000
+  },
+  "WKL-29": {
+   "ar": "كوفيد-19",
+   "en": "COVID-19",
+   "tier": "weekly",
+   "keywords": [
+    "covid-19",
+    "covid",
+    "sars-cov-2"
+   ],
+   "severity": 0.3,
+   "climate": "cool",
+   "cases_ref": 5000
+  }
+ }
+}
