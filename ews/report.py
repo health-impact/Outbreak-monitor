@@ -26,6 +26,7 @@ def find_root():
 ROOT = find_root()
 DATA_PATH = ROOT / "data" / "risk_data.json"
 HISTORY_PATH = ROOT / "data" / "history.json"
+EVENTS_PATH = ROOT / "data" / "events.json"
 OUT_DIR = ROOT / "reports"
 KEEP = 12  # عدد التقارير المحفوظة
 
@@ -51,7 +52,7 @@ def iso_week(d):
     return d.isocalendar()[1]
 
 
-def build_html(data, hist):
+def build_html(data, hist, events=None):
     upd = None
     try:
         upd = datetime.fromisoformat(str(data.get("updated_at")).replace("Z", "+00:00"))
@@ -83,6 +84,17 @@ def build_html(data, hist):
         trend += "</table>"
     else:
         trend = "<p>لا يتوفر بعد سجل كافٍ (يتراكم يومياً).</p>"
+
+    ev_rows = ""
+    for e in (events or [])[:12]:
+        if not e.get("verified"):
+            continue
+        kind = "رسمي" if e.get("official") else "مؤكد بمصدرين"
+        ev_rows += "<tr><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>".format(
+            esc(str(e.get("date", ""))[:10]), esc(e.get("country", "")), esc(e.get("disease", "")),
+            esc((e.get("title", ""))[:90]), esc(kind + " - " + e.get("source", "")))
+    ev_html = ("<table><tr><th>التاريخ</th><th>الدولة</th><th>المرض</th><th>العنوان</th><th>المصدر</th></tr>" + ev_rows + "</table>") \
+        if ev_rows else "<p>لا توجد أحداث معتمدة حديثة.</p>"
 
     srcs = ""
     for s in data.get("sources", []):
@@ -133,10 +145,13 @@ th {{ background: #f1f5f9; }}
 <h2>ثالثاً: اتجاه المؤشر (آخر 7 أيام مسجلة)</h2>
 {trend}
 
-<h2>رابعاً: حالة مصادر البيانات</h2>
+<h2>رابعاً: أحدث الأحداث المعتمدة (رسمية أو مؤكدة بمصدرين)</h2>
+{ev_html}
+
+<h2>خامساً: حالة مصادر البيانات</h2>
 <table><tr><th>المصدر</th><th>الحالة</th><th>ملاحظة</th></tr>{srcs}</table>
 
-<h2>خامساً: المنهجية</h2>
+<h2>سادساً: المنهجية</h2>
 <ul>{meth}</ul>
 
 <p class="note">تنويه: مؤشرات هذا التقرير ناتجة عن نمذجة تقديرية آلية وبيانات منشورة من مصادر خارجية، وليست بلاغات ميدانية مؤكدة.
@@ -184,12 +199,13 @@ def main():
         print("::error::data/risk_data.json غير موجود أو فارغ", file=sys.stderr)
         return 1
     hist = load_json(HISTORY_PATH, {})
+    events = (load_json(EVENTS_PATH, {}) or {}).get("events", [])
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     stem = "rasad-weekly-" + NOW.strftime("%Y-%m-%d")
     html_path = OUT_DIR / (stem + ".html")
     pdf_path = OUT_DIR / (stem + ".pdf")
-    html_path.write_text(build_html(data, hist), encoding="utf-8")
+    html_path.write_text(build_html(data, hist, events), encoding="utf-8")
 
     if not make_pdf(html_path, pdf_path):
         print("::error::فشل توليد PDF (لا Chrome ولا wkhtmltopdf يعملان) — حُفظ التقرير بصيغة HTML: " + str(html_path), file=sys.stderr)
