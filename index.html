@@ -632,6 +632,14 @@ tr:hover { background: var(--bg-card-hover); }
 
     <div class="card">
       <div class="card-title">
+        <span>آخر التفشيات المرصودة</span>
+        <span style="font-size:0.72rem; color:var(--text-muted); font-weight:normal;" id="events-count"></span>
+      </div>
+      <div id="events-box" style="font-size:0.78rem; color:var(--text-muted);">لا توجد أحداث مرصودة حالياً.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
         <span>اتجاه المؤشر العام</span>
         <span style="font-size:0.72rem; color:var(--text-muted); font-weight:normal;" id="trend-range"></span>
       </div>
@@ -1022,7 +1030,7 @@ function updateDataStatusUI(data, live, reason) {
     } else if (sources) {
       var okCount = sources.filter(sourceIsOk).length;
       srcEl.style.color = okCount === sources.length ? 'var(--c-green)' : (okCount === 0 ? 'var(--c-red)' : 'var(--c-yellow)');
-      srcEl.textContent = okCount + ' / ' + sources.length;
+      srcEl.textContent = okCount + ' من ' + sources.length;
       srcSub.textContent = sources.map(function(s) {
         return (sourceIsOk(s) ? '✔ ' : '✖ ') + (s.name || '') + (s.last_sync ? ' (' + s.last_sync + ')' : '');
       }).join(' | ');
@@ -1206,6 +1214,11 @@ function applyData(data, isLive, failReason) {
     if (natSub && natTop) {
       natSub.textContent = 'متوسط القطاعات الست — أعلى قطاع: ' + natTop.name.split(' ')[1] + ' (' + natTop.score + '%)';
     }
+    var noneCnt = data.sectors.filter(function(s) { return s.confidence === 'none'; }).length;
+    if (noneCnt * 2 >= data.sectors.length) {
+      kpi.innerHTML = '<span style="color:var(--text-muted)">غير محدد</span> <span class="badge bg-yellow">بيانات غير كافية</span>';
+      if (natSub) natSub.textContent = 'لا توجد بيانات وبائية حديثة في ' + noneCnt + ' من ' + data.sectors.length + ' قطاعات — الصفر لا يعني غياب الخطر';
+    }
   }
 
   // تحديث كرت الخطر الحرج
@@ -1240,6 +1253,10 @@ function applyData(data, isLive, failReason) {
     dominantEl.style.color = colorMapVar[topSector.level] || 'var(--accent)';
     var shortName = topSector.name.split(' ')[1] || topSector.name;
     dominantEl.innerHTML = shortName + ' <span style="font-size:0.85rem; font-weight:normal">(' + topSector.score + '%)</span>';
+    if (topSector.confidence === 'none') {
+      dominantEl.style.color = 'var(--text-muted)';
+      dominantEl.innerHTML = shortName + ' <span style="font-size:0.85rem; font-weight:normal">(بلا بيانات وبائية حديثة)</span>';
+    }
     dominantSub.textContent = topSector.ports.split('—')[0] + ' — التهديد: ' + topSector.threat.split(' ')[0];
     updateSOPMatrix(topSector.level, topSector);
   }
@@ -1328,6 +1345,74 @@ function applyData(data, isLive, failReason) {
   map.invalidateSize();
 }
 
+async function loadEvents() {
+  var box = document.getElementById('events-box');
+  var cnt = document.getElementById('events-count');
+  if (!box) return;
+  try {
+    var res = await fetch('data/events.json?' + Date.now());
+    if (!res.ok) return;
+    var j = await res.json();
+    var all = j.events || [];
+    if (!all.length) return;
+    box.innerHTML = '';
+    var verifiedCount = all.filter(function(e) { return e.verified; }).length;
+    if (cnt) cnt.textContent = verifiedCount + ' معتمد من ' + all.length;
+    all.slice(0, 12).forEach(function(e) {
+      var row = document.createElement('div');
+      row.style.cssText = 'padding:8px 0; border-bottom:1px solid var(--border); opacity:' + (e.verified ? '1' : '0.65') + ';';
+
+      var head = document.createElement('div');
+      head.style.cssText = 'color:var(--text-main); font-weight:600; font-size:0.8rem; display:flex; gap:6px; align-items:center; flex-wrap:wrap;';
+      var name = document.createElement('span');
+      name.textContent = e.disease + ' — ' + e.country;
+      head.appendChild(name);
+      var tag = document.createElement('span');
+      tag.className = 'badge ' + (e.official ? 'bg-green' : (e.verified ? 'bg-yellow' : ''));
+      if (!e.official && !e.verified) tag.style.background = '#475569';
+      tag.style.fontSize = '0.65rem';
+      tag.textContent = e.official ? 'رسمي' : (e.verified ? 'مؤكد بمصدرين' : 'غير مؤكد');
+      head.appendChild(tag);
+      if (e.role === 'domestic') {
+        var dm = document.createElement('span');
+        dm.style.cssText = 'color:var(--c-red); font-size:0.68rem;';
+        dm.textContent = 'داخل ليبيا';
+        head.appendChild(dm);
+      } else if (e.role === 'watch') {
+        var wt = document.createElement('span');
+        wt.style.cssText = 'color:var(--text-muted); font-size:0.68rem;';
+        wt.textContent = 'مراقبة إضافية';
+        head.appendChild(wt);
+      }
+      row.appendChild(head);
+
+      var title = (e.title || '');
+      if (title.length > 110) title = title.slice(0, 110) + '…';
+      var line = document.createElement(/^https?:\/\//.test(e.url || '') ? 'a' : 'div');
+      if (line.tagName === 'A') {
+        line.href = e.url;
+        line.target = '_blank';
+        line.rel = 'noopener noreferrer';
+        line.style.color = 'var(--accent)';
+        line.style.textDecoration = 'none';
+      }
+      line.style.display = 'block';
+      line.style.margin = '3px 0 2px';
+      line.dir = 'auto';
+      line.textContent = title;
+      row.appendChild(line);
+
+      var meta = document.createElement('div');
+      meta.style.cssText = 'font-size:0.7rem; color:var(--text-muted);';
+      meta.textContent = (e.source || '') + ' · ' + String(e.date || '').slice(0, 10);
+      row.appendChild(meta);
+      box.appendChild(row);
+    });
+  } catch (err) {
+    /* الأحداث اختيارية */
+  }
+}
+
 async function loadTrend() {
   var box = document.getElementById('trend-box');
   var rng = document.getElementById('trend-range');
@@ -1365,6 +1450,7 @@ async function loadTrend() {
 async function initDashboard() {
   renderDiseasesTable(ALL_DISEASES);
   loadTrend();
+  loadEvents();
   setTimeout(function() { map.invalidateSize(); }, 350);
   
   var fallback = {
