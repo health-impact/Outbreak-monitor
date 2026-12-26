@@ -10,70 +10,6 @@
     "mobility": 0.35
   },
   "manual_stale_days": 30,
-  "don_hot_days": 60,
-  "don_warm_days": 180,
-  "diseases": {
-    "IMM-03": {
-      "name": "الهيضة (الكوليرا)",
-      "keywords": [
-        "cholera"
-      ],
-      "severity": 0.7,
-      "climate": "waterborne",
-      "cases_ref": 5000
-    },
-    "WKL-15": {
-      "name": "البرداء (الملاريا)",
-      "keywords": [
-        "malaria"
-      ],
-      "severity": 0.4,
-      "climate": "vector",
-      "cases_ref": 20000
-    },
-    "IMM-07": {
-      "name": "الالتهاب السحائي الوبائي",
-      "keywords": [
-        "meningitis",
-        "meningococcal"
-      ],
-      "severity": 0.8,
-      "climate": "dry",
-      "cases_ref": 1000
-    },
-    "IMM-06": {
-      "name": "الحصبة",
-      "keywords": [
-        "measles"
-      ],
-      "severity": 0.5,
-      "climate": "default",
-      "cases_ref": 2000
-    },
-    "WKL-13": {
-      "name": "الأنفلونزا الموسمية",
-      "keywords": [
-        "influenza"
-      ],
-      "severity": 0.2,
-      "climate": "cool",
-      "cases_ref": 5000
-    },
-    "IMM-09": {
-      "name": "الحميات النزفية الفيروسية",
-      "keywords": [
-        "hemorrhagic",
-        "ebola",
-        "marburg",
-        "lassa",
-        "crimean",
-        "rift valley"
-      ],
-      "severity": 1.0,
-      "climate": "default",
-      "cases_ref": 100
-    }
-  },
   "sectors": [
     {
       "id": "SD",
@@ -191,5 +127,99 @@
     "cooldown_hours": 24,
     "max_data_age_hours": 3,
     "site_url": "https://health-impact.github.io/Outbreak-monitor1/"
+  },
+  "countries": [
+    {
+      "id": "SD",
+      "ar": "السودان",
+      "en": "Sudan",
+      "regex": "(?<!South )\\bSudan\\b",
+      "role": "sector"
+    },
+    {
+      "id": "TD",
+      "ar": "تشاد",
+      "en": "Chad",
+      "regex": "\\bChad\\b",
+      "role": "sector"
+    },
+    {
+      "id": "NE",
+      "ar": "النيجر",
+      "en": "Niger",
+      "regex": "\\bNiger\\b",
+      "role": "sector"
+    },
+    {
+      "id": "TN",
+      "ar": "تونس",
+      "en": "Tunisia",
+      "regex": "\\bTunisia\\b",
+      "role": "sector"
+    },
+    {
+      "id": "EG",
+      "ar": "مصر",
+      "en": "Egypt",
+      "regex": "\\bEgypt\\b",
+      "role": "sector"
+    },
+    {
+      "id": "DZ",
+      "ar": "الجزائر",
+      "en": "Algeria",
+      "regex": "\\bAlgeria\\b",
+      "role": "sector"
+    },
+    {
+      "id": "LY",
+      "ar": "ليبيا",
+      "en": "Libya",
+      "regex": "\\bLibya\\b",
+      "role": "domestic"
+    },
+    {
+      "id": "IT",
+      "ar": "إيطاليا",
+      "en": "Italy",
+      "regex": "\\bItaly\\b",
+      "role": "watch"
+    },
+    {
+      "id": "MT",
+      "ar": "مالطا",
+      "en": "Malta",
+      "regex": "\\bMalta\\b",
+      "role": "watch"
+    }
+  ],
+  "official_domains": [
+    "who.int",
+    "ecdc.europa.eu",
+    "africacdc.org",
+    "reliefweb.int",
+    "unicef.org",
+    "un.org",
+    "unocha.org",
+    "cdc.gov",
+    "msf.org",
+    "icrc.org",
+    "ifrc.org",
+    "ncdc.ly",
+    "health.gov.ly"
+  ],
+  "news": {
+    "google_news": true,
+    "verify_min_sources": 2,
+    "official_max_days": 180,
+    "news_max_days": 45,
+    "store_items": 80,
+    "extra_feeds": []
+  },
+  "event_signals": {
+    "official_hot_days": 60,
+    "official_warm_days": 180,
+    "verified_hot_days": 14,
+    "verified_warm_days": 45
   }
 }
