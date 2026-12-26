@@ -1,6 +1,22 @@
 {
- "updated_at": "2026-12-26T16:09:22.001341+00:00",
+ "updated_at": "2026-12-26T20:42:40.900138+00:00",
  "events": [
+  {
+   "id": "3f659202b3aa",
+   "date": "2026-12-26T08:09:56+00:00",
+   "country_id": "IT",
+   "country": "إيطاليا",
+   "role": "watch",
+   "disease_code": "WKL-29",
+   "disease": "كوفيد-19",
+   "tier": "weekly",
+   "title": "Italy reports nearly 900 COVID hospitalisations amid spread of Perijove variant - Free Press Kashmir",
+   "source": "Free Press Kashmir",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQS1lLN3Z3eXY5cFdyVi1nV2Vjb3RkNGtRcWFoNWZWRzRxWW1XMFdCSlR2R3I4NXMxSDdfSjRycjRfalRkTUR5NVkxdTRkbXpHM0lCUk5OUk9WV3ljMWRMVlBHd0ZUQnVxN0RZRkh4aXFudVFwazBxVS1qUVlGYWs3NVNjaDRfM2QtMUctTm9jdzU1N19YZGcwZC1JbFRaWWI4OGNNc2tGV0hWZ1B1Mjg5LW9VNmt1RG0yME9YcUd30gHDAUFVX3lxTFBZcHZyTUh5cGtYNllPQ3N5Rl93ZUNjUFE5OFlXcE45akIyR2VZbVdZN2ZCTDQyN1VsaDU0ZmEtcGZVaXQ2REduX0xXSjFUbTJrVDc1UzRIamYtOVpqdUpvb3pCVVN5Z3FWcjBfMjRncFhOVE4xcnZJX3ljUjZ2UnRWbkRlYS1CQlFvOWxsQm16RzQ5d2dWOWRNYUJUNjlPTnUtTlBzb3A1RjJSWW5IcVVfbWN0a3dUWnliTk54ZGNic3lVbw?oc=5",
+   "official": false,
+   "sources_count": 12,
+   "verified": true
+  },
   {
    "id": "c5c4ed3f11ef",
    "date": "2026-12-25T23:54:10+00:00",
@@ -14,12 +30,12 @@
    "source": "Howl.link",
    "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1ZbWRzQlZYNVJVendHUmFIV0xfTHFEcXpmNl9FbWlBbHlramFMLTY3bHZmSzhpSGRqYkxB?oc=5",
    "official": false,
-   "sources_count": 11,
+   "sources_count": 12,
    "verified": true
   },
   {
    "id": "05ceaf0d8a55",
-   "date": "2026-12-25T17:40:55+00:00",
+   "date": "2026-12-25T18:06:51+00:00",
    "country_id": "IT",
    "country": "إيطاليا",
    "role": "watch",
@@ -28,9 +44,9 @@
    "tier": "weekly",
    "title": "New Covid Outbreak as Perijove Variant Spreads in US & Europe: 900 Hospitalised in Italy | Vantage - Firstpost",
    "source": "Firstpost",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxORDlFY0lxSDZkYTlHVnN2MzBmREpheDZiX1ZPMUJXUnhwS05hSkk3ekRkN2Z6SUdVWDBFYlBYTlpqWloxWHE3b085SHRiWW9oYjIxMWpVc0U0NHRZZ1drU3NxaGhpNEwtRExwdWdZa0hMRFhPYy1Dd0YtSkNFcnV3ZjZQMjY0aTdqcWVHYi1JTGFYR2daeDVULW1hc2FFZFdTTVM4TE4wOHpnTlZJVmcxMU5GX1A2cjhWdjMyOEx2YThaV0NxajlnYkM0cVRVd3JYT1BXeXRuMzJneHdQZ3fSAeMBQVVfeXFMTTkyZ3VjcHVscklNdWVaNmhEdXQ5RzlVRFM2Z0IxUnlKNjBpTDJKeGNQMEtBZGUzMVJDZ0dMNjZ0VmROd0FRTVAxNXhZTm9aWVh0N2VsX2dONkZQYklBeXd6cFFndmVsXzg1N251eFo2eEt0V1ZVT29KYmpEOS12dUhuZ2lCWFVrcTVGSkhNRUVxN0RXeVdhYVRaQXZVbWlaX0tyejRoM3BIQWxydk9NM0VsdVE0dWRYaVh4WjRmNERmS1h1cDUyYnczRHlpMVJVNGZrU1h2VlRWZldiRzdUVS00Vlk?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxObFJtNGc4WVpqT2MxRTBkZkYyTllPenFvbVo0Z1ZaNDFjTnBjU3paaUhWdmdkRHBJWmtLMFB0cFdRZ0FOaXVEb3dWTnBKa3pDNUZrWGU3MW1NRy1rSkJLa3c4SWhySXlFSWhaSUsyRW1od1VoTzdQSjZxUGVxWG1YRHRqMXQwTlFYOV9QcnBSOTdWeGlOcU8wOHF2VG9mUzk3aGZYVUZHaXRPV2xkWC1MQ0QwVXFYeUN2R3JxYWxWT1pRWmxOMTVJbVJQUjFGak5ubkN1Y0oyTjVKSkZJN1M2ck5hZllvQzRGbUI2eg?oc=5",
    "official": false,
-   "sources_count": 11,
+   "sources_count": 12,
    "verified": true
   },
   {
@@ -46,7 +62,7 @@
    "source": "News18",
    "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQLUlLVXNuTkNxdEt4VG92V2tEODNFNEpmV3I5bDJDbkNMUTdGS1dfUG16V25WNkwwUjRRYnFwY0RNd21MU0RZOWZKeWRSZWdwMGJNMG9GbVM1RFM0S1E5MTl2bkduS2J1S3hsdkhfQU9fblRFblNpWFFEbmlZTmM2WHFKWVRKWDlvNjBFTG5PbThoc0x0MUlra1ZFb2REaTRLdFlPYm9VR1ZJeElmUUZqeEIyME80d0t3QmFfelBHemxZdE5JckFhalhsQ2tmZHJQQllYZFNYd0ZQZkNlQmNiYVhjWGdsSTJpQ094aVpId9IB9AFBVV95cUxPSThmY3lJNmgxMHpmR19CWVpFZmdBeFJzUklRUk9adGh0V20yLTNyc3Jwb2V1WTZiR1dLdmk5Vk9nQ2JXRWl5c3g3NkpPWWZhUVlaZHJrVWhPLXBQMUhFZ2JVd19JY1NOM1U4N3BTQ1ZtQWJnM0o2SEZCSFFPM0dJTDFTUllvUUJyMTlnV3FVQkxNSVVUai1GZVRLZXd1Mkl1bmhkcDhmYVlIMW56bjhBRHQySG5DNmFoWFZLbl9aalJWMkxyWnByZzRmVHBURFZpb2xtcjZpX0REbFVmRDN6SktTRkhrLWx5TXQyZDZPMmJPRXha?oc=5",
    "official": false,
-   "sources_count": 11,
+   "sources_count": 12,
    "verified": true
   },
   {
@@ -62,7 +78,7 @@
    "source": "Tuko News",
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQMTN4LXhZdHdiNzhndk10dk1vQl9kNVp6aTc3WWlzMnVZa3VNekhzNi1aM0hIRi04SFgtdUs1QzVNSVR3bWl3UzVoOFR2SWxBVEx5SmtaU0JqYXotblFjVUstOE9zVjJIc3U5Z3JvbEF4ZVdCRXpxbkZoZ1pSQWl6YnloNzJNME1RTUZEREFEaXNQN242VGhFY1FOcw?oc=5",
    "official": false,
-   "sources_count": 11,
+   "sources_count": 12,
    "verified": true
   },
   {
@@ -78,7 +94,7 @@
    "source": "CNBC TV18",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQQWNIOTFZcTVPcV9iaXljaUo4Wk0yWTUtb1Z5M3VpdnVEYTBSZVBFT1pDc0d6ODhlQzVVMk9BR1FrOF9EQXBGeEg2OEo0UEdtY1Q5M0JJOFA4cjM1S2EybEZobU85R0xjdVAzRWJjY1o3bExST1ZfUWhKSG9BVjJtMGNKSDgxSlNSYlV1ZkJvRGNTRng3WjI5dmpEZUFKUnEzb0FYRVNSd0puZlVmSEltQl80NXFTUdIBuwFBVV95cUxOaFNnZ0hmQzZ4bHJBTkljbzZGT2Z0eHNiTmpuaGNnbkJfa1JpMGt1TEhkQklQWGY5Z0NpZlFrT3hpaHFfT3VQR0FWOXlLM2RQTlZWc0F4VWhDTjJRUV9IOThWaHl3UHBrWXhmWGFvYzlCVXlWdU5PSVpOU1NCeG9BRUdaaXRIdmg1eWdkU2hvN3FSc2FscmQ4elk2eWxOWF8zYWpGZGNkaHlQN01KYzlSeVpBVWxlUktqWW5J?oc=5",
    "official": false,
-   "sources_count": 11,
+   "sources_count": 12,
    "verified": true
   },
   {
@@ -94,7 +110,7 @@
    "source": "NDTV",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSTdiTlNPN3JZd0p0WDIxVU1xSERnazFfMnF0MEhHY2kwbHBNYUplcHU0Y2E3U2pPam9QeGktZkFXcERKUnd1V0xCVWZXc1NQLXZHYjJNSTVtc1M1ejQtNC15QjdFMFVSaVBHNGlhdDlhdHZBRnl6ajEtQXRZd1pKclI0MnNseWJiX2xRcW5SblRlRnhqTmhxSXRNWmd6TTJSVldDMmFUa3NtQ1dYdERhTU5EdnpLUQ?oc=5",
    "official": false,
-   "sources_count": 11,
+   "sources_count": 12,
    "verified": true
   },
   {
@@ -110,7 +126,7 @@
    "source": "Heraldo USA",
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPeHNTYlNqNVJTaUhOVG1kR0xIcWZEWnpqRktqOGN6ZXRWeHZrUFZvSXBMWC10bGlHYW51XzI0WHJTSGZiWk9FWkdOd1BjUlFENHN0ekFxdkxCRGZfSUpZLTR0VW9yNUdwdVRVOVRaSXVuUFlSNDgwdDRFYXQzOGdVOW9WLVhGU2VuZTRtZWplMXQ5c1lYbnRZSGRqVGEyWXlFVUZldXJLb05reFJGMVdsd18wQXFZVlM5Vm0w?oc=5",
    "official": false,
-   "sources_count": 11,
+   "sources_count": 12,
    "verified": true
   },
   {
@@ -126,7 +142,7 @@
    "source": "BeritaJejaring.co.id",
    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9TcU4xR3VOeVR3N2ljRTdrSXV2MWVaekZrcXY5TXVkNFRmck5IR3dQWnVXVHg0R2tUTGp0eGZWRzM5cUVka0lyZmJKdkh6emJVOTV6cXFHUENtQ0lMRDlDTE14QjJjcFkwc2RIOXQ1cVpoUFE4UUpB?oc=5",
    "official": false,
-   "sources_count": 11,
+   "sources_count": 12,
    "verified": true
   },
   {
@@ -158,7 +174,7 @@
    "source": "NDTV Profit",
    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNNUEtYWtUdlFESFU0RTNvSWI5NnJubEZUUFBVWkNza1RDYlZlbWxXZ3NYTHRINEp0WFF2YmNYSlFpdUtmbnh0ZGZkeVpOVXd6Z2RITHRPWS1IRkV6NXFSNlhTSUJ5WmY5dmo3UG9CVVVzQkJyQkFZQWkwckhLcnpNdnVDYW1ZRnpROW5tSFBYTkpKcjFxX0FabElFWjdRcEwxTFhIUTJCajBPdWcwa0ZySXBSc0xOV0dydVJfMUlLaGs3NGpZNC1KWUln?oc=5",
    "official": false,
-   "sources_count": 11,
+   "sources_count": 12,
    "verified": true
   },
   {
@@ -174,7 +190,7 @@
    "source": "Tempo.co English",
    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNY0xlTmlGZWdzcWZBN2FXaS0zMENLamRRNmo1cV9Fb05vR25PVkxEbURXS3VNaEl3Vk1tZ0h0dWdjTE43Y2R5UUxLSnB5OXNkeGFVUWtjWVJIM3JJdXhKM0EtU3p5RDR5Qk81THUxS2QtQzY1bHREUnlxeWFXVTZxejN2alZpWUhVYWlETTBB?oc=5",
    "official": false,
-   "sources_count": 11,
+   "sources_count": 12,
    "verified": true
   },
   {
@@ -190,7 +206,7 @@
    "source": "The Peninsula Qatar",
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNYnFNUF93MU80RDA4c0Y5ZXMyTEFDNmhZSS1FdjYyamxxMTZxSmNOZVk5SlVxVEZ1a3JBZ1pTbzhRcXQ2SlhHR0MtT0RrVHoyZnQ4SW5na0NGOVhjUm9aVS01Qjh1YXFUSm5YSDB1VDBrZUNFRnFPbzZBTGcydkpKbE51N2Q0ZTFQNmYxc0hzTW44a1FyU1gyQWE2VDdnMFh6VVdBR0FMMWZDeVhoaERj?oc=5",
    "official": false,
-   "sources_count": 11,
+   "sources_count": 12,
    "verified": true
   },
   {
