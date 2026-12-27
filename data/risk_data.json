@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T00:29:48.308198+00:00",
+  "updated_at": "2026-12-27T06:57:44.180338+00:00",
   "national_score": 0.0,
   "national_max": {
     "id": "SD",
@@ -22,31 +22,31 @@
     {
       "name": "Open-Meteo",
       "status": "ok",
-      "last_sync": "2026-12-27 00:29 UTC",
+      "last_sync": "2026-12-27 06:57 UTC",
       "note": "6/6 قطاعات"
     },
     {
       "name": "WHO DON",
       "status": "ok",
-      "last_sync": "2026-12-27 00:29 UTC",
+      "last_sync": "2026-12-27 06:57 UTC",
       "note": "100 إشعاراً"
     },
     {
       "name": "ECDC (كوليرا)",
-      "status": "error",
-      "last_sync": "2026-12-27 00:29 UTC",
-      "note": "HTTPError: 429 Client Error: Too Many Requests for url: https://www.ecdc.europa.eu/en/public-health-events/2006-EIP-00031"
+      "status": "ok",
+      "last_sync": "2026-12-27 06:57 UTC",
+      "note": "0 حالات بأرقام حديثة"
     },
     {
       "name": "أخبار (Google News)",
       "status": "ok",
-      "last_sync": "2026-12-27 00:29 UTC",
+      "last_sync": "2026-12-27 06:57 UTC",
       "note": "9/9 دول"
     },
     {
       "name": "إدخال يدوي",
       "status": "error",
-      "last_sync": "2026-12-27 00:29 UTC",
+      "last_sync": "2026-12-27 06:57 UTC",
       "note": "0 إدخالات حديثة"
     }
   ],
@@ -70,8 +70,8 @@
         23.3
       ],
       "weather": {
-        "temp_c": 9.4,
-        "humidity": 73,
+        "temp_c": 9.2,
+        "humidity": 66,
         "rain_mm": 0.0
       },
       "epi": {
@@ -108,8 +108,8 @@
         14.64
       ],
       "weather": {
-        "temp_c": 7.2,
-        "humidity": 64,
+        "temp_c": 5.1,
+        "humidity": 70,
         "rain_mm": 0.0
       },
       "epi": {
@@ -145,8 +145,8 @@
         10.18
       ],
       "weather": {
-        "temp_c": 6.8,
-        "humidity": 67,
+        "temp_c": 3.8,
+        "humidity": 76,
         "rain_mm": 0.0
       },
       "epi": {
@@ -154,7 +154,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.05,
+        "climate_suitability": 0.0,
         "activity": 0.0,
         "severity": 0.8,
         "mobility": 0.5,
@@ -182,8 +182,8 @@
         11.57
       ],
       "weather": {
-        "temp_c": 14.3,
-        "humidity": 65,
+        "temp_c": 11.5,
+        "humidity": 79,
         "rain_mm": 0.0
       },
       "epi": {
@@ -191,7 +191,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.53,
+        "climate_suitability": 0.68,
         "activity": 0.0,
         "severity": 0.5,
         "mobility": 0.5,
@@ -220,8 +220,8 @@
         25.05
       ],
       "weather": {
-        "temp_c": 10.7,
-        "humidity": 65,
+        "temp_c": 9.4,
+        "humidity": 84,
         "rain_mm": 0.0
       },
       "epi": {
@@ -229,7 +229,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.72,
+        "climate_suitability": 0.78,
         "activity": 0.0,
         "severity": 0.2,
         "mobility": 0.5,
@@ -257,8 +257,8 @@
         9.5
       ],
       "weather": {
-        "temp_c": 8.3,
-        "humidity": 73,
+        "temp_c": 5.8,
+        "humidity": 87,
         "rain_mm": 0.0
       },
       "epi": {
@@ -277,5 +277,5 @@
       "verified_events_30d": 0
     }
   ],
-  "flash_report": "🚨 بلاغ عاجل لإدارة الرصد والاستجابة السريعة:\nالمرض: الهيضة (الكوليرا) (IMM-03)\nالقطاع: قطاع السودان (الجنوب الشرقي)\nالمنافذ المستهدفة: منفذ العوينات البري — مطار الكفرة\nالبلديات المهددة: الكفرة، تازربو، ربيانة\nمؤشر التهديد المحسوب: 0.0% (المستوى: GREEN)\nالطقس الميداني بالمنفذ: 9.4°C، رطوبة 73%\nتنبيه: لا توجد بيانات وبائية حديثة لهذا القطاع؛ المؤشر لا يعني غياب الخطر.\nالتوجيه: مواصلة الرصد الروتيني وتسجيل القادمين عبر المنافذ."
+  "flash_report": "🚨 بلاغ عاجل لإدارة الرصد والاستجابة السريعة:\nالمرض: الهيضة (الكوليرا) (IMM-03)\nالقطاع: قطاع السودان (الجنوب الشرقي)\nالمنافذ المستهدفة: منفذ العوينات البري — مطار الكفرة\nالبلديات المهددة: الكفرة، تازربو، ربيانة\nمؤشر التهديد المحسوب: 0.0% (المستوى: GREEN)\nالطقس الميداني بالمنفذ: 9.2°C، رطوبة 66%\nتنبيه: لا توجد بيانات وبائية حديثة لهذا القطاع؛ المؤشر لا يعني غياب الخطر.\nالتوجيه: مواصلة الرصد الروتيني وتسجيل القادمين عبر المنافذ."
 }
