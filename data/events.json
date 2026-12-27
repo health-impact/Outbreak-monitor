@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T06:57:44.180338+00:00",
+ "updated_at": "2026-12-27T14:20:58.156739+00:00",
  "events": [
   {
    "id": "3f659202b3aa",
@@ -61,6 +61,38 @@
    "title": "New Covid Outbreak as Perijove Variant Spreads in US & Europe: 900 Hospitalised in Italy | Vantage - Firstpost",
    "source": "Firstpost",
    "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxObFJtNGc4WVpqT2MxRTBkZkYyTllPenFvbVo0Z1ZaNDFjTnBjU3paaUhWdmdkRHBJWmtLMFB0cFdRZ0FOaXVEb3dWTnBKa3pDNUZrWGU3MW1NRy1rSkJLa3c4SWhySXlFSWhaSUsyRW1od1VoTzdQSjZxUGVxWG1YRHRqMXQwTlFYOV9QcnBSOTdWeGlOcU8wOHF2VG9mUzk3aGZYVUZHaXRPV2xkWC1MQ0QwVXFYeUN2R3JxYWxWT1pRWmxOMTVJbVJQUjFGak5ubkN1Y0oyTjVKSkZJN1M2ck5hZllvQzRGbUI2eg?oc=5",
+   "official": false,
+   "sources_count": 12,
+   "verified": true
+  },
+  {
+   "id": "71eb7fa26db7",
+   "date": "2026-12-25T15:07:34+00:00",
+   "country_id": "IT",
+   "country": "إيطاليا",
+   "role": "watch",
+   "disease_code": "WKL-13",
+   "disease": "الأنفلونزا الموسمية",
+   "tier": "weekly",
+   "title": "Italy records 835 thousand respiratory infections with influenza leading and COVID-19 continuing to spread - المتداول العربي",
+   "source": "المتداول العربي",
+   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOa3FVdGk0MDBibzRHcDdabXB1RzU4d1VMc3FJdmF0enB4bVh1cGxMc1ZFYWxHR2pUY2pkdGlNbkZJbW5sQUR0YXJDcnduUVZmOWlKSEtlTXpNN1oyaDBVRWYwQ05VLXNZLVRhRE5pbzhNWjNnb3o4VmpaaXY3VXI2dnRWcXZVXzdHNVdzVWJ5Z1R6aVdhN2NIWUQ3THdib1hBNTZ0QXVtOUlURU5tM2N3WEctVHBVOWd0S3JmajdzZlBBejFCTk0xc01fUjdaMDNES3JsMl80Z0Q3bzFkUW5zelljYVhxMVRBTjFWRVVMbw?oc=5",
+   "official": false,
+   "sources_count": 1,
+   "verified": false
+  },
+  {
+   "id": "d1d8daf545eb",
+   "date": "2026-12-25T15:07:34+00:00",
+   "country_id": "IT",
+   "country": "إيطاليا",
+   "role": "watch",
+   "disease_code": "WKL-29",
+   "disease": "كوفيد-19",
+   "tier": "weekly",
+   "title": "Italy records 835 thousand respiratory infections with influenza leading and COVID-19 continuing to spread - المتداول العربي",
+   "source": "المتداول العربي",
+   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOa3FVdGk0MDBibzRHcDdabXB1RzU4d1VMc3FJdmF0enB4bVh1cGxMc1ZFYWxHR2pUY2pkdGlNbkZJbW5sQUR0YXJDcnduUVZmOWlKSEtlTXpNN1oyaDBVRWYwQ05VLXNZLVRhRE5pbzhNWjNnb3o4VmpaaXY3VXI2dnRWcXZVXzdHNVdzVWJ5Z1R6aVdhN2NIWUQ3THdib1hBNTZ0QXVtOUlURU5tM2N3WEctVHBVOWd0S3JmajdzZlBBejFCTk0xc01fUjdaMDNES3JsMl80Z0Q3bzFkUW5zelljYVhxMVRBTjFWRVVMbw?oc=5",
    "official": false,
    "sources_count": 12,
    "verified": true
@@ -146,19 +178,19 @@
    "verified": true
   },
   {
-   "id": "2034b77af763",
-   "date": "2026-12-23T17:02:00+00:00",
-   "country_id": "IT",
-   "country": "إيطاليا",
-   "role": "watch",
-   "disease_code": "WKL-29",
-   "disease": "كوفيد-19",
-   "tier": "weekly",
-   "title": "Italy Reports COVID-19 Surge as Experts Urge Winter Vaccination - BeritaJejaring.co.id",
-   "source": "BeritaJejaring.co.id",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9TcU4xR3VOeVR3N2ljRTdrSXV2MWVaekZrcXY5TXVkNFRmck5IR3dQWnVXVHg0R2tUTGp0eGZWRzM5cUVka0lyZmJKdkh6emJVOTV6cXFHUENtQ0lMRDlDTE14QjJjcFkwc2RIOXQ1cVpoUFE4UUpB?oc=5",
-   "official": false,
-   "sources_count": 12,
+   "id": "5d3c7278355a",
+   "date": "2026-12-23T14:57:06+00:00",
+   "country_id": "SD",
+   "country": "السودان",
+   "role": "sector",
+   "disease_code": "IMM-01",
+   "disease": "الشلل الرخو الحاد",
+   "tier": "immediate",
+   "title": "Sudan advances nationwide polio outbreak response in 12 states - World Health Organization (WHO)",
+   "source": "World Health Organization (WHO)",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdFh6ZEJyRE03c2lxZ0N5c2JvSGtaaVpUM3h5WHVjc1ZCY0stM3MxWFViemw0bXBaT1Y2d09GdlV6elg4ekxTYW1FTllydGJkYlJPMWNVbGhZV0k0dW9jUU5LUjNqU3FUQ1FpdEYwNU9wcVF2SGVwNnIxazE0b21VcVl5aGVrMHhJbEdTN1h6dHFpTXZub1Z5QlROaFZIalhoajdTajZCa3Bpd28?oc=5",
+   "official": true,
+   "sources_count": 1,
    "verified": true
   },
   {
