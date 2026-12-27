@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-26T20:42:40.900138+00:00",
+ "updated_at": "2026-12-27T00:29:48.308198+00:00",
  "events": [
   {
    "id": "3f659202b3aa",
@@ -13,6 +13,22 @@
    "title": "Italy reports nearly 900 COVID hospitalisations amid spread of Perijove variant - Free Press Kashmir",
    "source": "Free Press Kashmir",
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQS1lLN3Z3eXY5cFdyVi1nV2Vjb3RkNGtRcWFoNWZWRzRxWW1XMFdCSlR2R3I4NXMxSDdfSjRycjRfalRkTUR5NVkxdTRkbXpHM0lCUk5OUk9WV3ljMWRMVlBHd0ZUQnVxN0RZRkh4aXFudVFwazBxVS1qUVlGYWs3NVNjaDRfM2QtMUctTm9jdzU1N19YZGcwZC1JbFRaWWI4OGNNc2tGV0hWZ1B1Mjg5LW9VNmt1RG0yME9YcUd30gHDAUFVX3lxTFBZcHZyTUh5cGtYNllPQ3N5Rl93ZUNjUFE5OFlXcE45akIyR2VZbVdZN2ZCTDQyN1VsaDU0ZmEtcGZVaXQ2REduX0xXSjFUbTJrVDc1UzRIamYtOVpqdUpvb3pCVVN5Z3FWcjBfMjRncFhOVE4xcnZJX3ljUjZ2UnRWbkRlYS1CQlFvOWxsQm16RzQ5d2dWOWRNYUJUNjlPTnUtTlBzb3A1RjJSWW5IcVVfbWN0a3dUWnliTk54ZGNic3lVbw?oc=5",
+   "official": false,
+   "sources_count": 12,
+   "verified": true
+  },
+  {
+   "id": "b45e52fbbebc",
+   "date": "2026-12-26T07:50:22+00:00",
+   "country_id": "IT",
+   "country": "إيطاليا",
+   "role": "watch",
+   "disease_code": "WKL-29",
+   "disease": "كوفيد-19",
+   "tier": "weekly",
+   "title": "Covid Surges In Italy As China Reports MERS Cases: Symptoms, Risks And What We Know - NDTV Profit",
+   "source": "NDTV Profit",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNWjAycGo4QXhmVER0T0RaYzQ0LXdoY01uYmtRWHhzOF9yQ0xwYlEyZkVyZDZjUmZmQWk3UEtmVlRxM29YQzhVSm80RGlaRzlOTzRDTURMVUZaZ3ExZHNGeGxOZFIta2ZwZlVJNklCU2V3cDVSOU5wSHc0b2M0eDhBSC1Vak5XMmxtcjRyZlpscDFUQlB0Z01aamg4QlVVV19JS3prWW10c21BSFR5R1dUaU5BZW9qQ0VQYVZRamZYVTU?oc=5",
    "official": false,
    "sources_count": 12,
    "verified": true
@@ -143,22 +159,6 @@
    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9TcU4xR3VOeVR3N2ljRTdrSXV2MWVaekZrcXY5TXVkNFRmck5IR3dQWnVXVHg0R2tUTGp0eGZWRzM5cUVka0lyZmJKdkh6emJVOTV6cXFHUENtQ0lMRDlDTE14QjJjcFkwc2RIOXQ1cVpoUFE4UUpB?oc=5",
    "official": false,
    "sources_count": 12,
-   "verified": true
-  },
-  {
-   "id": "5d3c7278355a",
-   "date": "2026-12-23T14:57:06+00:00",
-   "country_id": "SD",
-   "country": "السودان",
-   "role": "sector",
-   "disease_code": "IMM-01",
-   "disease": "الشلل الرخو الحاد",
-   "tier": "immediate",
-   "title": "Sudan advances nationwide polio outbreak response in 12 states - World Health Organization (WHO)",
-   "source": "World Health Organization (WHO)",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdFh6ZEJyRE03c2lxZ0N5c2JvSGtaaVpUM3h5WHVjc1ZCY0stM3MxWFViemw0bXBaT1Y2d09GdlV6elg4ekxTYW1FTllydGJkYlJPMWNVbGhZV0k0dW9jUU5LUjNqU3FUQ1FpdEYwNU9wcVF2SGVwNnIxazE0b21VcVl5aGVrMHhJbEdTN1h6dHFpTXZub1Z5QlROaFZIalhoajdTajZCa3Bpd28?oc=5",
-   "official": true,
-   "sources_count": 1,
    "verified": true
   },
   {
