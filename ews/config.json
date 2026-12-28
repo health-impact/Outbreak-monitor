@@ -206,7 +206,8 @@
     "icrc.org",
     "ifrc.org",
     "ncdc.ly",
-    "health.gov.ly"
+    "health.gov.ly",
+    "au.int"
   ],
   "news": {
     "verify_min_sources": 2,
