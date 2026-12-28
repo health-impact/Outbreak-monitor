@@ -31,17 +31,25 @@ OUTBREAK_TERMS = re.compile(
 )
 
 
-def _get_text(url, attempts=3):
+BROWSER_UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
+              "Chrome/124.0 Safari/537.36")
+
+
+def _get_text(url, attempts=2, backoff=3, browser=False):
     last = None
+    headers = dict(HEADERS)
+    if browser:
+        headers.update({"User-Agent": BROWSER_UA, "Accept-Language": "en-US,en;q=0.9",
+                        "Accept": "application/rss+xml, application/xml, text/xml, application/json, */*"})
     for i in range(attempts):
         try:
-            r = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
+            r = requests.get(url, headers=headers, timeout=TIMEOUT)
             r.raise_for_status()
             return r.text
         except Exception as e:  # noqa: BLE001
             last = e
             if i < attempts - 1:
-                time.sleep(2 * (i + 1))
+                time.sleep(backoff * (i + 1))
     raise last
 
 
@@ -102,7 +110,7 @@ def parse_feed(xml_text):
                     break
         src_name, src_url = "", ""
         for ch in it:
-            if ch.tag.split("}")[-1] == "source":
+            if ch.tag.split("}")[-1].lower() == "source":
                 src_name = (ch.text or "").strip()
                 src_url = ch.attrib.get("url", "")
         items.append({
@@ -142,6 +150,59 @@ def classify(text, dis_matchers, ctr_matchers):
     return codes[:3], ctrs[:3]
 
 
+QUERY_TERMS = ('outbreak OR epidemic OR cholera OR measles OR meningitis OR malaria OR '
+               '"hemorrhagic fever" OR diphtheria OR plague')
+
+
+def fetch_gdelt(country_en):
+    """GDELT DOC API: مجاني وبدون مفتاح ويعمل عادةً من خوادم CI."""
+    import json as _json
+    q = f'{country_en} ({QUERY_TERMS}) sourcelang:english'
+    url = ("https://api.gdeltproject.org/api/v2/doc/doc?query=" + quote_plus(q) +
+           "&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc")
+    txt = _get_text(url, attempts=2, backoff=7)
+    data = _json.loads(txt)
+    items = []
+    for a in data.get("articles", []):
+        try:
+            dt = datetime.strptime(a["seendate"], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+        except (KeyError, ValueError):
+            continue
+        dom = (a.get("domain") or domain_of(a.get("url", ""))).lower()
+        dom = dom[4:] if dom.startswith("www.") else dom
+        items.append({"title": strip_tags(a.get("title", "")), "link": a.get("url", ""), "date": dt, "summary": "",
+                      "source_name": dom, "source_url": "https://" + dom if dom else ""})
+    return items
+
+
+def fetch_google(country_en):
+    q = f'{country_en} ({QUERY_TERMS} OR "disease") when:14d'
+    url = "https://news.google.com/rss/search?q=" + quote_plus(q) + "&hl=en&gl=US&ceid=US:en"
+    return parse_feed(_get_text(url, attempts=2, backoff=3, browser=True))
+
+
+def fetch_bing(country_en):
+    from urllib.parse import parse_qs
+    q = f'{country_en} ({QUERY_TERMS})'
+    url = "https://www.bing.com/news/search?q=" + quote_plus(q) + "&format=rss&setlang=en"
+    items = parse_feed(_get_text(url, attempts=2, backoff=3, browser=True))
+    for it in items:  # رابط Bing وسيط: نستخرج الرابط الحقيقي للناشر
+        if "bing.com/news/apiclick" in (it.get("link") or ""):
+            real = parse_qs(urlparse(it["link"]).query).get("url", [""])[0]
+            if real:
+                it["link"] = real
+        if not it.get("source_url"):
+            it["source_url"] = "https://" + domain_of(it.get("link", "")) if it.get("link") else ""
+    return items
+
+
+PROVIDERS = {
+    "gdelt": ("أخبار (GDELT)", fetch_gdelt, 5.5),
+    "google": ("أخبار (Google News)", fetch_google, 1.5),
+    "bing": ("أخبار (Bing News)", fetch_bing, 1.5),
+}
+
+
 def google_news_url(country_en):
     q = f'{country_en} (outbreak OR epidemic OR cholera OR measles OR meningitis OR malaria OR "hemorrhagic fever" OR "disease") when:14d'
     return "https://news.google.com/rss/search?q=" + quote_plus(q) + "&hl=en&gl=US&ceid=US:en"
@@ -163,19 +224,29 @@ def collect(cfg, registry, now, don_items=None):
                 "title": it["title"], "link": it.get("url") or "https://www.who.int/emergencies/disease-outbreak-news",
                 "date": it["date"], "summary": "", "source_name": "WHO", "source_url": "https://www.who.int"}))
 
-    # --- Google News
-    if news_cfg.get("google_news", True):
-        ok, fail, last_err = 0, 0, None
-        for c in countries:
+    # --- مزودو الأخبار (كلها تُجمع لزيادة فرص التحقق بمصدرين)
+    wanted = news_cfg.get("providers") or (["gdelt", "google", "bing"] if news_cfg.get("google_news", True) else [])
+    for pname in wanted:
+        if pname not in PROVIDERS:
+            continue
+        label, fn, gap = PROVIDERS[pname]
+        ok, fail, consecutive, last_err = 0, 0, 0, None
+        for idx, c in enumerate(countries):
+            if consecutive >= 3:  # قاطع دائرة: لا نضيّع الوقت إن كان المصدر محجوباً
+                fail += len(countries) - idx
+                break
             try:
-                for it in parse_feed(_get_text(google_news_url(c["en"]))):
+                for it in fn(c["en"]):
                     raw.append(("news", it))
                 ok += 1
+                consecutive = 0
             except Exception as e:  # noqa: BLE001
                 fail += 1
-                last_err = f"{type(e).__name__}: {e}"
-                print(f"تحذير: فشل Google News ({c['en']}) — {last_err}", file=sys.stderr)
-        status.append({"name": "أخبار (Google News)", "ok": ok > 0,
+                consecutive += 1
+                last_err = f"{type(e).__name__}: {str(e)[:120]}"
+                print(f"تحذير: فشل {label} ({c['en']}) — {last_err}", file=sys.stderr)
+            time.sleep(gap)
+        status.append({"name": label, "ok": ok > 0,
                        "note": f"{ok}/{ok + fail} دول" + (f" — {last_err}" if last_err and not ok else "")})
 
     # --- خلاصات إضافية
