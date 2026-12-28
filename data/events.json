@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-28T12:45:44.257543+00:00",
+ "updated_at": "2026-12-28T12:52:21.017000+00:00",
  "events": [
   {
    "id": "3f659202b3aa",
@@ -253,6 +253,38 @@
    "title": "Official end of the cholera epidemic in Chad - Atlas Global de Riesgo",
    "source": "Atlas Global de Riesgo",
    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOeFdSR3NwVjFMRmJjdXE4Nk5iMllEY3B3aE5XZl93UTctUW5CVmdYTkwyT0hVWkxWR2szSmE0N3hMYWJOWTFpWmlDWi1KNTl3ZjJlUGVTVGZScnZKQ3RVVGNmek4wRnlEYVM3eGlQNHlPWFViTng2T2k1dzlmZVhYVU5R?oc=5",
+   "official": false,
+   "sources_count": 1,
+   "verified": false
+  },
+  {
+   "id": "0428224bf75d",
+   "date": "2026-12-16T14:43:00+00:00",
+   "country_id": "SD",
+   "country": "السودان",
+   "role": "sector",
+   "disease_code": "IMM-03",
+   "disease": "الهيضة (الكوليرا)",
+   "tier": "immediate",
+   "title": "Sudan Reports 4 Dengue Deaths in a Week",
+   "source": "The Rio Times",
+   "url": "https://www.riotimesonline.com/sudan-four-dengue-deaths-khartoum-cases-rise/",
+   "official": false,
+   "sources_count": 1,
+   "verified": false
+  },
+  {
+   "id": "5c6e23bb8305",
+   "date": "2026-12-16T14:43:00+00:00",
+   "country_id": "SD",
+   "country": "السودان",
+   "role": "sector",
+   "disease_code": "WKL-15",
+   "disease": "البرداء (الملاريا)",
+   "tier": "weekly",
+   "title": "Sudan Reports 4 Dengue Deaths in a Week",
+   "source": "The Rio Times",
+   "url": "https://www.riotimesonline.com/sudan-four-dengue-deaths-khartoum-cases-rise/",
    "official": false,
    "sources_count": 1,
    "verified": false
