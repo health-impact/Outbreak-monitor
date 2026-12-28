@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="محمد جلال النفاتي">
 <title>منظومة رصد | الإنذار المبكر والتنبؤ بالأوبئة العابرة للحدود</title>
 
 <!-- الخط الرسمي -->
@@ -687,6 +688,7 @@ tr:hover { background: var(--bg-card-hover); }
 </div>
 
 <footer class="page-footer">
+  <div style="margin-bottom:6px; color:var(--text-main); font-weight:600;">تصميم وتطوير: محمد جلال النفاتي</div>
   منظومة رصد أداة دعم قرار تعتمد على نمذجة تقديرية وبيانات منشورة من مصادر خارجية، وليست بديلاً عن الإبلاغ الرسمي ولا عن التقييم الوبائي الميداني المؤكد.
   <br><a href="reports/latest.pdf" style="color:var(--accent);">📄 آخر تقرير أسبوعي (PDF)</a>
 </footer>
@@ -765,6 +767,7 @@ tr:hover { background: var(--bg-card-hover); }
         <div style="margin-top:22px; border-top:1px solid #94a3b8; padding-top:4px; font-weight:normal; font-size:0.72rem; color:#64748b;">التوقيع والختم (لا يُعدّ التقرير معتمداً بدونهما)</div>
       </div>
     </div>
+    <div style="margin-top:14px; font-size:0.72rem; color:#64748b; text-align:center;">تصميم وتطوير المنظومة: محمد جلال النفاتي</div>
   </div>
 </div>
 
@@ -1357,7 +1360,7 @@ async function loadEvents() {
     if (!all.length) return;
     box.innerHTML = '';
     var verifiedCount = all.filter(function(e) { return e.verified; }).length;
-    if (cnt) cnt.textContent = verifiedCount + ' معتمد من ' + all.length;
+    if (cnt) cnt.textContent = verifiedCount + ' موثَّق من ' + all.length;
     all.slice(0, 12).forEach(function(e) {
       var row = document.createElement('div');
       row.style.cssText = 'padding:8px 0; border-bottom:1px solid var(--border); opacity:' + (e.verified ? '1' : '0.65') + ';';
