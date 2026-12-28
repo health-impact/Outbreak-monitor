@@ -134,7 +134,7 @@ def send_email(subject, text):
 def compose_event(e, site_url):
     kind = "رسمي" if e.get("official") else f"مؤكد بـ {e.get('sources_count', 2)} مصادر"
     lines = [
-        f"📰 حدث تفشٍّ جديد معتمد — {e['disease']} — {e['country']}",
+        f"📰 حدث تفشٍّ جديد موثَّق — {e['disease']} — {e['country']}",
         e["title"],
         f"المصدر: {e.get('source', '')} ({kind})",
     ]
@@ -147,7 +147,7 @@ def compose_event(e, site_url):
 
 
 def process_events(state, acfg, mode):
-    """تنبيه بالأحداث المعتمدة الجديدة (أمراض الإبلاغ الفوري، أو أي حدث داخل ليبيا)."""
+    """تنبيه بالأحداث الموثَّقة الجديدة (أمراض الإبلاغ الفوري، أو أي حدث داخل ليبيا)."""
     ev = (load_json(EVENTS_PATH, {}) or {}).get("events", [])
     cand = [e for e in ev if e.get("verified") and (e.get("tier") == "immediate" or e.get("role") == "domestic")]
     seen = state.get("seen_events")
