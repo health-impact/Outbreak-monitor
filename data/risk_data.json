@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-28T05:44:22.487394+00:00",
+  "updated_at": "2026-12-28T11:15:31.306782+00:00",
   "national_score": 0.0,
   "national_max": {
     "id": "SD",
     "score": 0.0
   },
   "events_summary": {
-    "total": 16,
-    "verified": 13
+    "total": 0,
+    "verified": 0
   },
   "methodology": [
     "المؤشر العام = المتوسط الحسابي لمؤشرات القطاعات الست؛ ويُعرض أعلى قطاع بجانبه.",
@@ -22,31 +22,31 @@
     {
       "name": "Open-Meteo",
       "status": "ok",
-      "last_sync": "2026-12-28 05:44 UTC",
+      "last_sync": "2026-12-28 11:15 UTC",
       "note": "6/6 قطاعات"
     },
     {
       "name": "WHO DON",
       "status": "ok",
-      "last_sync": "2026-12-28 05:44 UTC",
+      "last_sync": "2026-12-28 11:15 UTC",
       "note": "100 إشعاراً"
     },
     {
       "name": "ECDC (كوليرا)",
       "status": "ok",
-      "last_sync": "2026-12-28 05:44 UTC",
+      "last_sync": "2026-12-28 11:15 UTC",
       "note": "0 حالات بأرقام حديثة"
     },
     {
       "name": "أخبار (Google News)",
-      "status": "ok",
-      "last_sync": "2026-12-28 05:44 UTC",
-      "note": "9/9 دول"
+      "status": "error",
+      "last_sync": "2026-12-28 11:15 UTC",
+      "note": "0/9 دول — HTTPError: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=Malta+%28outbreak+OR+epidemic+OR+cholera+OR+measles+OR+meningitis+OR+malaria+OR+%22hemorrhagic+fever%22+OR+%22disease%22%29+when%3A14d&hl=en&gl=US&ceid=US:en"
     },
     {
       "name": "إدخال يدوي",
       "status": "error",
-      "last_sync": "2026-12-28 05:44 UTC",
+      "last_sync": "2026-12-28 11:15 UTC",
       "note": "0 إدخالات حديثة"
     }
   ],
@@ -70,8 +70,8 @@
         23.3
       ],
       "weather": {
-        "temp_c": 4.7,
-        "humidity": 73,
+        "temp_c": 16.8,
+        "humidity": 41,
         "rain_mm": 0.0
       },
       "epi": {
@@ -79,7 +79,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.0,
+        "climate_suitability": 0.16,
         "activity": 0.0,
         "severity": 0.7,
         "mobility": 0.5,
@@ -108,8 +108,8 @@
         14.64
       ],
       "weather": {
-        "temp_c": 5.2,
-        "humidity": 60,
+        "temp_c": 15.5,
+        "humidity": 29,
         "rain_mm": 0.0
       },
       "epi": {
@@ -117,7 +117,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.0,
+        "climate_suitability": 0.05,
         "activity": 0.0,
         "severity": 0.4,
         "mobility": 0.5,
@@ -145,8 +145,8 @@
         10.18
       ],
       "weather": {
-        "temp_c": 3.0,
-        "humidity": 79,
+        "temp_c": 16.7,
+        "humidity": 30,
         "rain_mm": 0.0
       },
       "epi": {
@@ -154,7 +154,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.0,
+        "climate_suitability": 0.67,
         "activity": 0.0,
         "severity": 0.8,
         "mobility": 0.5,
@@ -182,8 +182,8 @@
         11.57
       ],
       "weather": {
-        "temp_c": 11.8,
-        "humidity": 74,
+        "temp_c": 14.5,
+        "humidity": 61,
         "rain_mm": 0.0
       },
       "epi": {
@@ -191,7 +191,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.66,
+        "climate_suitability": 0.53,
         "activity": 0.0,
         "severity": 0.5,
         "mobility": 0.5,
@@ -220,8 +220,8 @@
         25.05
       ],
       "weather": {
-        "temp_c": 8.1,
-        "humidity": 93,
+        "temp_c": 14.8,
+        "humidity": 69,
         "rain_mm": 0.0
       },
       "epi": {
@@ -229,7 +229,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.84,
+        "climate_suitability": 0.51,
         "activity": 0.0,
         "severity": 0.2,
         "mobility": 0.5,
@@ -257,8 +257,8 @@
         9.5
       ],
       "weather": {
-        "temp_c": 1.9,
-        "humidity": 90,
+        "temp_c": 13.2,
+        "humidity": 46,
         "rain_mm": 0.0
       },
       "epi": {
@@ -277,5 +277,5 @@
       "verified_events_30d": 0
     }
   ],
-  "flash_report": "🚨 بلاغ عاجل لإدارة الرصد والاستجابة السريعة:\nالمرض: الهيضة (الكوليرا) (IMM-03)\nالقطاع: قطاع السودان (الجنوب الشرقي)\nالمنافذ المستهدفة: منفذ العوينات البري — مطار الكفرة\nالبلديات المهددة: الكفرة، تازربو، ربيانة\nمؤشر التهديد المحسوب: 0.0% (المستوى: GREEN)\nالطقس الميداني بالمنفذ: 4.7°C، رطوبة 73%\nتنبيه: لا توجد بيانات وبائية حديثة لهذا القطاع؛ المؤشر لا يعني غياب الخطر.\nالتوجيه: مواصلة الرصد الروتيني وتسجيل القادمين عبر المنافذ."
+  "flash_report": "🚨 بلاغ عاجل لإدارة الرصد والاستجابة السريعة:\nالمرض: الهيضة (الكوليرا) (IMM-03)\nالقطاع: قطاع السودان (الجنوب الشرقي)\nالمنافذ المستهدفة: منفذ العوينات البري — مطار الكفرة\nالبلديات المهددة: الكفرة، تازربو، ربيانة\nمؤشر التهديد المحسوب: 0.0% (المستوى: GREEN)\nالطقس الميداني بالمنفذ: 16.8°C، رطوبة 41%\nتنبيه: لا توجد بيانات وبائية حديثة لهذا القطاع؛ المؤشر لا يعني غياب الخطر.\nالتوجيه: مواصلة الرصد الروتيني وتسجيل القادمين عبر المنافذ."
 }
