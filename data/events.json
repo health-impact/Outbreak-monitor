@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T23:37:48.364152+00:00",
+ "updated_at": "2026-12-28T05:44:22.487394+00:00",
  "events": [
   {
    "id": "3f659202b3aa",
@@ -175,22 +175,6 @@
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPeHNTYlNqNVJTaUhOVG1kR0xIcWZEWnpqRktqOGN6ZXRWeHZrUFZvSXBMWC10bGlHYW51XzI0WHJTSGZiWk9FWkdOd1BjUlFENHN0ekFxdkxCRGZfSUpZLTR0VW9yNUdwdVRVOVRaSXVuUFlSNDgwdDRFYXQzOGdVOW9WLVhGU2VuZTRtZWplMXQ5c1lYbnRZSGRqVGEyWXlFVUZldXJLb05reFJGMVdsd18wQXFZVlM5Vm0w?oc=5",
    "official": false,
    "sources_count": 12,
-   "verified": true
-  },
-  {
-   "id": "5d3c7278355a",
-   "date": "2026-12-23T14:57:06+00:00",
-   "country_id": "SD",
-   "country": "السودان",
-   "role": "sector",
-   "disease_code": "IMM-01",
-   "disease": "الشلل الرخو الحاد",
-   "tier": "immediate",
-   "title": "Sudan advances nationwide polio outbreak response in 12 states - World Health Organization (WHO)",
-   "source": "World Health Organization (WHO)",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdFh6ZEJyRE03c2lxZ0N5c2JvSGtaaVpUM3h5WHVjc1ZCY0stM3MxWFViemw0bXBaT1Y2d09GdlV6elg4ekxTYW1FTllydGJkYlJPMWNVbGhZV0k0dW9jUU5LUjNqU3FUQ1FpdEYwNU9wcVF2SGVwNnIxazE0b21VcVl5aGVrMHhJbEdTN1h6dHFpTXZub1Z5QlROaFZIalhoajdTajZCa3Bpd28?oc=5",
-   "official": true,
-   "sources_count": 1,
    "verified": true
   },
   {
