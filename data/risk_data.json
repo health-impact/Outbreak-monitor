@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-28T12:52:21.017000+00:00",
-  "national_score": 7.6,
+  "updated_at": "2026-12-28T16:03:41.939110+00:00",
+  "national_score": 7.5,
   "national_max": {
     "id": "SD",
-    "score": 45.6
+    "score": 44.9
   },
   "events_summary": {
-    "total": 19,
-    "verified": 14
+    "total": 20,
+    "verified": 15
   },
   "methodology": [
     "المؤشر العام = المتوسط الحسابي لمؤشرات القطاعات الست؛ ويُعرض أعلى قطاع بجانبه.",
@@ -22,43 +22,43 @@
     {
       "name": "Open-Meteo",
       "status": "ok",
-      "last_sync": "2026-12-28 12:52 UTC",
+      "last_sync": "2026-12-28 16:03 UTC",
       "note": "6/6 قطاعات"
     },
     {
       "name": "WHO DON",
       "status": "ok",
-      "last_sync": "2026-12-28 12:52 UTC",
+      "last_sync": "2026-12-28 16:03 UTC",
       "note": "100 إشعاراً"
     },
     {
       "name": "ECDC (كوليرا)",
       "status": "ok",
-      "last_sync": "2026-12-28 12:52 UTC",
+      "last_sync": "2026-12-28 16:03 UTC",
       "note": "0 حالات بأرقام حديثة"
     },
     {
       "name": "أخبار (GDELT)",
       "status": "ok",
-      "last_sync": "2026-12-28 12:52 UTC",
-      "note": "5/9 دول"
+      "last_sync": "2026-12-28 16:03 UTC",
+      "note": "1/9 دول"
     },
     {
       "name": "أخبار (Google News)",
       "status": "ok",
-      "last_sync": "2026-12-28 12:52 UTC",
+      "last_sync": "2026-12-28 16:03 UTC",
       "note": "9/9 دول"
     },
     {
       "name": "أخبار (Bing News)",
       "status": "ok",
-      "last_sync": "2026-12-28 12:52 UTC",
+      "last_sync": "2026-12-28 16:03 UTC",
       "note": "9/9 دول"
     },
     {
       "name": "إدخال يدوي",
       "status": "error",
-      "last_sync": "2026-12-28 12:52 UTC",
+      "last_sync": "2026-12-28 16:03 UTC",
       "note": "0 إدخالات حديثة"
     }
   ],
@@ -74,7 +74,7 @@
       ],
       "threat": "الشلل الرخو الحاد (IMM-01)",
       "threat_code": "IMM-01",
-      "score": 45.6,
+      "score": 44.9,
       "level": "yellow",
       "confidence": "medium",
       "coords": [
@@ -82,8 +82,8 @@
         23.3
       ],
       "weather": {
-        "temp_c": 17.4,
-        "humidity": 38,
+        "temp_c": 15.4,
+        "humidity": 41,
         "rain_mm": 0.0
       },
       "epi": {
@@ -91,7 +91,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.18,
+        "climate_suitability": 0.13,
         "activity": 0.8,
         "severity": 0.8,
         "mobility": 0.5,
@@ -102,10 +102,10 @@
         {
           "code": "IMM-01",
           "name": "الشلل الرخو الحاد",
-          "score": 45.6,
+          "score": 44.9,
           "activity": 0.8,
           "severity": 0.8,
-          "climate_suitability": 0.18,
+          "climate_suitability": 0.13,
           "evidence": "events",
           "events": 1
         }
@@ -131,8 +131,8 @@
         14.64
       ],
       "weather": {
-        "temp_c": 16.7,
-        "humidity": 28,
+        "temp_c": 16.4,
+        "humidity": 29,
         "rain_mm": 0.0
       },
       "epi": {
@@ -140,7 +140,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.17,
+        "climate_suitability": 0.14,
         "activity": 0.0,
         "severity": 0.4,
         "mobility": 0.5,
@@ -168,8 +168,8 @@
         10.18
       ],
       "weather": {
-        "temp_c": 19.4,
-        "humidity": 22,
+        "temp_c": 19.8,
+        "humidity": 20,
         "rain_mm": 0.0
       },
       "epi": {
@@ -177,7 +177,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.8,
+        "climate_suitability": 0.83,
         "activity": 0.0,
         "severity": 0.8,
         "mobility": 0.5,
@@ -205,8 +205,8 @@
         11.57
       ],
       "weather": {
-        "temp_c": 16.3,
-        "humidity": 57,
+        "temp_c": 15.9,
+        "humidity": 64,
         "rain_mm": 0.0
       },
       "epi": {
@@ -214,7 +214,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.43,
+        "climate_suitability": 0.45,
         "activity": 0.0,
         "severity": 0.5,
         "mobility": 0.5,
@@ -243,8 +243,8 @@
         25.05
       ],
       "weather": {
-        "temp_c": 15.8,
-        "humidity": 61,
+        "temp_c": 13.9,
+        "humidity": 68,
         "rain_mm": 0.0
       },
       "epi": {
@@ -252,7 +252,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.46,
+        "climate_suitability": 0.55,
         "activity": 0.0,
         "severity": 0.2,
         "mobility": 0.5,
@@ -280,8 +280,8 @@
         9.5
       ],
       "weather": {
-        "temp_c": 15.7,
-        "humidity": 37,
+        "temp_c": 15.0,
+        "humidity": 36,
         "rain_mm": 0.0
       },
       "epi": {
@@ -289,7 +289,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.08,
+        "climate_suitability": 0.0,
         "activity": 0.0,
         "severity": 1.0,
         "mobility": 0.5,
@@ -300,5 +300,5 @@
       "verified_events_30d": 0
     }
   ],
-  "flash_report": "🚨 بلاغ عاجل لإدارة الرصد والاستجابة السريعة:\nالمرض: الشلل الرخو الحاد (IMM-01)\nالقطاع: قطاع السودان (الجنوب الشرقي)\nالمنافذ المستهدفة: منفذ العوينات البري — مطار الكفرة\nالبلديات المهددة: الكفرة، تازربو، ربيانة\nمؤشر التهديد المحسوب: 45.6% (المستوى: YELLOW)\nالطقس الميداني بالمنفذ: 17.4°C، رطوبة 38%\nالتوجيه: تفعيل الرصد النشط وفحص الوافدين فوراً، وتأمين المخزون الوقائي بمستشفى القطاع."
+  "flash_report": "🚨 بلاغ عاجل لإدارة الرصد والاستجابة السريعة:\nالمرض: الشلل الرخو الحاد (IMM-01)\nالقطاع: قطاع السودان (الجنوب الشرقي)\nالمنافذ المستهدفة: منفذ العوينات البري — مطار الكفرة\nالبلديات المهددة: الكفرة، تازربو، ربيانة\nمؤشر التهديد المحسوب: 44.9% (المستوى: YELLOW)\nالطقس الميداني بالمنفذ: 15.4°C، رطوبة 41%\nالتوجيه: تفعيل الرصد النشط وفحص الوافدين فوراً، وتأمين المخزون الوقائي بمستشفى القطاع."
 }
