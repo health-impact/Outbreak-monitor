@@ -209,12 +209,16 @@
     "health.gov.ly"
   ],
   "news": {
-    "google_news": true,
     "verify_min_sources": 2,
     "official_max_days": 180,
     "news_max_days": 45,
     "store_items": 80,
-    "extra_feeds": []
+    "extra_feeds": [],
+    "providers": [
+      "gdelt",
+      "google",
+      "bing"
+    ]
   },
   "event_signals": {
     "official_hot_days": 60,
