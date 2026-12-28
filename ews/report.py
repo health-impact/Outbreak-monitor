@@ -94,7 +94,7 @@ def build_html(data, hist, events=None):
             esc(str(e.get("date", ""))[:10]), esc(e.get("country", "")), esc(e.get("disease", "")),
             esc((e.get("title", ""))[:90]), esc(kind + " - " + e.get("source", "")))
     ev_html = ("<table><tr><th>التاريخ</th><th>الدولة</th><th>المرض</th><th>العنوان</th><th>المصدر</th></tr>" + ev_rows + "</table>") \
-        if ev_rows else "<p>لا توجد أحداث معتمدة حديثة.</p>"
+        if ev_rows else "<p>لا توجد أحداث موثَّقة حديثة.</p>"
 
     srcs = ""
     for s in data.get("sources", []):
@@ -145,7 +145,7 @@ th {{ background: #f1f5f9; }}
 <h2>ثالثاً: اتجاه المؤشر (آخر 7 أيام مسجلة)</h2>
 {trend}
 
-<h2>رابعاً: أحدث الأحداث المعتمدة (رسمية أو مؤكدة بمصدرين)</h2>
+<h2>رابعاً: أحدث الأحداث الموثَّقة (رسمية أو مؤكدة بمصدرين)</h2>
 {ev_html}
 
 <h2>خامساً: حالة مصادر البيانات</h2>
@@ -158,7 +158,7 @@ th {{ background: #f1f5f9; }}
 المنظومة أداة دعم قرار ولا تُغني عن الإبلاغ الرسمي عبر القنوات المعتمدة ولا عن التقييم الوبائي الميداني.</p>
 
 <table class="sig"><tr>
-<td>إعداد: وحدة الرصد والتحليل (آلي)</td>
+<td>إعداد: وحدة الرصد والتحليل (آلي)<br><span style="font-weight:normal;font-size:11px">تصميم وتطوير المنظومة: محمد جلال النفاتي</span></td>
 <td>اعتماد: المشرف العام على المنظومة<br><span style="font-weight:normal;font-size:11px">التوقيع والختم: ______________</span></td>
 </tr></table>
 </body></html>"""
