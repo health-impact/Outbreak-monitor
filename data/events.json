@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29T07:59:36.992690+00:00",
+ "updated_at": "2026-12-29T16:21:46.025525+00:00",
  "events": [
   {
    "id": "fd235b502828",
@@ -14,8 +14,8 @@
    "source": "NewVision.co.ug",
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQTGFnZEQxYndHMFhhOURPVTFDSWVMSXRXMEQ0d21RYkNmVkxvVEg4bmIwTnZfRnZIMzE4TUtyLWl5S043dlZWZGFpX2hab2oxWUFIY2VtRHdFM0JPeU1vTnNpMmIxLWR1Yy13NVpDTWJIOGxwc1VLaXM2di10dHh6d1RjbzYwY0FIQW5TYTJpRHYzVk9RdGlJS0lEWFJpSktlcWJQMTFFU1c?oc=5",
    "official": false,
-   "sources_count": 2,
-   "verified": true
+   "sources_count": 1,
+   "verified": false
   },
   {
    "id": "3f659202b3aa",
@@ -30,7 +30,7 @@
    "source": "Free Press Kashmir",
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQS1lLN3Z3eXY5cFdyVi1nV2Vjb3RkNGtRcWFoNWZWRzRxWW1XMFdCSlR2R3I4NXMxSDdfSjRycjRfalRkTUR5NVkxdTRkbXpHM0lCUk5OUk9WV3ljMWRMVlBHd0ZUQnVxN0RZRkh4aXFudVFwazBxVS1qUVlGYWs3NVNjaDRfM2QtMUctTm9jdzU1N19YZGcwZC1JbFRaWWI4OGNNc2tGV0hWZ1B1Mjg5LW9VNmt1RG0yME9YcUd30gHDAUFVX3lxTFBZcHZyTUh5cGtYNllPQ3N5Rl93ZUNjUFE5OFlXcE45akIyR2VZbVdZN2ZCTDQyN1VsaDU0ZmEtcGZVaXQ2REduX0xXSjFUbTJrVDc1UzRIamYtOVpqdUpvb3pCVVN5Z3FWcjBfMjRncFhOVE4xcnZJX3ljUjZ2UnRWbkRlYS1CQlFvOWxsQm16RzQ5d2dWOWRNYUJUNjlPTnUtTlBzb3A1RjJSWW5IcVVfbWN0a3dUWnliTk54ZGNic3lVbw?oc=5",
    "official": false,
-   "sources_count": 14,
+   "sources_count": 13,
    "verified": true
   },
   {
@@ -46,23 +46,7 @@
    "source": "NDTV Profit",
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNWjAycGo4QXhmVER0T0RaYzQ0LXdoY01uYmtRWHhzOF9yQ0xwYlEyZkVyZDZjUmZmQWk3UEtmVlRxM29YQzhVSm80RGlaRzlOTzRDTURMVUZaZ3ExZHNGeGxOZFIta2ZwZlVJNklCU2V3cDVSOU5wSHc0b2M0eDhBSC1Vak5XMmxtcjRyZlpscDFUQlB0Z01aamg4QlVVV19JS3prWW10c21BSFR5R1dUaU5BZW9qQ0VQYVZRamZYVTU?oc=5",
    "official": false,
-   "sources_count": 14,
-   "verified": true
-  },
-  {
-   "id": "c5c4ed3f11ef",
-   "date": "2026-12-25T23:54:10+00:00",
-   "country_id": "IT",
-   "country": "إيطاليا",
-   "role": "watch",
-   "disease_code": "WKL-29",
-   "disease": "كوفيد-19",
-   "tier": "weekly",
-   "title": "Michael Jaco Situation Update 12.25.26: \"New Covid Outbreak Explodes In Italy And Other Places Throughout The World. Secession Push In US\" - Howl.link",
-   "source": "Howl.link",
-   "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1ZbWRzQlZYNVJVendHUmFIV0xfTHFEcXpmNl9FbWlBbHlramFMLTY3bHZmSzhpSGRqYkxB?oc=5",
-   "official": false,
-   "sources_count": 14,
+   "sources_count": 13,
    "verified": true
   },
   {
@@ -78,7 +62,7 @@
    "source": "Firstpost",
    "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxObFJtNGc4WVpqT2MxRTBkZkYyTllPenFvbVo0Z1ZaNDFjTnBjU3paaUhWdmdkRHBJWmtLMFB0cFdRZ0FOaXVEb3dWTnBKa3pDNUZrWGU3MW1NRy1rSkJLa3c4SWhySXlFSWhaSUsyRW1od1VoTzdQSjZxUGVxWG1YRHRqMXQwTlFYOV9QcnBSOTdWeGlOcU8wOHF2VG9mUzk3aGZYVUZHaXRPV2xkWC1MQ0QwVXFYeUN2R3JxYWxWT1pRWmxOMTVJbVJQUjFGak5ubkN1Y0oyTjVKSkZJN1M2ck5hZllvQzRGbUI2eg?oc=5",
    "official": false,
-   "sources_count": 14,
+   "sources_count": 13,
    "verified": true
   },
   {
@@ -110,7 +94,7 @@
    "source": "المتداول العربي",
    "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOa3FVdGk0MDBibzRHcDdabXB1RzU4d1VMc3FJdmF0enB4bVh1cGxMc1ZFYWxHR2pUY2pkdGlNbkZJbW5sQUR0YXJDcnduUVZmOWlKSEtlTXpNN1oyaDBVRWYwQ05VLXNZLVRhRE5pbzhNWjNnb3o4VmpaaXY3VXI2dnRWcXZVXzdHNVdzVWJ5Z1R6aVdhN2NIWUQ3THdib1hBNTZ0QXVtOUlURU5tM2N3WEctVHBVOWd0S3JmajdzZlBBejFCTk0xc01fUjdaMDNES3JsMl80Z0Q3bzFkUW5zelljYVhxMVRBTjFWRVVMbw?oc=5",
    "official": false,
-   "sources_count": 14,
+   "sources_count": 13,
    "verified": true
   },
   {
@@ -126,7 +110,7 @@
    "source": "News18",
    "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQLUlLVXNuTkNxdEt4VG92V2tEODNFNEpmV3I5bDJDbkNMUTdGS1dfUG16V25WNkwwUjRRYnFwY0RNd21MU0RZOWZKeWRSZWdwMGJNMG9GbVM1RFM0S1E5MTl2bkduS2J1S3hsdkhfQU9fblRFblNpWFFEbmlZTmM2WHFKWVRKWDlvNjBFTG5PbThoc0x0MUlra1ZFb2REaTRLdFlPYm9VR1ZJeElmUUZqeEIyME80d0t3QmFfelBHemxZdE5JckFhalhsQ2tmZHJQQllYZFNYd0ZQZkNlQmNiYVhjWGdsSTJpQ094aVpId9IB9AFBVV95cUxPSThmY3lJNmgxMHpmR19CWVpFZmdBeFJzUklRUk9adGh0V20yLTNyc3Jwb2V1WTZiR1dLdmk5Vk9nQ2JXRWl5c3g3NkpPWWZhUVlaZHJrVWhPLXBQMUhFZ2JVd19JY1NOM1U4N3BTQ1ZtQWJnM0o2SEZCSFFPM0dJTDFTUllvUUJyMTlnV3FVQkxNSVVUai1GZVRLZXd1Mkl1bmhkcDhmYVlIMW56bjhBRHQySG5DNmFoWFZLbl9aalJWMkxyWnByZzRmVHBURFZpb2xtcjZpX0REbFVmRDN6SktTRkhrLWx5TXQyZDZPMmJPRXha?oc=5",
    "official": false,
-   "sources_count": 14,
+   "sources_count": 13,
    "verified": true
   },
   {
@@ -142,7 +126,7 @@
    "source": "Tuko News",
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQMTN4LXhZdHdiNzhndk10dk1vQl9kNVp6aTc3WWlzMnVZa3VNekhzNi1aM0hIRi04SFgtdUs1QzVNSVR3bWl3UzVoOFR2SWxBVEx5SmtaU0JqYXotblFjVUstOE9zVjJIc3U5Z3JvbEF4ZVdCRXpxbkZoZ1pSQWl6YnloNzJNME1RTUZEREFEaXNQN242VGhFY1FOcw?oc=5",
    "official": false,
-   "sources_count": 14,
+   "sources_count": 13,
    "verified": true
   },
   {
@@ -158,7 +142,7 @@
    "source": "CNBC TV18",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQQWNIOTFZcTVPcV9iaXljaUo4Wk0yWTUtb1Z5M3VpdnVEYTBSZVBFT1pDc0d6ODhlQzVVMk9BR1FrOF9EQXBGeEg2OEo0UEdtY1Q5M0JJOFA4cjM1S2EybEZobU85R0xjdVAzRWJjY1o3bExST1ZfUWhKSG9BVjJtMGNKSDgxSlNSYlV1ZkJvRGNTRng3WjI5dmpEZUFKUnEzb0FYRVNSd0puZlVmSEltQl80NXFTUdIBuwFBVV95cUxOaFNnZ0hmQzZ4bHJBTkljbzZGT2Z0eHNiTmpuaGNnbkJfa1JpMGt1TEhkQklQWGY5Z0NpZlFrT3hpaHFfT3VQR0FWOXlLM2RQTlZWc0F4VWhDTjJRUV9IOThWaHl3UHBrWXhmWGFvYzlCVXlWdU5PSVpOU1NCeG9BRUdaaXRIdmg1eWdkU2hvN3FSc2FscmQ4elk2eWxOWF8zYWpGZGNkaHlQN01KYzlSeVpBVWxlUktqWW5J?oc=5",
    "official": false,
-   "sources_count": 14,
+   "sources_count": 13,
    "verified": true
   },
   {
@@ -174,7 +158,7 @@
    "source": "NDTV",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSTdiTlNPN3JZd0p0WDIxVU1xSERnazFfMnF0MEhHY2kwbHBNYUplcHU0Y2E3U2pPam9QeGktZkFXcERKUnd1V0xCVWZXc1NQLXZHYjJNSTVtc1M1ejQtNC15QjdFMFVSaVBHNGlhdDlhdHZBRnl6ajEtQXRZd1pKclI0MnNseWJiX2xRcW5SblRlRnhqTmhxSXRNWmd6TTJSVldDMmFUa3NtQ1dYdERhTU5EdnpLUQ?oc=5",
    "official": false,
-   "sources_count": 14,
+   "sources_count": 13,
    "verified": true
   },
   {
@@ -190,7 +174,7 @@
    "source": "Heraldo USA",
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPeHNTYlNqNVJTaUhOVG1kR0xIcWZEWnpqRktqOGN6ZXRWeHZrUFZvSXBMWC10bGlHYW51XzI0WHJTSGZiWk9FWkdOd1BjUlFENHN0ekFxdkxCRGZfSUpZLTR0VW9yNUdwdVRVOVRaSXVuUFlSNDgwdDRFYXQzOGdVOW9WLVhGU2VuZTRtZWplMXQ5c1lYbnRZSGRqVGEyWXlFVUZldXJLb05reFJGMVdsd18wQXFZVlM5Vm0w?oc=5",
    "official": false,
-   "sources_count": 14,
+   "sources_count": 13,
    "verified": true
   },
   {
@@ -206,7 +190,7 @@
    "source": "Kursiv Media Узбекистан",
    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5SYWFQSmZlbU5HekVHQXkxRUljVVpHZ3NXdno4NXpXLUM4R19zVC1tYURNUHJFZjUtZFhGRVhJWmZqMjJtTUROSEhxTHQ2cVdkRGhpSUhKdzBqdEZQZzBmdnZJVkRnMXgtSXZRTHNuQmg?oc=5",
    "official": false,
-   "sources_count": 14,
+   "sources_count": 13,
    "verified": true
   },
   {
@@ -222,7 +206,7 @@
    "source": "NDTV Profit",
    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNNUEtYWtUdlFESFU0RTNvSWI5NnJubEZUUFBVWkNza1RDYlZlbWxXZ3NYTHRINEp0WFF2YmNYSlFpdUtmbnh0ZGZkeVpOVXd6Z2RITHRPWS1IRkV6NXFSNlhTSUJ5WmY5dmo3UG9CVVVzQkJyQkFZQWkwckhLcnpNdnVDYW1ZRnpROW5tSFBYTkpKcjFxX0FabElFWjdRcEwxTFhIUTJCajBPdWcwa0ZySXBSc0xOV0dydVJfMUlLaGs3NGpZNC1KWUln?oc=5",
    "official": false,
-   "sources_count": 14,
+   "sources_count": 13,
    "verified": true
   },
   {
@@ -238,7 +222,7 @@
    "source": "Tempo.co English",
    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNY0xlTmlGZWdzcWZBN2FXaS0zMENLamRRNmo1cV9Fb05vR25PVkxEbURXS3VNaEl3Vk1tZ0h0dWdjTE43Y2R5UUxLSnB5OXNkeGFVUWtjWVJIM3JJdXhKM0EtU3p5RDR5Qk81THUxS2QtQzY1bHREUnlxeWFXVTZxejN2alZpWUhVYWlETTBB?oc=5",
    "official": false,
-   "sources_count": 14,
+   "sources_count": 13,
    "verified": true
   },
   {
@@ -254,7 +238,7 @@
    "source": "YEN.com.gh on MSN",
    "url": "https://www.msn.com/en-xl/news/other/italy-s-covid-ward-patients-rise-to-899-as-pj21-variant-spreads-across-europe/ar-AA2kbL47",
    "official": false,
-   "sources_count": 14,
+   "sources_count": 13,
    "verified": true
   },
   {
@@ -270,40 +254,8 @@
    "source": "The Peninsula Qatar",
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNYnFNUF93MU80RDA4c0Y5ZXMyTEFDNmhZSS1FdjYyamxxMTZxSmNOZVk5SlVxVEZ1a3JBZ1pTbzhRcXQ2SlhHR0MtT0RrVHoyZnQ4SW5na0NGOVhjUm9aVS01Qjh1YXFUSm5YSDB1VDBrZUNFRnFPbzZBTGcydkpKbE51N2Q0ZTFQNmYxc0hzTW44a1FyU1gyQWE2VDdnMFh6VVdBR0FMMWZDeVhoaERj?oc=5",
    "official": false,
-   "sources_count": 14,
+   "sources_count": 13,
    "verified": true
-  },
-  {
-   "id": "0428224bf75d",
-   "date": "2026-12-16T14:43:00+00:00",
-   "country_id": "SD",
-   "country": "السودان",
-   "role": "sector",
-   "disease_code": "IMM-03",
-   "disease": "الهيضة (الكوليرا)",
-   "tier": "immediate",
-   "title": "Sudan Reports 4 Dengue Deaths in a Week",
-   "source": "The Rio Times",
-   "url": "https://www.riotimesonline.com/sudan-four-dengue-deaths-khartoum-cases-rise/",
-   "official": false,
-   "sources_count": 2,
-   "verified": true
-  },
-  {
-   "id": "5c6e23bb8305",
-   "date": "2026-12-16T14:43:00+00:00",
-   "country_id": "SD",
-   "country": "السودان",
-   "role": "sector",
-   "disease_code": "WKL-15",
-   "disease": "البرداء (الملاريا)",
-   "tier": "weekly",
-   "title": "Sudan Reports 4 Dengue Deaths in a Week",
-   "source": "The Rio Times",
-   "url": "https://www.riotimesonline.com/sudan-four-dengue-deaths-khartoum-cases-rise/",
-   "official": false,
-   "sources_count": 1,
-   "verified": false
   },
   {
    "id": "ac0482cc3e36",
