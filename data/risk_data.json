@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-29T00:36:03.443193+00:00",
-  "national_score": 0.0,
+  "updated_at": "2026-12-29T07:59:36.992690+00:00",
+  "national_score": 5.0,
   "national_max": {
     "id": "SD",
-    "score": 0.0
+    "score": 29.9
   },
   "events_summary": {
-    "total": 18,
-    "verified": 14
+    "total": 20,
+    "verified": 17
   },
   "methodology": [
     "المؤشر العام = المتوسط الحسابي لمؤشرات القطاعات الست؛ ويُعرض أعلى قطاع بجانبه.",
@@ -22,43 +22,43 @@
     {
       "name": "Open-Meteo",
       "status": "ok",
-      "last_sync": "2026-12-29 00:36 UTC",
+      "last_sync": "2026-12-29 07:59 UTC",
       "note": "6/6 قطاعات"
     },
     {
       "name": "WHO DON",
       "status": "ok",
-      "last_sync": "2026-12-29 00:36 UTC",
+      "last_sync": "2026-12-29 07:59 UTC",
       "note": "100 إشعاراً"
     },
     {
       "name": "ECDC (كوليرا)",
       "status": "ok",
-      "last_sync": "2026-12-29 00:36 UTC",
+      "last_sync": "2026-12-29 07:59 UTC",
       "note": "0 حالات بأرقام حديثة"
     },
     {
       "name": "أخبار (GDELT)",
-      "status": "error",
-      "last_sync": "2026-12-29 00:36 UTC",
-      "note": "0/9 دول — HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=Niger+%28outbreak+OR+epid"
+      "status": "ok",
+      "last_sync": "2026-12-29 07:59 UTC",
+      "note": "6/9 دول"
     },
     {
       "name": "أخبار (Google News)",
       "status": "ok",
-      "last_sync": "2026-12-29 00:36 UTC",
+      "last_sync": "2026-12-29 07:59 UTC",
       "note": "9/9 دول"
     },
     {
       "name": "أخبار (Bing News)",
       "status": "ok",
-      "last_sync": "2026-12-29 00:36 UTC",
+      "last_sync": "2026-12-29 07:59 UTC",
       "note": "9/9 دول"
     },
     {
       "name": "إدخال يدوي",
       "status": "error",
-      "last_sync": "2026-12-29 00:36 UTC",
+      "last_sync": "2026-12-29 07:59 UTC",
       "note": "0 إدخالات حديثة"
     }
   ],
@@ -74,16 +74,16 @@
       ],
       "threat": "الهيضة (الكوليرا) (IMM-03)",
       "threat_code": "IMM-03",
-      "score": 0.0,
-      "level": "green",
-      "confidence": "none",
+      "score": 29.9,
+      "level": "yellow",
+      "confidence": "medium",
       "coords": [
         24.18,
         23.3
       ],
       "weather": {
-        "temp_c": 8.7,
-        "humidity": 66,
+        "temp_c": 11.8,
+        "humidity": 53,
         "rain_mm": 0.0
       },
       "epi": {
@@ -91,15 +91,26 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.0,
-        "activity": 0.0,
+        "climate_suitability": 0.04,
+        "activity": 0.6,
         "severity": 0.7,
         "mobility": 0.5,
-        "evidence": "none",
-        "events": 0
+        "evidence": "events",
+        "events": 2
       },
-      "diseases": [],
-      "verified_events_30d": 0
+      "diseases": [
+        {
+          "code": "IMM-03",
+          "name": "الهيضة (الكوليرا)",
+          "score": 29.9,
+          "activity": 0.6,
+          "severity": 0.7,
+          "climate_suitability": 0.04,
+          "evidence": "events",
+          "events": 2
+        }
+      ],
+      "verified_events_30d": 2
     },
     {
       "id": "TD",
@@ -120,8 +131,8 @@
         14.64
       ],
       "weather": {
-        "temp_c": 8.3,
-        "humidity": 58,
+        "temp_c": 7.6,
+        "humidity": 62,
         "rain_mm": 0.0
       },
       "epi": {
@@ -157,8 +168,8 @@
         10.18
       ],
       "weather": {
-        "temp_c": 7.0,
-        "humidity": 57,
+        "temp_c": 5.1,
+        "humidity": 58,
         "rain_mm": 0.0
       },
       "epi": {
@@ -166,7 +177,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.22,
+        "climate_suitability": 0.2,
         "activity": 0.0,
         "severity": 0.8,
         "mobility": 0.5,
@@ -194,8 +205,8 @@
         11.57
       ],
       "weather": {
-        "temp_c": 13.1,
-        "humidity": 70,
+        "temp_c": 13.8,
+        "humidity": 86,
         "rain_mm": 0.0
       },
       "epi": {
@@ -203,7 +214,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.59,
+        "climate_suitability": 0.56,
         "activity": 0.0,
         "severity": 0.5,
         "mobility": 0.5,
@@ -232,8 +243,8 @@
         25.05
       ],
       "weather": {
-        "temp_c": 10.2,
-        "humidity": 90,
+        "temp_c": 11.7,
+        "humidity": 67,
         "rain_mm": 0.0
       },
       "epi": {
@@ -241,7 +252,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.74,
+        "climate_suitability": 0.67,
         "activity": 0.0,
         "severity": 0.2,
         "mobility": 0.5,
@@ -269,8 +280,8 @@
         9.5
       ],
       "weather": {
-        "temp_c": 5.5,
-        "humidity": 70,
+        "temp_c": 3.6,
+        "humidity": 75,
         "rain_mm": 0.0
       },
       "epi": {
@@ -289,5 +300,5 @@
       "verified_events_30d": 0
     }
   ],
-  "flash_report": "🚨 بلاغ عاجل لإدارة الرصد والاستجابة السريعة:\nالمرض: الهيضة (الكوليرا) (IMM-03)\nالقطاع: قطاع السودان (الجنوب الشرقي)\nالمنافذ المستهدفة: منفذ العوينات البري — مطار الكفرة\nالبلديات المهددة: الكفرة، تازربو، ربيانة\nمؤشر التهديد المحسوب: 0.0% (المستوى: GREEN)\nالطقس الميداني بالمنفذ: 8.7°C، رطوبة 66%\nتنبيه: لا توجد بيانات وبائية حديثة لهذا القطاع؛ المؤشر لا يعني غياب الخطر.\nالتوجيه: مواصلة الرصد الروتيني وتسجيل القادمين عبر المنافذ."
+  "flash_report": "🚨 بلاغ عاجل لإدارة الرصد والاستجابة السريعة:\nالمرض: الهيضة (الكوليرا) (IMM-03)\nالقطاع: قطاع السودان (الجنوب الشرقي)\nالمنافذ المستهدفة: منفذ العوينات البري — مطار الكفرة\nالبلديات المهددة: الكفرة، تازربو، ربيانة\nمؤشر التهديد المحسوب: 29.9% (المستوى: YELLOW)\nالطقس الميداني بالمنفذ: 11.8°C، رطوبة 53%\nالتوجيه: تفعيل الرصد النشط وفحص الوافدين فوراً، وتأمين المخزون الوقائي بمستشفى القطاع."
 }
