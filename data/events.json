@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29T16:21:46.025525+00:00",
+ "updated_at": "2026-12-29T22:38:24.796930+00:00",
  "events": [
   {
    "id": "fd235b502828",
@@ -191,6 +191,22 @@
    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5SYWFQSmZlbU5HekVHQXkxRUljVVpHZ3NXdno4NXpXLUM4R19zVC1tYURNUHJFZjUtZFhGRVhJWmZqMjJtTUROSEhxTHQ2cVdkRGhpSUhKdzBqdEZQZzBmdnZJVkRnMXgtSXZRTHNuQmg?oc=5",
    "official": false,
    "sources_count": 13,
+   "verified": true
+  },
+  {
+   "id": "d2adccf5f6b8",
+   "date": "2026-12-23T12:24:37+00:00",
+   "country_id": "SD",
+   "country": "السودان",
+   "role": "sector",
+   "disease_code": "IMM-01",
+   "disease": "الشلل الرخو الحاد",
+   "tier": "immediate",
+   "title": "Sudan advances nationwide polio outbreak response in 12 states - UNICEF",
+   "source": "UNICEF",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxObWVEWWtlVVNuZ1pMU3VyeDJXQUFka0pGTmwxaVo3LUx1b0ZQbEo1ejlYaEVjbnFIbC1rY2laTjJYY3V4SkRUUTJNY1NYa2JSR2xxUHJ5MjJzWGRGVGZPa3haSjBtd2hkTG5weDhoMXFkODVNMTg0QzgxM2RrMVdMdnVqaEhCR19MQ0pFZG5PYkxUdUxSSXpOaWFDSVdjODJoNGNTS3lR?oc=5",
+   "official": true,
+   "sources_count": 1,
    "verified": true
   },
   {
