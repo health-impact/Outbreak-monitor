@@ -33,7 +33,7 @@ KEEP = 12  # عدد التقارير المحفوظة
 NOW = datetime.now(timezone.utc)
 LABEL = {"green": "رصد روتيني", "yellow": "تنبيه مبكر", "orange": "تأهب مرتفع", "red": "طوارئ قصوى"}
 COLOR = {"green": "#16a34a", "yellow": "#ca8a04", "orange": "#ea580c", "red": "#dc2626"}
-CONF = {"high": "مرتفعة", "medium": "متوسطة", "none": "لا توجد بيانات حديثة"}
+CONF = {"high": "مرتفعة", "medium": "متوسطة", "baseline": "خط أساس بنيوي", "none": "لا توجد بيانات حديثة"}
 
 
 def esc(x):
