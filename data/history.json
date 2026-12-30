@@ -1,158 +1,158 @@
 {
- "daily": [
-  {
-   "date": "2026-12-20",
-   "national": 0.0,
-   "max": 0.0,
-   "max_id": "SD",
-   "sectors": {
-    "SD": 0.0,
-    "TD": 0.0,
-    "NE": 0.0,
-    "TN": 0.0,
-    "EG": 0.0,
-    "DZ": 0.0
-   }
-  },
-  {
-   "date": "2026-12-21",
-   "national": 0.0,
-   "max": 0.0,
-   "max_id": "SD",
-   "sectors": {
-    "SD": 0.0,
-    "TD": 0.0,
-    "NE": 0.0,
-    "TN": 0.0,
-    "EG": 0.0,
-    "DZ": 0.0
-   }
-  },
-  {
-   "date": "2026-12-22",
-   "national": 0.0,
-   "max": 0.0,
-   "max_id": "SD",
-   "sectors": {
-    "SD": 0.0,
-    "TD": 0.0,
-    "NE": 0.0,
-    "TN": 0.0,
-    "EG": 0.0,
-    "DZ": 0.0
-   }
-  },
-  {
-   "date": "2026-12-23",
-   "national": 0.0,
-   "max": 0.0,
-   "max_id": "SD",
-   "sectors": {
-    "SD": 0.0,
-    "TD": 0.0,
-    "NE": 0.0,
-    "TN": 0.0,
-    "EG": 0.0,
-    "DZ": 0.0
-   }
-  },
-  {
-   "date": "2026-12-24",
-   "national": 0.0,
-   "max": 0.0,
-   "max_id": "SD",
-   "sectors": {
-    "SD": 0.0,
-    "TD": 0.0,
-    "NE": 0.0,
-    "TN": 0.0,
-    "EG": 0.0,
-    "DZ": 0.0
-   }
-  },
-  {
-   "date": "2026-12-25",
-   "national": 0.0,
-   "max": 0.0,
-   "max_id": "SD",
-   "sectors": {
-    "SD": 0.0,
-    "TD": 0.0,
-    "NE": 0.0,
-    "TN": 0.0,
-    "EG": 0.0,
-    "DZ": 0.0
-   }
-  },
-  {
-   "date": "2026-12-26",
-   "national": 7.3,
-   "max": 43.9,
-   "max_id": "SD",
-   "sectors": {
-    "SD": 43.9,
-    "TD": 0.0,
-    "NE": 0.0,
-    "TN": 0.0,
-    "EG": 0.0,
-    "DZ": 0.0
-   }
-  },
-  {
-   "date": "2026-12-27",
-   "national": 7.1,
-   "max": 42.8,
-   "max_id": "SD",
-   "sectors": {
-    "SD": 42.8,
-    "TD": 0.0,
-    "NE": 0.0,
-    "TN": 0.0,
-    "EG": 0.0,
-    "DZ": 0.0
-   }
-  },
-  {
-   "date": "2026-12-28",
-   "national": 7.5,
-   "max": 44.9,
-   "max_id": "SD",
-   "sectors": {
-    "SD": 44.9,
-    "TD": 0.0,
-    "NE": 0.0,
-    "TN": 0.0,
-    "EG": 0.0,
-    "DZ": 0.0
-   }
-  },
-  {
-   "date": "2026-12-29",
-   "national": 7.2,
-   "max": 43.1,
-   "max_id": "SD",
-   "sectors": {
-    "SD": 43.1,
-    "TD": 0.0,
-    "NE": 0.0,
-    "TN": 0.0,
-    "EG": 0.0,
-    "DZ": 0.0
-   }
-  },
-  {
-   "date": "2026-12-30",
-   "national": 5.1,
-   "max": 30.9,
-   "max_id": "SD",
-   "sectors": {
-    "SD": 30.9,
-    "TD": 0.0,
-    "NE": 0.0,
-    "TN": 0.0,
-    "EG": 0.0,
-    "DZ": 0.0
-   }
-  }
- ]
+  "daily": [
+    {
+      "date": "2026-12-20",
+      "national": 0,
+      "max": 0,
+      "max_id": "SD",
+      "sectors": {
+        "SD": 0,
+        "TD": 0,
+        "NE": 0,
+        "TN": 0,
+        "EG": 0,
+        "DZ": 0
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "national": 0,
+      "max": 0,
+      "max_id": "SD",
+      "sectors": {
+        "SD": 0,
+        "TD": 0,
+        "NE": 0,
+        "TN": 0,
+        "EG": 0,
+        "DZ": 0
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "national": 0,
+      "max": 0,
+      "max_id": "SD",
+      "sectors": {
+        "SD": 0,
+        "TD": 0,
+        "NE": 0,
+        "TN": 0,
+        "EG": 0,
+        "DZ": 0
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "national": 0,
+      "max": 0,
+      "max_id": "SD",
+      "sectors": {
+        "SD": 0,
+        "TD": 0,
+        "NE": 0,
+        "TN": 0,
+        "EG": 0,
+        "DZ": 0
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "national": 0,
+      "max": 0,
+      "max_id": "SD",
+      "sectors": {
+        "SD": 0,
+        "TD": 0,
+        "NE": 0,
+        "TN": 0,
+        "EG": 0,
+        "DZ": 0
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "national": 0,
+      "max": 0,
+      "max_id": "SD",
+      "sectors": {
+        "SD": 0,
+        "TD": 0,
+        "NE": 0,
+        "TN": 0,
+        "EG": 0,
+        "DZ": 0
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "national": 7.3,
+      "max": 43.9,
+      "max_id": "SD",
+      "sectors": {
+        "SD": 43.9,
+        "TD": 0,
+        "NE": 0,
+        "TN": 0,
+        "EG": 0,
+        "DZ": 0
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "national": 7.1,
+      "max": 42.8,
+      "max_id": "SD",
+      "sectors": {
+        "SD": 42.8,
+        "TD": 0,
+        "NE": 0,
+        "TN": 0,
+        "EG": 0,
+        "DZ": 0
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "national": 7.5,
+      "max": 44.9,
+      "max_id": "SD",
+      "sectors": {
+        "SD": 44.9,
+        "TD": 0,
+        "NE": 0,
+        "TN": 0,
+        "EG": 0,
+        "DZ": 0
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "national": 7.2,
+      "max": 43.1,
+      "max_id": "SD",
+      "sectors": {
+        "SD": 43.1,
+        "TD": 0,
+        "NE": 0,
+        "TN": 0,
+        "EG": 0,
+        "DZ": 0
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "national": 16.4,
+      "max": 44.8,
+      "max_id": "TD",
+      "sectors": {
+        "TD": 44.8,
+        "SD": 21.3,
+        "NE": 17.2,
+        "DZ": 9.3,
+        "EG": 4.5,
+        "TN": 1.5
+      }
+    }
+  ]
 }

@@ -1,0 +1,20 @@
+{
+  "name": "rasad-outbreak-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "منظومة رصد | الإنذار المبكر والتنبؤ بالأوبئة العابرة للحدود",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check ews/sync.js",
+    "lint": "node --check server.js && node --check ews/sync.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "qrcode-generator": "^2.0.4"
+  }
+}

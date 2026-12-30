@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="author" content="محمد جلال النفاتي">
+<meta name="author" content="محمد جلال النفاتي — Mohamed Jalal Alnfati">
+<meta name="description" content="منظومة الإنذار المبكر والتنبؤ بالأوبئة العابرة للحدود — غرفة العمليات المركزية للمراقبة الوبائية للمنافذ.">
+<meta property="og:title" content="منظومة رصد | RASAD">
+<meta property="og:description" content="منظومة الإنذار المبكر والتنبؤ بالأوبئة العابرة للحدود — غرفة العمليات المركزية للمراقبة الوبائية للمنافذ.">
 <title>منظومة رصد | الإنذار المبكر والتنبؤ بالأوبئة العابرة للحدود</title>
 
 <!-- الخط الرسمي -->
@@ -14,6 +17,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+<script src="/vendor/qrcode.js"></script>
 
 <style>
 :root {
@@ -87,6 +91,215 @@ h1 { font-size: 1.15rem; font-weight: 700; color: #fff; }
   background: var(--accent);
   color: #090e11;
 }
+.btn-refresh {
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--c-green);
+  border: 1px solid var(--c-green);
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+.btn-refresh:hover:not(:disabled) {
+  background: var(--c-green);
+  color: #090e11;
+}
+.btn-refresh:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.btn-tool {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+}
+.btn-tool:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.btn-export {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  padding: 6px 11px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-export:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.priority-bar {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.priority-bar.lvl-red { border-inline-start-color: var(--c-red); }
+.priority-bar.lvl-orange { border-inline-start-color: var(--c-orange); }
+.priority-bar.lvl-yellow { border-inline-start-color: var(--c-yellow); }
+.priority-bar.lvl-green { border-inline-start-color: var(--c-green); }
+.priority-text {
+  font-size: 0.84rem;
+  color: var(--text-main);
+  line-height: 1.5;
+  flex: 1;
+  min-width: 220px;
+}
+.priority-label {
+  font-weight: 700;
+  color: var(--accent);
+  margin-inline-end: 6px;
+}
+.delta-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  direction: ltr;
+  white-space: nowrap;
+}
+.delta-up { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+.delta-down { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+.delta-flat { background: rgba(130, 158, 168, 0.14); color: var(--text-muted); }
+body.presentation-mode header { padding: 8px 14px; }
+body.presentation-mode .method-box,
+body.presentation-mode .page-footer { display: none; }
+body.presentation-mode .kpi-row {
+  padding: 10px 14px 0;
+  gap: 10px;
+}
+body.presentation-mode .kpi-card { padding: 10px 12px; }
+body.presentation-mode .main-layout {
+  padding: 10px 14px;
+  gap: 12px;
+  align-items: stretch;
+}
+@media (min-width: 1025px) {
+  body.presentation-mode .main-layout {
+    grid-template-columns: 1.35fr minmax(390px, 440px);
+  }
+}
+body.presentation-mode .left-col {
+  gap: 10px;
+  height: 100%;
+}
+body.presentation-mode .map-container-box {
+  flex: 1 1 auto;
+  min-height: 320px;
+}
+body.presentation-mode #map {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 270px;
+}
+body.presentation-mode .stats-card {
+  flex: none;
+  padding: 10px 12px;
+  gap: 10px;
+}
+body.presentation-mode .stats-kpi-tile { padding: 7px 10px; }
+body.presentation-mode .who-card {
+  flex: none;
+}
+body.presentation-mode .sidebar {
+  gap: 10px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+body.presentation-mode .sidebar .card { padding: 12px; }
+body.presentation-mode .card-title { margin-bottom: 8px; }
+body.presentation-mode .sector-item { padding: 7px 10px; }
+body.presentation-mode #events-box {
+  max-height: 220px;
+  overflow-y: auto;
+  padding-inline-end: 4px;
+}
+body.presentation-mode .registry-section { padding: 0 14px 14px; }
+html[dir="ltr"] th, html[dir="ltr"] td,
+html[dir="ltr"] .who-table th, html[dir="ltr"] .who-table td,
+html[dir="ltr"] .sitrep-table th, html[dir="ltr"] .sitrep-table td {
+  text-align: left;
+}
+.left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.who-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.who-card-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-card);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.who-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+.who-table th, .who-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+.who-table th {
+  background: rgba(21, 34, 41, 0.7);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.76rem;
+}
+.evidence-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  margin-top: 3px;
+}
+.ev-events { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+.ev-who { background: rgba(0, 180, 216, 0.15); color: #67e8f9; border: 1px solid rgba(0, 180, 216, 0.35); }
+.ev-manual { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+.ev-baseline { background: rgba(130, 158, 168, 0.15); color: var(--text-muted); border: 1px solid var(--border); }
 .status-pill {
   display: flex;
   align-items: center;
@@ -125,13 +338,14 @@ h1 { font-size: 1.15rem; font-weight: 700; color: #fff; }
 
 .main-layout {
   display: grid;
-  grid-template-columns: 1fr 390px;
+  grid-template-columns: 1fr 420px;
   gap: 20px;
   padding: 20px 24px;
   flex: 1;
+  align-items: stretch;
 }
 @media (max-width: 1024px) {
-  .main-layout { grid-template-columns: 1fr; }
+  .main-layout { grid-template-columns: 1fr; align-items: start; }
 }
 
 .map-container-box {
@@ -142,19 +356,26 @@ h1 { font-size: 1.15rem; font-weight: 700; color: #fff; }
   display: flex;
   flex-direction: column;
   position: relative;
-  min-height: 520px;
+  flex: 1 1 auto;
+  min-height: 350px;
 }
 .map-header {
-  padding: 12px 16px;
+  padding: 8px 14px;
   border-bottom: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
   background: var(--bg-card);
   z-index: 1000;
 }
 
-#map { flex: 1; width: 100%; min-height: 480px; background: #0b1115 !important; }
+#map { flex: 1 1 auto; width: 100%; height: auto; min-height: 300px; background: #0b1115 !important; }
+@media (max-width: 1024px) {
+  .map-container-box { flex: none; min-height: 0; }
+  #map { flex: none; height: 280px; min-height: 260px; }
+}
 .leaflet-container { background: #0b1115 !important; font-family: "IBM Plex Sans Arabic", sans-serif; }
 
 /* تحويل خريطة قوقل ماب إلى الوضع الليلي التكتيكي مع الحفاظ على وضوح الأسماء والحدود العربية */
@@ -169,7 +390,7 @@ h1 { font-size: 1.15rem; font-weight: 700; color: #fff; }
   border: 1px solid var(--border) !important;
   border-radius: 8px !important;
   padding: 6px 10px !important;
-  font-size: 0.8rem !important;
+  font-size: 0.78rem !important;
 }
 .leaflet-control-layers-expanded label {
   display: flex;
@@ -180,22 +401,162 @@ h1 { font-size: 1.15rem; font-weight: 700; color: #fff; }
 }
 
 .map-legend {
-  position: absolute;
-  bottom: 20px;
-  right: 20px;
-  background: rgba(16, 25, 30, 0.92);
-  backdrop-filter: blur(4px);
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  padding: 7px 12px;
+  font-size: 0.72rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 14px;
+}
+.legend-item { display: flex; align-items: center; gap: 6px; color: var(--text-muted); }
+.legend-color { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+/* شاشة العرض الإحصائي المبسّط */
+.stats-card {
+  background: var(--bg-surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 10px 14px;
-  font-size: 0.75rem;
-  z-index: 1000;
+  border-radius: 10px;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
+  gap: 12px;
+}
+.stats-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.stats-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 640px) {
+  .stats-kpi-strip { grid-template-columns: 1fr; }
+}
+.stats-kpi-tile {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.stats-kpi-label { font-size: 0.72rem; color: var(--text-muted); }
+.stats-kpi-num { font-size: 1.25rem; font-weight: 700; color: var(--text-main); line-height: 1.2; }
+.stats-kpi-hint { font-size: 0.68rem; color: var(--text-muted); }
+.stats-main-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.35fr);
+  gap: 14px;
+  align-items: center;
+}
+@media (max-width: 780px) {
+  .stats-main-grid { grid-template-columns: 1fr; }
+}
+.stats-subpanel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 12px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.stats-subpanel-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-main);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   gap: 6px;
 }
-.legend-item { display: flex; align-items: center; gap: 8px; }
-.legend-color { width: 12px; height: 12px; border-radius: 3px; }
+.donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.donut-svg { width: 116px; height: 116px; flex-shrink: 0; }
+.donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.74rem;
+  flex: 1;
+  min-width: 115px;
+}
+.donut-leg-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.donut-leg-left { display: flex; align-items: center; gap: 6px; color: var(--text-muted); }
+.donut-leg-val { font-weight: 700; color: var(--text-main); direction: ltr; }
+.rank-list { display: flex; flex-direction: column; gap: 7px; }
+.rank-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+}
+.rank-row:hover { background: var(--bg-card-hover); }
+.rank-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+}
+.rank-name { font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 6px; min-width: 0; }
+.rank-threat { font-size: 0.69rem; color: var(--text-muted); font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 130px; }
+.rank-score-wrap { display: flex; align-items: center; gap: 5px; flex-shrink: 0; font-weight: 700; font-size: 0.76rem; direction: ltr; }
+.rank-track {
+  width: 100%;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.rank-fill { height: 100%; border-radius: 99px; transition: width 0.35s ease; }
+.top-dis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+.top-dis-item {
+  background: rgba(16, 25, 30, 0.7);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.top-dis-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+}
+.top-dis-name { font-size: 0.75rem; font-weight: 600; color: var(--text-main); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.top-dis-score { font-size: 0.75rem; font-weight: 700; direction: ltr; flex-shrink: 0; }
+.top-dis-sub { font-size: 0.67rem; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; gap: 4px; }
 
 .sidebar { display: flex; flex-direction: column; gap: 16px; }
 .card {
@@ -440,6 +801,18 @@ tr:hover { background: var(--bg-card-hover); }
   font-family: inherit;
   cursor: pointer;
 }
+.btn-print:hover { background: #0369a1; }
+.btn-share {
+  background: #059669;
+  color: #fff;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+.btn-share:hover { background: #047857; }
 .btn-close {
   background: #e2e8f0;
   color: #334155;
@@ -449,6 +822,192 @@ tr:hover { background: var(--bg-card-hover); }
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
+}
+.sitrep-qr-row {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.sitrep-qr-meta {
+  flex: 1;
+  min-width: 190px;
+  color: #1e293b;
+}
+.sitrep-qr-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 3px;
+}
+.sitrep-qr-desc {
+  font-size: 0.72rem;
+  color: #475569;
+  line-height: 1.5;
+}
+.sitrep-qr-url {
+  font-size: 0.68rem;
+  color: #0284c7;
+  margin-top: 4px;
+  direction: ltr;
+  text-align: right;
+  word-break: break-all;
+}
+html[dir="ltr"] .sitrep-qr-url { text-align: left; }
+.sitrep-qr-svg {
+  width: 88px;
+  height: 88px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.sitrep-qr-svg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.btn-why {
+  background: rgba(0, 180, 216, 0.12);
+  color: var(--accent);
+  border: 1px solid rgba(0, 180, 216, 0.45);
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-size: 0.69rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.15s ease;
+}
+.btn-why:hover {
+  background: var(--accent);
+  color: #090e11;
+}
+#why-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 8, 11, 0.78);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.why-sheet {
+  width: 100%;
+  max-width: 660px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+.why-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+.why-title { font-size: 1.05rem; font-weight: 700; color: #fff; }
+.why-sub { font-size: 0.76rem; color: var(--text-muted); margin-top: 3px; }
+.why-close-btn {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+.why-close-btn:hover { border-color: var(--accent); color: var(--accent); }
+.why-summary-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 11px 13px;
+  font-size: 0.83rem;
+  line-height: 1.65;
+  color: var(--text-main);
+}
+.why-factors-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 560px) {
+  .why-factors-grid { grid-template-columns: 1fr; }
+}
+.why-factor-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.why-factor-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.76rem;
+}
+.why-factor-val { font-weight: 700; color: var(--accent); direction: ltr; }
+.why-factor-note { font-size: 0.7rem; color: var(--text-muted); }
+.why-event-box {
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+.why-event-box a { color: #fcd34d; text-decoration: underline; }
+.why-dis-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.76rem;
+}
+.why-dis-table th, .why-dis-table td {
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+html[dir="ltr"] .why-dis-table th, html[dir="ltr"] .why-dis-table td { text-align: left; }
+.why-dis-table th { color: var(--text-muted); font-weight: 600; background: rgba(21, 34, 41, 0.65); }
+.why-disclaimer {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  line-height: 1.55;
 }
 
 @media print {
@@ -531,16 +1090,26 @@ tr:hover { background: var(--bg-card-hover); }
 
 <header>
   <div class="brand">
-    <span class="brand-badge">منظومة رصد | RASAD</span>
+    <span class="brand-badge" data-i18n="brandBadge">منظومة رصد | RASAD</span>
     <div>
-      <h1>الإنذار المبكر والتنبؤ بالأوبئة العابرة للحدود</h1>
-      <div class="subhead">غرفة العمليات المركزية — للمراقبة الوبائية للمنافذ</div>
+      <h1 data-i18n="appTitle">الإنذار المبكر والتنبؤ بالأوبئة العابرة للحدود</h1>
+      <div class="subhead" data-i18n="appSubhead">غرفة العمليات المركزية — للمراقبة الوبائية للمنافذ</div>
+      <div class="subhead" style="color:var(--accent); font-weight:600; font-size:0.76rem; margin-top:2px;" data-i18n="headerAuthor">إعداد وتطوير: محمد جلال النفاتي</div>
     </div>
   </div>
   <div class="header-tools">
+    <button class="btn-tool" id="btn-lang" type="button" onclick="toggleLanguage()" title="Switch language">EN</button>
+    <button class="btn-tool" id="btn-fullscreen" type="button" onclick="togglePresentationMode()">
+      <span id="btn-fullscreen-icon">⛶</span>
+      <span id="btn-fullscreen-text" data-i18n="fullscreenBtn">ملء الشاشة</span>
+    </button>
+    <button class="btn-refresh" id="btn-refresh" onclick="triggerLiveRefresh()">
+      <span>↻</span>
+      <span id="btn-refresh-text" data-i18n="refreshBtn">تحديث حي للمصادر</span>
+    </button>
     <button class="btn-sitrep" onclick="openSitRepModal()">
       <span>📄</span>
-      <span>تقرير موقف رسمي (SitRep)</span>
+      <span data-i18n="sitrepBtn">تقرير موقف رسمي (SitRep)</span>
     </button>
     <div class="status-pill" id="status-pill">
       <div class="pulse-dot"></div>
@@ -559,81 +1128,170 @@ tr:hover { background: var(--bg-card-hover); }
 
 <div class="kpi-row">
   <div class="kpi-card">
-    <span class="kpi-title">مؤشر الخطر العام</span>
-    <div class="kpi-value" id="kpi-national" style="color:var(--c-orange)">23.2% <span class="badge bg-green">رصد</span></div>
-    <span class="kpi-sub" id="kpi-national-sub">أعلى تهديد قادم من الحدود الجنوبية</span>
+    <span class="kpi-title" data-i18n="kpiNationalTitle">مؤشر الخطر العام</span>
+    <div class="kpi-value" id="kpi-national" style="color:var(--text-muted)">— <span class="badge bg-green">جاري التحميل</span></div>
+    <span class="kpi-sub" id="kpi-national-sub">متوسط القطاعات الحدودية الست</span>
   </div>
   <div class="kpi-card">
-    <span class="kpi-title">بؤر الخطر الحرج (المستوى الأحمر)</span>
-    <div class="kpi-value" id="kpi-critical" style="color:var(--c-green)">00 <span style="font-size:0.85rem; font-weight:normal">لا توجد بؤر حرجة</span></div>
+    <span class="kpi-title" data-i18n="kpiCriticalTitle">بؤر الخطر الحرج (المستوى الأحمر)</span>
+    <div class="kpi-value" id="kpi-critical" style="color:var(--text-muted)">—</div>
     <span class="kpi-sub" id="kpi-critical-sub">كافة القطاعات تحت عتبة الطوارئ القصوى</span>
   </div>
   <div class="kpi-card">
-    <span class="kpi-title">القطاع الحاكم للتهديد</span>
-    <div class="kpi-value" id="kpi-dominant" style="color:var(--c-yellow)">السودان <span style="font-size:0.85rem; font-weight:normal">(42.0%)</span></div>
-    <span class="kpi-sub" id="kpi-dominant-sub">منفذ العوينات البري — بلدية الكفرة</span>
+    <span class="kpi-title" data-i18n="kpiDominantTitle">القطاع الحاكم للتهديد</span>
+    <div class="kpi-value" id="kpi-dominant" style="color:var(--text-muted)">جاري التحميل</div>
+    <span class="kpi-sub" id="kpi-dominant-sub">&nbsp;</span>
   </div>
   <div class="kpi-card">
-    <span class="kpi-title">حالة مصادر البيانات</span>
+    <span class="kpi-title" data-i18n="kpiSourcesTitle">حالة مصادر البيانات</span>
     <div class="kpi-value" id="kpi-sources" style="color:var(--text-muted)">جاري التحقق</div>
-    <span class="kpi-sub" id="kpi-sources-sub">WHO GHO, Africa CDC, HDX, Open-Meteo</span>
+    <span class="kpi-sub" id="kpi-sources-sub">Open-Meteo, WHO GHO, WHO DON, Google/Bing News</span>
   </div>
   <div class="kpi-card">
-    <span class="kpi-title">آخر تحديث للبيانات</span>
+    <span class="kpi-title" data-i18n="kpiUpdatedTitle">آخر تحديث للبيانات</span>
     <div class="kpi-value" id="kpi-updated" style="font-size:1.05rem; color:var(--text-muted)">جاري التحميل</div>
     <span class="kpi-sub" id="kpi-updated-sub">&nbsp;</span>
   </div>
 </div>
 
 <details class="method-box" id="method-box">
-  <summary>كيف يُحسب المؤشر؟ (المنهجية وحدود البيانات)</summary>
-  <!-- TODO: ضع هنا المعادلة والأوزان الفعلية، أو أضف الحقل methodology في ملف data/risk_data.json ليُعرض تلقائياً -->
-  <p>المؤشر قيمة مركّبة تُحسب آلياً بنماذج تنبؤ رياضية تعتمد على بيانات التفشي المنشورة والطقس اللحظي، ثم تُقارن بعتبات المستويات الأربعة الظاهرة في مفتاح الخريطة.</p>
-  <p>هو تقدير احتمالي للخطر وليس عدد حالات مؤكدة، ولا يعني بالضرورة وجود حالة داخل المنفذ. المنظومة أداة دعم قرار ولا تُغني عن الإبلاغ الرسمي عبر القنوات المعتمدة.</p>
+  <summary data-i18n="methodSummary">كيف يُحسب المؤشر؟ (المنهجية وحدود البيانات)</summary>
+  <p data-i18n="methodP1">المؤشر قيمة مركّبة تُحسب آلياً من مصادر رسمية وموثقة (<strong>WHO GHO</strong> للإحصائيات الوبائية الرسمية لكل دولة، <strong>Open-Meteo</strong> للطقس اللحظي بالمنافذ، <strong>WHO DON</strong>، وأخبار التفشي الموثقة بمصدرين مستقلين من <strong>Google News</strong> و<strong>Bing News</strong>)، مع خط أساس بنيوي احتياطي (<code>data/baseline.json</code>) عند غياب الدليل الحديث.</p>
+  <p data-i18n="methodP2">هو تقدير احتمالي للخطر وليس عدد حالات مؤكدة، ولا يعني بالضرورة وجود حالة داخل المنفذ. المنظومة أداة دعم قرار ولا تُغني عن الإبلاغ الرسمي عبر القنوات المعتمدة.</p>
   <div id="method-dynamic"></div>
 </details>
 
 <div class="main-layout">
-  <div class="map-container-box">
-    <div class="map-header">
-      <div style="font-weight:600; font-size:0.9rem;">خريطة قوقل الحرارية التفاعلية للمنافذ وبؤر العبور</div>
-      <span style="font-size:0.75rem; color:var(--text-muted);">يمكنك التبديل بين الخريطة الليلية أو القمر الصناعي من الزاوية</span>
+  <div class="left-col">
+    <div class="priority-bar lvl-green" id="priority-bar">
+      <div class="priority-text">
+        <span class="priority-label" id="priority-label" data-i18n="priorityLabel">أبرز تحذير اليوم:</span>
+        <span id="priority-content">جاري تحليل البيانات الحية...</span>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button type="button" class="btn-export" id="btn-why-top" onclick="openTopWhyModal()" data-i18n="whyScoreBtn">لماذا هذه النسبة؟</button>
+        <button type="button" class="btn-export" id="btn-copy-priority" onclick="copyPriorityUpdate()" data-i18n="copyAlertBtn">نسخ وإرسال التحديث</button>
+      </div>
     </div>
-    <div id="map"></div>
-    <div class="map-legend">
-      <div class="legend-item"><div class="legend-color" style="background:var(--c-red)"></div> طوارئ قصوى (75% - 100%)</div>
-      <div class="legend-item"><div class="legend-color" style="background:var(--c-orange)"></div> تأهب مرتفع (50% - 74%)</div>
-      <div class="legend-item"><div class="legend-color" style="background:var(--c-yellow)"></div> تنبيه مبكر (25% - 49%)</div>
-      <div class="legend-item"><div class="legend-color" style="background:var(--c-green)"></div> رصد روتيني (0% - 24%)</div>
+
+    <div class="map-container-box">
+      <div class="map-header">
+        <div style="font-weight:600; font-size:0.9rem;" data-i18n="mapHeader">خريطة قوقل الحرارية التفاعلية للمنافذ وبؤر العبور</div>
+        <span style="font-size:0.75rem; color:var(--text-muted);" data-i18n="mapHint">يمكنك التبديل بين الخريطة الليلية أو القمر الصناعي من الزاوية</span>
+      </div>
+      <div id="map"></div>
+      <div class="map-legend">
+        <div class="legend-item"><div class="legend-color" style="background:var(--c-red)"></div> <span data-i18n="legRed">طوارئ قصوى (75% - 100%)</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:var(--c-orange)"></div> <span data-i18n="legOrange">تأهب مرتفع (50% - 74%)</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:var(--c-yellow)"></div> <span data-i18n="legYellow">تنبيه مبكر (25% - 49%)</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:var(--c-green)"></div> <span data-i18n="legGreen">رصد روتيني (0% - 24%)</span></div>
+      </div>
+    </div>
+
+    <div class="stats-card" id="stats-screen">
+      <div class="stats-card-head">
+        <div style="font-weight:700; font-size:0.9rem;" data-i18n="statsTitle">شاشة العرض الإحصائي المبسّط</div>
+        <span style="font-size:0.74rem; color:var(--text-muted);" data-i18n="statsHint">اضغط على أي قطاع للانتقال إليه على الخريطة</span>
+      </div>
+
+      <div class="stats-kpi-strip">
+        <div class="stats-kpi-tile">
+          <span class="stats-kpi-label" data-i18n="statsActiveDisLabel">الأمراض ذات النشاط المرصود</span>
+          <span class="stats-kpi-num" id="stat-active-diseases">—</span>
+          <span class="stats-kpi-hint" id="stat-active-diseases-sub" data-i18n="statsActiveDisSub">من أصل 48 مرضاً معتمداً</span>
+        </div>
+        <div class="stats-kpi-tile">
+          <span class="stats-kpi-label" data-i18n="statsEventsLabel">الأحداث والتقارير الموثّقة</span>
+          <span class="stats-kpi-num" id="stat-verified-events">—</span>
+          <span class="stats-kpi-hint" id="stat-verified-events-sub" data-i18n="statsEventsSub">بلاغات وتقارير رسمية</span>
+        </div>
+        <div class="stats-kpi-tile">
+          <span class="stats-kpi-label" data-i18n="statsCoverageLabel">تغطية الأدلة الرسمية الحية</span>
+          <span class="stats-kpi-num" id="stat-official-coverage">—</span>
+          <span class="stats-kpi-hint" id="stat-official-coverage-sub" data-i18n="statsCoverageSub">قطاعات بأدلة موثوقة غير احتياطية</span>
+        </div>
+      </div>
+
+      <div class="stats-main-grid">
+        <div class="stats-subpanel">
+          <div class="stats-subpanel-title">
+            <span data-i18n="statsDonutTitle">توزيع مستويات الخطورة</span>
+            <span style="font-size:0.7rem; color:var(--text-muted); font-weight:400;" data-i18n="statsSixSectors">6 قطاعات</span>
+          </div>
+          <div class="donut-wrap" id="stats-donut-wrap"></div>
+        </div>
+
+        <div class="stats-subpanel">
+          <div class="stats-subpanel-title">
+            <span data-i18n="statsRankTitle">ترتيب القطاعات من الأعلى خطورة</span>
+            <span style="font-size:0.7rem; color:var(--text-muted); font-weight:400;" data-i18n="statsRankHint">مقارنة سريعة مع التغير اليومي</span>
+          </div>
+          <div class="rank-list" id="stats-rank-list"></div>
+        </div>
+      </div>
+
+      <div class="stats-subpanel">
+        <div class="stats-subpanel-title">
+          <span data-i18n="statsTopDisTitle">أبرز 5 أمراض نشاطاً حالياً</span>
+          <span style="font-size:0.7rem; color:var(--text-muted); font-weight:400;" data-i18n="statsTopDisHint">حسب أعلى مؤشر حي عبر المنافذ</span>
+        </div>
+        <div class="top-dis-grid" id="stats-top-diseases"></div>
+      </div>
+    </div>
+
+    <div class="who-card">
+      <div class="who-card-head">
+        <div style="font-weight:600; font-size:0.9rem;" data-i18n="whoTitle">بيانات منظمة الصحة العالمية الرسمية للقطاعات الست (WHO GHO)</div>
+        <span style="font-size:0.74rem; color:var(--text-muted);" id="who-table-year">آخر بيانات سنوية منشورة</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="who-table">
+          <thead>
+            <tr>
+              <th data-i18n="thSector">القطاع</th>
+              <th data-i18n="thWeather">الطقس اللحظي</th>
+              <th data-i18n="thMeasles">الحصبة</th>
+              <th data-i18n="thMalaria">الملاريا (معدل/1000)</th>
+              <th data-i18n="thTb">السل (حالة سنوية)</th>
+              <th data-i18n="thDiph">الدفتيريا</th>
+              <th data-i18n="thPertRub">السعال الديكي / الحصبة الألمانية</th>
+              <th data-i18n="thSource">مصدر القيمة الحالية</th>
+            </tr>
+          </thead>
+          <tbody id="who-table-body">
+            <tr><td colspan="8" style="color:var(--text-muted); text-align:center;">جاري تحميل البيانات الرسمية...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-note" data-i18n="whoNote">
+        تُجلب هذه القيم مباشرةً من واجهة منظمة الصحة العالمية (WHO Global Health Observatory API) وخدمة Open-Meteo للطقس اللحظي عند إحداثيات المنافذ الحدودية.
+      </div>
     </div>
   </div>
 
   <div class="sidebar">
     <div class="card">
       <div class="card-title">
-        <span>مصفوفة الإجراءات والتدخلات الإلزامية (SOPs)</span>
+        <span data-i18n="sopTitle">مصفوفة الإجراءات والتدخلات الإلزامية (SOPs)</span>
         <span class="badge bg-yellow" id="sop-active-level">تنبيه مبكر</span>
       </div>
       <div class="sop-box">
         <ul class="sop-list" id="sop-items">
-          <li class="sop-item">إخطار مكتب الرقابة الصحية الميداني بمنفذ العوينات البري برفع مؤشر اليقظة.</li>
-          <li class="sop-item">تفعيل الفحص السريري العشوائي للمسافرين القادمين عبر المثلث الحدودي.</li>
-          <li class="sop-item">مراجعة المخزون الاستراتيجي لأملاح التروية الفموية ومحاليل الوريد بمستشفى الكفرة.</li>
-          <li class="sop-item">إلزام الناقلين بإبلاغ المنفذ فور ظهور أي أعراض قيء أو إسهال مائي حاد قبل الدخول.</li>
+          <li class="sop-item">جاري تحميل الإجراءات...</li>
         </ul>
       </div>
     </div>
 
     <div class="card">
       <div class="card-title">
-        <span>مؤشرات القطاعات الحدودية الست</span>
+        <span data-i18n="sectorsTitle">مؤشرات القطاعات الحدودية الست</span>
       </div>
       <div class="sector-list" id="sectors-list"></div>
     </div>
 
     <div class="card">
       <div class="card-title">
-        <span>آخر التفشيات المرصودة</span>
+        <span data-i18n="eventsTitle">آخر التفشيات المرصودة</span>
         <span style="font-size:0.72rem; color:var(--text-muted); font-weight:normal;" id="events-count"></span>
       </div>
       <div id="events-box" style="font-size:0.78rem; color:var(--text-muted);">لا توجد أحداث مرصودة حالياً.</div>
@@ -641,7 +1299,7 @@ tr:hover { background: var(--bg-card-hover); }
 
     <div class="card">
       <div class="card-title">
-        <span>اتجاه المؤشر العام</span>
+        <span data-i18n="trendTitle">اتجاه المؤشر العام</span>
         <span style="font-size:0.72rem; color:var(--text-muted); font-weight:normal;" id="trend-range"></span>
       </div>
       <div id="trend-box" style="font-size:0.78rem; color:var(--text-muted);">لا يوجد سجل كافٍ بعد (يتراكم يومياً).</div>
@@ -649,12 +1307,12 @@ tr:hover { background: var(--bg-card-hover); }
 
     <div class="card">
       <div class="card-title">
-        <span>أحدث بلاغ طوارئ فوري (Flash Dispatch)</span>
+        <span data-i18n="flashTitle">أحدث بلاغ طوارئ فوري (Flash Dispatch)</span>
       </div>
       <div class="dispatch-box">
         <pre id="flash-text">جاري تحميل البلاغ اللحظي من الخادم...</pre>
       </div>
-      <button class="btn-dispatch" onclick="copyDispatch()">نسخ نص البلاغ للتعميم</button>
+      <button class="btn-dispatch" onclick="copyDispatch()" data-i18n="copyDispatchBtn">نسخ نص البلاغ للتعميم</button>
     </div>
   </div>
 </div>
@@ -662,43 +1320,54 @@ tr:hover { background: var(--bg-card-hover); }
 <div class="registry-section">
   <div class="table-box">
     <div class="table-header">
-      <div style="font-weight:600;">سجل الأمراض المعتمدة في منظومة رصد (قائمة الـ 48)</div>
-      <input type="text" class="search-input" id="search-disease" placeholder="ابحث باسم المرض، الكود، أو طريقة الانتقال..." onkeyup="filterTable()">
+      <div style="font-weight:600;" data-i18n="registryTitle">سجل الأمراض المعتمدة في منظومة رصد (قائمة الـ 48 — محدَّث تلقائياً)</div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <label style="display:flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--text-muted); cursor:pointer;">
+          <input type="checkbox" id="filter-active-only" onchange="filterTable()">
+          <span data-i18n="activeOnlyLabel">الأمراض ذات النشاط فقط</span>
+        </label>
+        <input type="text" class="search-input" id="search-disease" placeholder="ابحث باسم المرض، الكود، القطاع، أو الحالة..." oninput="filterTable()">
+        <button type="button" class="btn-export" onclick="exportData('csv')" data-i18n="exportCsvBtn">تصدير CSV</button>
+        <button type="button" class="btn-export" onclick="exportData('json')" data-i18n="exportJsonBtn">تصدير JSON</button>
+      </div>
     </div>
     <div style="overflow-x:auto;">
       <table>
         <thead>
           <tr>
-            <th>الكود</th>
-            <th>الاسم باللغة العربية</th>
-            <th>الاسم بالإنجليزية</th>
-            <th>الفئة الرسمية</th>
-            <th>طبيعة الانتقال والعبور</th>
-            <th>فترة الحضانة (تقريبية)</th>
-            <th>مستوى الخطورة المرجعي</th>
+            <th data-i18n="dThCode">الكود</th>
+            <th data-i18n="dThAr">الاسم باللغة العربية</th>
+            <th data-i18n="dThEn">الاسم بالإنجليزية</th>
+            <th data-i18n="dThTier">الفئة الرسمية</th>
+            <th data-i18n="dThMode">طبيعة الانتقال والعبور</th>
+            <th data-i18n="dThLive">المؤشر الحي / أعلى قطاع</th>
+            <th data-i18n="dThStatus">حالة الرصد والأحداث / WHO</th>
+            <th data-i18n="dThInc">فترة الحضانة (تقريبية)</th>
+            <th data-i18n="dThBench">مستوى الخطورة المرجعي</th>
           </tr>
         </thead>
         <tbody id="table-body"></tbody>
       </table>
     </div>
-    <div class="table-note">
-      القيم الواردة (فترة الحضانة، معدل الوفيات CFR) مرجعية تقريبية لأغراض الفرز الأولي، وتختلف حسب المصدر والسلالة والفئة العمرية؛ يُرجع في التأكيد إلى أدلة منظمة الصحة العالمية (WHO) ومراكز السيطرة على الأمراض (CDC) والإرشادات الوطنية.
+    <div class="table-note" data-i18n="registryNote">
+      تُحدَّث أعمدة المؤشر الحي وحالة الرصد وإحصائيات منظمة الصحة العالمية (WHO GHO) تلقائياً دون تدخل يدوي؛ بينما القيم المرجعية (فترة الحضانة، معدل الوفيات CFR) تقريبية للفرز الأولي.
     </div>
   </div>
 </div>
 
 <footer class="page-footer">
-  <div style="margin-bottom:6px; color:var(--text-main); font-weight:600;">تصميم وتطوير: محمد جلال النفاتي</div>
-  منظومة رصد أداة دعم قرار تعتمد على نمذجة تقديرية وبيانات منشورة من مصادر خارجية، وليست بديلاً عن الإبلاغ الرسمي ولا عن التقييم الوبائي الميداني المؤكد.
-  <br><a href="reports/latest.pdf" style="color:var(--accent);">📄 آخر تقرير أسبوعي (PDF)</a>
+  <div style="margin-bottom:6px; color:var(--text-main); font-weight:600;" data-i18n="footerAuthor">تصميم وتطوير: محمد جلال النفاتي</div>
+  <span data-i18n="footerNote">منظومة رصد أداة دعم قرار تعتمد على نمذجة تقديرية وبيانات منشورة من مصادر رسمية وخارجية، وليست بديلاً عن الإبلاغ الرسمي ولا عن التقييم الوبائي الميداني المؤكد.</span>
+  <br><button type="button" onclick="openSitRepModal()" data-i18n="footerPdfBtn" style="background:none; border:none; color:var(--accent); cursor:pointer; font-family:inherit; font-size:0.78rem; text-decoration:underline; margin-top:4px;">📄 فتح وطباعة تقرير الموقف (A4 / PDF)</button>
 </footer>
 
 <!-- نافذة تقرير الموقف الاستراتيجي الرسمي -->
 <div id="sitrep-modal">
   <div class="sitrep-sheet">
     <div class="sitrep-modal-controls">
-      <button class="btn-print" onclick="window.print()">🖨️ طباعة التقرير (A4 / PDF)</button>
-      <button class="btn-close" onclick="closeSitRepModal()">إغلاق النافذة</button>
+      <button type="button" class="btn-print" onclick="window.print()">🖨️ طباعة التقرير (A4 / PDF)</button>
+      <button type="button" class="btn-share" id="btn-share-sitrep" onclick="shareSitRepReport()">📤 مشاركة التقرير</button>
+      <button type="button" class="btn-close" onclick="closeSitRepModal()">إغلاق النافذة</button>
     </div>
 
     <div class="sitrep-official-head">
@@ -767,7 +1436,29 @@ tr:hover { background: var(--bg-card-hover); }
         <div style="margin-top:22px; border-top:1px solid #94a3b8; padding-top:4px; font-weight:normal; font-size:0.72rem; color:#64748b;">التوقيع والختم (لا يُعدّ التقرير معتمداً بدونهما)</div>
       </div>
     </div>
-    <div style="margin-top:14px; font-size:0.72rem; color:#64748b; text-align:center;">تصميم وتطوير المنظومة: محمد جلال النفاتي</div>
+    <div class="sitrep-qr-row">
+      <div class="sitrep-qr-meta">
+        <div class="sitrep-qr-title">رمز الوصول السريع إلى النسخة الحية (QR Code)</div>
+        <div class="sitrep-qr-desc">امسح الرمز بكاميرا الهاتف لفتح منظومة رصد مباشرة ومتابعة المؤشرات اللحظية وتحديثات منظمة الصحة العالمية.</div>
+        <div class="sitrep-qr-url" id="sitrep-qr-url"></div>
+      </div>
+      <div class="sitrep-qr-svg" id="sitrep-qr-box" aria-label="QR Code"></div>
+    </div>
+    <div style="margin-top:12px; font-size:0.72rem; color:#64748b; text-align:center;">تصميم وتطوير المنظومة: محمد جلال النفاتي | Mohamed Jalal Alnfati</div>
+  </div>
+</div>
+
+<!-- نافذة تفسير المؤشر: لماذا هذه النسبة؟ -->
+<div id="why-modal" onclick="if (event.target === this) closeWhyModal()">
+  <div class="why-sheet" role="dialog" aria-modal="true" aria-labelledby="why-modal-title">
+    <div class="why-head">
+      <div>
+        <div class="why-title" id="why-modal-title">لماذا هذه النسبة؟</div>
+        <div class="why-sub" id="why-modal-sub"></div>
+      </div>
+      <button type="button" class="why-close-btn" onclick="closeWhyModal()" id="why-close-label">إغلاق</button>
+    </div>
+    <div id="why-modal-body"></div>
   </div>
 </div>
 
@@ -859,7 +1550,7 @@ var googleStreets = L.tileLayer('https://mt1.google.com/vt/lyrs=m&hl=ar&x={x}&y=
 var map = L.map('map', {
   zoomControl: false,
   layers: [googleDark]
-}).setView([27.2, 17.5], 5.4);
+}).setView([25.8, 16.5], 4.5);
 
 L.control.zoom({ position: 'topleft' }).addTo(map);
 
@@ -880,38 +1571,112 @@ var dataMeta = { live: false, stale: false, reason: '', updated: null };
 var sitrepActionsDefault = null;
 var STALE_HOURS = 48;
 
+var liveDiseaseMap = {};
+var lastRenderedUpdatedAt = null;
+var autoPollTimer = null;
+
+function mergeDiseasesWithLive() {
+  var evRank = { manual: 4, events: 3, who_gho: 2, baseline: 1, none: 0 };
+  var merged = ALL_DISEASES.map(function(d) {
+    var live = liveDiseaseMap[d.code] || null;
+    return Object.assign({}, d, {
+      max_score: live ? Number(live.max_score || 0) : 0,
+      level: live ? (live.level || 'green') : 'green',
+      top_sector_id: live ? (live.top_sector_id || null) : null,
+      top_sector_name: live ? live.top_sector_name : null,
+      evidence: live ? (live.evidence || 'none') : 'none',
+      verified_events: live ? Number(live.verified_events || 0) : 0,
+      who_total_cases: live ? live.who_total_cases : null,
+      who_year: live ? live.who_year : null,
+      affected_countries: live ? (live.affected_countries || []) : [],
+      status_label: live ? (live.status_label || 'بلا بلاغات حديثة') : 'بلا بلاغات حديثة',
+    });
+  });
+  merged.sort(function(a, b) {
+    return (b.max_score - a.max_score)
+      || (b.verified_events - a.verified_events)
+      || ((evRank[b.evidence] || 0) - (evRank[a.evidence] || 0))
+      || a.code.localeCompare(b.code);
+  });
+  return merged;
+}
+
 function renderDiseasesTable(data) {
   var tbody = document.getElementById('table-body');
   if (!tbody) return;
   tbody.innerHTML = '';
+  if (!data.length) {
+    var emptyTr = document.createElement('tr');
+    emptyTr.innerHTML = '<td colspan="9" style="text-align:center; color:var(--text-muted);">لا توجد أمراض مطابقة لمعايير البحث.</td>';
+    tbody.appendChild(emptyTr);
+    return;
+  }
   data.forEach(function(d) {
+    var scoreVal = Number(d.max_score || 0);
+    var safeLvl = (d.level === 'red' || d.level === 'orange' || d.level === 'yellow') ? d.level : 'green';
+    var scoreCell = scoreVal > 0
+      ? '<span class="badge bg-' + safeLvl + '">' + escHtml(scoreVal) + '%</span>' +
+        (d.top_sector_name ? '<div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">أعلى قطاع: ' + escHtml(d.top_sector_name) + '</div>' : '')
+      : '<span style="font-size:0.76rem; color:var(--text-muted);">—</span>';
+
+    var evClass = d.evidence === 'manual' ? 'ev-manual'
+      : d.evidence === 'events' ? 'ev-events'
+      : d.evidence === 'who_gho' ? 'ev-who'
+      : 'ev-baseline';
+    var statusParts = '<span class="evidence-tag ' + evClass + '">' + escHtml(d.status_label || 'بلا بلاغات حديثة') + '</span>';
+    if (d.verified_events > 0) {
+      statusParts += '<div style="font-size:0.7rem; color:#fcd34d; margin-top:2px;">' + escHtml(d.verified_events) + ' بلاغ موثَّق</div>';
+    }
+    if (d.who_total_cases !== null && d.who_total_cases !== undefined && d.who_total_cases > 0) {
+      statusParts += '<div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">WHO ' + escHtml(d.who_year || '') + ': ' + escHtml(fmtNum(d.who_total_cases)) + ' حالة</div>';
+    }
+
     var tr = document.createElement('tr');
-    tr.innerHTML = 
-      '<td><strong>' + d.code + '</strong></td>' +
-      '<td>' + d.ar + '</td>' +
-      '<td style="color:var(--text-muted)">' + d.en + '</td>' +
-      '<td><span style="font-size:0.8rem; color:' + (d.tier.indexOf('فوري') !== -1 ? 'var(--c-red)' : 'var(--c-yellow)') + '; font-weight:600;">' + d.tier + '</span></td>' +
-      '<td>' + d.mode + '</td>' +
-      '<td>' + d.inc + '</td>' +
-      '<td><span style="font-size:0.8rem; color:var(--text-muted);">' + d.bench + '</span></td>';
+    tr.innerHTML =
+      '<td><strong>' + escHtml(d.code) + '</strong></td>' +
+      '<td>' + escHtml(d.ar) + '</td>' +
+      '<td style="color:var(--text-muted)">' + escHtml(d.en) + '</td>' +
+      '<td><span style="font-size:0.8rem; color:' + (d.tier.indexOf('فوري') !== -1 ? 'var(--c-red)' : 'var(--c-yellow)') + '; font-weight:600;">' + escHtml(d.tier) + '</span></td>' +
+      '<td>' + escHtml(d.mode) + '</td>' +
+      '<td>' + scoreCell + '</td>' +
+      '<td>' + statusParts + '</td>' +
+      '<td>' + escHtml(d.inc) + '</td>' +
+      '<td><span style="font-size:0.8rem; color:var(--text-muted);">' + escHtml(d.bench) + '</span></td>';
     tbody.appendChild(tr);
   });
 }
 
 function filterTable() {
-  var q = document.getElementById('search-disease').value.toLowerCase().trim();
-  var filtered = ALL_DISEASES.filter(function(d) { 
-    return d.ar.indexOf(q) !== -1 || d.en.toLowerCase().indexOf(q) !== -1 || d.code.toLowerCase().indexOf(q) !== -1 || d.mode.indexOf(q) !== -1;
+  var q = (document.getElementById('search-disease').value || '').toLowerCase().trim();
+  var activeOnlyEl = document.getElementById('filter-active-only');
+  var activeOnly = activeOnlyEl ? activeOnlyEl.checked : false;
+  var list = mergeDiseasesWithLive();
+  var filtered = list.filter(function(d) {
+    if (activeOnly && d.max_score <= 0 && d.verified_events <= 0 && !(d.who_total_cases > 0)) return false;
+    if (!q) return true;
+    return d.ar.indexOf(q) !== -1
+      || d.en.toLowerCase().indexOf(q) !== -1
+      || d.code.toLowerCase().indexOf(q) !== -1
+      || d.mode.indexOf(q) !== -1
+      || (d.top_sector_name && d.top_sector_name.indexOf(q) !== -1)
+      || (d.status_label && d.status_label.indexOf(q) !== -1);
   });
   renderDiseasesTable(filtered);
 }
 
 function copyDispatch() {
   var text = document.getElementById('flash-text').innerText;
+  var btn = document.querySelector('.btn-dispatch');
+  var original = btn ? btn.textContent : '';
+  function flashBtn(msg) {
+    if (!btn) return;
+    btn.textContent = msg;
+    setTimeout(function() { btn.textContent = original; }, 2200);
+  }
   navigator.clipboard.writeText(text).then(function() {
-    alert("تم نسخ نص البلاغ بنجاح للتعميم الميداني!");
+    flashBtn("تم نسخ نص البلاغ بنجاح للتعميم الميداني!");
   }).catch(function() {
-    alert("تعذّر النسخ تلقائياً. حدّد نص البلاغ وانسخه يدوياً.");
+    flashBtn("تعذّر النسخ تلقائياً — حدّد النص وانسخه يدوياً");
   });
 }
 
@@ -1013,7 +1778,8 @@ function updateDataStatusUI(data, live, reason) {
     } else if (upd) {
       updEl.style.color = stale ? 'var(--c-yellow)' : 'var(--c-green)';
       updEl.textContent = fmtDateTime(upd);
-      updSub.textContent = 'الأسبوع الوبائي (ISO): ' + isoWeek(upd);
+      var syncInterval = (data.auto_sync && data.auto_sync.interval_minutes) ? Number(data.auto_sync.interval_minutes) : 15;
+      updSub.textContent = 'الأسبوع الوبائي: ' + isoWeek(upd) + ' · تحديث تلقائي كل ' + syncInterval + ' دقيقة';
     } else {
       updEl.style.color = 'var(--c-yellow)';
       updEl.textContent = 'غير محدد';
@@ -1031,16 +1797,19 @@ function updateDataStatusUI(data, live, reason) {
       srcEl.textContent = 'غير متصل';
       srcSub.textContent = 'تعذّر الاتصال بملف البيانات';
     } else if (sources) {
-      var okCount = sources.filter(sourceIsOk).length;
-      srcEl.style.color = okCount === sources.length ? 'var(--c-green)' : (okCount === 0 ? 'var(--c-red)' : 'var(--c-yellow)');
-      srcEl.textContent = okCount + ' من ' + sources.length;
+      var activeSources = sources.filter(function(s) { return String(s.status || '').toLowerCase() !== 'idle'; });
+      var okCount = activeSources.filter(sourceIsOk).length;
+      srcEl.style.color = okCount === activeSources.length ? 'var(--c-green)' : (okCount === 0 ? 'var(--c-red)' : 'var(--c-yellow)');
+      srcEl.textContent = okCount + ' من ' + activeSources.length;
       srcSub.textContent = sources.map(function(s) {
-        return (sourceIsOk(s) ? '✔ ' : '✖ ') + (s.name || '') + (s.last_sync ? ' (' + s.last_sync + ')' : '');
+        var st = String(s.status || '').toLowerCase();
+        var sym = st === 'idle' ? '○ ' : (sourceIsOk(s) ? '✔ ' : '✖ ');
+        return sym + (s.name || '');
       }).join(' | ');
     } else {
       srcEl.style.color = 'var(--c-yellow)';
       srcEl.textContent = 'غير مؤكدة';
-      srcSub.textContent = 'المصادر المعلنة: WHO GHO, Africa CDC, HDX, Open-Meteo — حالة الاتصال غير مُبلَّغة في ملف البيانات';
+      srcSub.textContent = 'Open-Meteo, WHO GHO, WHO DON, Google News, Bing News';
     }
   }
 
@@ -1112,12 +1881,12 @@ function updateSOPMatrix(level, topSector) {
     }
   };
 
-  var p = protocols[level] || protocols.yellow;
+  var p = protocols[level] || protocols.green;
   badgeEl.className = "badge " + p.cssClass;
   badgeEl.textContent = p.label;
   
   itemsEl.innerHTML = p.actions.map(function(act) { 
-    return '<li class="sop-item">' + act + '</li>'; 
+    return '<li class="sop-item">' + escHtml(act) + '</li>'; 
   }).join('');
 }
 
@@ -1159,15 +1928,10 @@ function openSitRepModal() {
     disc.style.fontWeight = (!dataMeta.live || dataMeta.stale) ? '700' : 'normal';
   }
 
-  // الإجراءات: النص الثابت صالح فقط لحالة قطاع السودان/تنبيه مبكر، وغير ذلك تُستخدم مصفوفة الإجراءات الحالية
+  // الإجراءات ديناميكية دائماً لتطابق القطاع الحاكم ومستوى الخطر الفعلي
   var actionsUl = document.getElementById('sitrep-actions');
   if (actionsUl) {
-    if (sitrepActionsDefault === null) sitrepActionsDefault = actionsUl.innerHTML;
-    if (topS && topS.id === 'SD' && topS.level === 'yellow') {
-      actionsUl.innerHTML = sitrepActionsDefault;
-    } else {
-      actionsUl.innerHTML = document.getElementById('sop-items').innerHTML.replace(/ class="sop-item"/g, '');
-    }
+    actionsUl.innerHTML = document.getElementById('sop-items').innerHTML.replace(/ class="sop-item"/g, '');
   }
   
   var tbody = document.getElementById('sitrep-table-body');
@@ -1176,20 +1940,116 @@ function openSitRepModal() {
     var tr = document.createElement('tr');
     var lvlColor = s.level === 'red' ? '#dc2626' : (s.level === 'orange' ? '#ea580c' : (s.level === 'yellow' ? '#ca8a04' : '#16a34a'));
     var lvlName = s.level === 'red' ? 'طوارئ قصوى' : (s.level === 'orange' ? 'تأهب مرتفع' : (s.level === 'yellow' ? 'تنبيه مبكر' : 'رصد روتيني'));
-    tr.innerHTML = 
-      '<td><strong>' + s.name + '</strong></td>' +
-      '<td>' + s.ports + '</td>' +
-      '<td>' + s.threat + '</td>' +
-      '<td><strong>' + s.score + '%</strong></td>' +
+    tr.innerHTML =
+      '<td><strong>' + escHtml(s.name) + '</strong></td>' +
+      '<td>' + escHtml(s.ports) + '</td>' +
+      '<td>' + escHtml(s.threat) + '</td>' +
+      '<td><strong>' + escHtml(s.score) + '%</strong></td>' +
       '<td><span style="font-weight:700; color:' + lvlColor + '">' + lvlName + '</span></td>';
     tbody.appendChild(tr);
   });
 
+  renderSitRepQR();
   document.getElementById('sitrep-modal').style.display = 'flex';
+}
+
+function renderSitRepQR() {
+  var box = document.getElementById('sitrep-qr-box');
+  var urlEl = document.getElementById('sitrep-qr-url');
+  if (!box) return;
+  var shareUrl = window.location.origin + window.location.pathname;
+  if (urlEl) urlEl.textContent = shareUrl;
+  try {
+    if (typeof qrcode === 'function') {
+      var qr = qrcode(0, 'M');
+      qr.addData(shareUrl);
+      qr.make();
+      box.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 1, scalable: true });
+      return;
+    }
+  } catch (e) {}
+  box.innerHTML = '<span style="font-size:0.65rem; color:#64748b; text-align:center;">QR غير متاح</span>';
 }
 
 function closeSitRepModal() {
   document.getElementById('sitrep-modal').style.display = 'none';
+}
+
+function buildSitRepShareText() {
+  if (!currentGlobalData) return '';
+  var ref = (document.getElementById('sitrep-ref-stamp') || {}).textContent || '';
+  var dateStamp = (document.getElementById('sitrep-date-stamp') || {}).textContent || '';
+  var nScore = currentGlobalData.national_score;
+  var nLabel = (document.getElementById('rep-national-label') || {}).textContent || '';
+  var topS = getTopSector(currentGlobalData);
+
+  var lines = [];
+  lines.push('منظومة رصد | RASAD — تقرير تقدير موقف رسمي');
+  if (ref) lines.push(ref);
+  if (dateStamp) lines.push(dateStamp);
+  lines.push('');
+  lines.push('مؤشر الخطر العام: ' + nScore + '% (' + nLabel + ')');
+  if (topS) {
+    lines.push('أعلى قطاع خطورة: ' + topS.name + ' — ' + (topS.threat || '') + ' (' + topS.score + '%)');
+  }
+  lines.push('');
+  lines.push('ملخص القطاعات الست:');
+  (currentGlobalData.sectors || []).forEach(function(s) {
+    var lvlName = s.level === 'red' ? 'طوارئ قصوى' : (s.level === 'orange' ? 'تأهب مرتفع' : (s.level === 'yellow' ? 'تنبيه مبكر' : 'رصد روتيني'));
+    lines.push('• ' + s.name + ': ' + s.score + '% — ' + lvlName + (s.threat ? ' (' + s.threat + ')' : ''));
+  });
+  lines.push('');
+  lines.push('إعداد وتطوير: محمد جلال النفاتي | Mohamed Jalal Alnfati');
+  lines.push('رابط المنظومة: ' + window.location.href);
+  lines.push('ملاحظة: مؤشرات تقديرية آلية لدعم القرار ولا تُغني عن الإبلاغ الرسمي.');
+  return lines.join('\n');
+}
+
+function shareSitRepReport() {
+  var btn = document.getElementById('btn-share-sitrep');
+  var text = buildSitRepShareText();
+  if (!text || !btn) return;
+  var original = btn.textContent;
+  var copyFallback = function() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        btn.textContent = '✓ تم نسخ التقرير للمشاركة';
+        setTimeout(function() { btn.textContent = original; }, 2500);
+      }).catch(function() {
+        btn.textContent = 'تعذّرت المشاركة';
+        setTimeout(function() { btn.textContent = original; }, 2500);
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        btn.textContent = '✓ تم نسخ التقرير للمشاركة';
+      } catch (e) {
+        btn.textContent = 'تعذّرت المشاركة';
+      }
+      document.body.removeChild(ta);
+      setTimeout(function() { btn.textContent = original; }, 2500);
+    }
+  };
+
+  if (navigator.share) {
+    navigator.share({
+      title: 'تقرير موقف رسمي | منظومة رصد',
+      text: text,
+      url: window.location.href
+    }).catch(function(err) {
+      if (!err || err.name !== 'AbortError') {
+        copyFallback();
+      }
+    });
+  } else {
+    copyFallback();
+  }
 }
 
 function applyData(data, isLive, failReason) {
@@ -1209,22 +2069,27 @@ function applyData(data, isLive, failReason) {
   
   if (data.national_score !== undefined) {
     var kpi = document.getElementById('kpi-national');
-    var badgeClass = data.national_score >= 50 ? 'bg-orange' : 'bg-green';
-    var badgeLabel = data.national_score >= 75 ? 'طوارئ' : (data.national_score >= 50 ? 'تأهب' : 'رصد');
-    kpi.innerHTML = data.national_score + '% <span class="badge ' + badgeClass + '">' + badgeLabel + '</span>';
+    var ns = Number(data.national_score);
+    var nLevel = ns >= 75 ? 'red' : (ns >= 50 ? 'orange' : (ns >= 25 ? 'yellow' : 'green'));
+    var badgeClass = 'bg-' + nLevel;
+    var colorVarMap = { red: 'var(--c-red)', orange: 'var(--c-orange)', yellow: 'var(--c-yellow)', green: 'var(--c-green)' };
+    var badgeLabel = nLevel === 'red' ? 'طوارئ' : (nLevel === 'orange' ? 'تأهب مرتفع' : (nLevel === 'yellow' ? 'تنبيه مبكر' : 'رصد روتيني'));
+    kpi.style.color = colorVarMap[nLevel];
+    kpi.innerHTML = escHtml(ns) + '% <span class="badge ' + badgeClass + '">' + badgeLabel + '</span>';
     var natSub = document.getElementById('kpi-national-sub');
     var natTop = getTopSector(data);
     if (natSub && natTop) {
-      natSub.textContent = 'متوسط القطاعات الست — أعلى قطاع: ' + natTop.name.split(' ')[1] + ' (' + natTop.score + '%)';
+      natSub.textContent = 'متوسط القطاعات الست — أعلى قطاع: ' + (natTop.name.split(' ')[1] || natTop.name) + ' (' + natTop.score + '%)';
     }
     var noneCnt = data.sectors.filter(function(s) { return s.confidence === 'none'; }).length;
     if (noneCnt * 2 >= data.sectors.length) {
-      kpi.innerHTML = '<span style="color:var(--text-muted)">غير محدد</span> <span class="badge bg-yellow">بيانات غير كافية</span>';
+      kpi.style.color = 'var(--text-muted)';
+      kpi.innerHTML = '<span>غير محدد</span> <span class="badge bg-yellow">بيانات غير كافية</span>';
       if (natSub) natSub.textContent = 'لا توجد بيانات وبائية حديثة في ' + noneCnt + ' من ' + data.sectors.length + ' قطاعات — الصفر لا يعني غياب الخطر';
     }
     var baseCnt = data.sectors.filter(function(s) { return s.confidence === 'baseline'; }).length;
     if (baseCnt > 0 && natSub && noneCnt * 2 < data.sectors.length) {
-      natSub.textContent += ' — يتضمن خط أساس بنيوياً لـ ' + baseCnt + ' قطاعات';
+      natSub.textContent += ' — يتضمن خط أساس لـ ' + baseCnt + ' قطاعات';
     }
   }
 
@@ -1235,14 +2100,13 @@ function applyData(data, isLive, failReason) {
 
   if (criticalEl && criticalSub) {
     if (!live) {
-      // لا نعرض "لا توجد بؤر حرجة" بلون أخضر عندما تكون البيانات غير حيّة
       criticalEl.style.color = 'var(--text-muted)';
       criticalEl.innerHTML = '— <span style="font-size:0.85rem; font-weight:normal">لا توجد بيانات حيّة</span>';
       criticalSub.textContent = 'تعذّر التحقق: لا يعني غياب البيانات غياب الخطر';
     } else if (redSectors.length > 0) {
       criticalEl.style.color = 'var(--c-red)';
       var sectorNames = redSectors.map(function(s) { return s.name.split(' ')[1] || s.name; }).join('، ');
-      criticalEl.innerHTML = String(redSectors.length).padStart(2, '0') + ' <span style="font-size:0.85rem; font-weight:normal">قطاع (' + sectorNames + ')</span>';
+      criticalEl.innerHTML = String(redSectors.length).padStart(2, '0') + ' <span style="font-size:0.85rem; font-weight:normal">قطاع (' + escHtml(sectorNames) + ')</span>';
       criticalSub.textContent = 'المنافذ: ' + redSectors.map(function(s) { return s.ports; }).join(' — ');
     } else {
       criticalEl.style.color = 'var(--c-green)';
@@ -1259,15 +2123,23 @@ function applyData(data, isLive, failReason) {
     var colorMapVar = { red: 'var(--c-red)', orange: 'var(--c-orange)', yellow: 'var(--c-yellow)', green: 'var(--c-green)' };
     dominantEl.style.color = colorMapVar[topSector.level] || 'var(--accent)';
     var shortName = topSector.name.split(' ')[1] || topSector.name;
-    dominantEl.innerHTML = shortName + ' <span style="font-size:0.85rem; font-weight:normal">(' + topSector.score + '%)</span>';
+    dominantEl.innerHTML = escHtml(shortName) + ' <span style="font-size:0.85rem; font-weight:normal">(' + escHtml(topSector.score) + '%)</span>';
     if (topSector.confidence === 'none') {
       dominantEl.style.color = 'var(--text-muted)';
-      dominantEl.innerHTML = shortName + ' <span style="font-size:0.85rem; font-weight:normal">(بلا بيانات وبائية حديثة)</span>';
+      dominantEl.innerHTML = escHtml(shortName) + ' <span style="font-size:0.85rem; font-weight:normal">(بلا بيانات وبائية حديثة)</span>';
     }
-    dominantSub.textContent = topSector.ports.split('—')[0] + ' — التهديد: ' + topSector.threat.split(' ')[0] +
-      (topSector.confidence === 'baseline' ? ' (خط أساس بنيوي)' : '');
+    dominantSub.textContent = topSector.ports.split('—')[0] + ' — التهديد: ' + topSector.threat.split(' ')[0];
     updateSOPMatrix(topSector.level, topSector);
   }
+
+  // تحديث جدول إحصائيات WHO GHO الرسمية وسجل الأمراض الـ 48 الحي
+  renderWhoTable(data.sectors || []);
+  liveDiseaseMap = {};
+  (data.diseases_live || []).forEach(function(item) {
+    if (item && item.code) liveDiseaseMap[item.code] = item;
+  });
+  filterTable();
+  if (data.updated_at) lastRenderedUpdatedAt = data.updated_at;
 
   // تحديث القائمة الجانبية وتوليد الخريطة الحرارية التفاعلية فوق خريطة قوقل
   var sectorContainer = document.getElementById('sectors-list');
@@ -1278,57 +2150,66 @@ function applyData(data, isLive, failReason) {
   var colorMapHex = { red: '#ef4444', orange: '#f97316', yellow: '#f59e0b', green: '#10b981' };
 
   data.sectors.forEach(function(sec) {
-    var baseIntensity = Math.max(0.2, sec.score / 100.0);
+    var safeLevel = colorMapHex[sec.level] ? sec.level : 'green';
+    var baseIntensity = Math.max(0, Math.min(1, Number(sec.score || 0) / 100.0));
     var lat = sec.coords[0];
     var lng = sec.coords[1];
 
-    heatPoints.push([lat, lng, baseIntensity]);
-    heatPoints.push([lat + 0.35, lng + 0.25, baseIntensity * 0.85]);
-    heatPoints.push([lat - 0.35, lng - 0.25, baseIntensity * 0.85]);
-    heatPoints.push([lat + 0.25, lng - 0.35, baseIntensity * 0.75]);
-    heatPoints.push([lat - 0.25, lng + 0.35, baseIntensity * 0.75]);
-    heatPoints.push([lat, lng + 0.5, baseIntensity * 0.7]);
-    heatPoints.push([lat, lng - 0.5, baseIntensity * 0.7]);
+    if (baseIntensity > 0) {
+      heatPoints.push([lat, lng, baseIntensity]);
+      heatPoints.push([lat + 0.35, lng + 0.25, baseIntensity * 0.85]);
+      heatPoints.push([lat - 0.35, lng - 0.25, baseIntensity * 0.85]);
+      heatPoints.push([lat + 0.25, lng - 0.35, baseIntensity * 0.75]);
+      heatPoints.push([lat - 0.25, lng + 0.35, baseIntensity * 0.75]);
+      heatPoints.push([lat, lng + 0.5, baseIntensity * 0.7]);
+      heatPoints.push([lat, lng - 0.5, baseIntensity * 0.7]);
+    }
 
     L.circleMarker(sec.coords, {
-      radius: 18,
-      fillColor: colorMapHex[sec.level] || '#00b4d8',
-      color: colorMapHex[sec.level] || '#00b4d8',
+      radius: 16,
+      fillColor: colorMapHex[safeLevel],
+      color: colorMapHex[safeLevel],
       weight: 1,
       opacity: 0.45,
-      fillOpacity: 0.15
+      fillOpacity: 0.16
     }).addTo(markersGroup);
 
     var marker = L.circleMarker(sec.coords, {
       radius: 6,
-      fillColor: colorMapHex[sec.level] || '#00b4d8',
+      fillColor: colorMapHex[safeLevel],
       color: '#ffffff',
       weight: 1.5,
       opacity: 1,
       fillOpacity: 0.95
     }).addTo(markersGroup);
 
-    var popupContent = 
+    var weatherText = (sec.weather && sec.weather.temp_c != null)
+      ? escHtml(sec.weather.temp_c) + '°C / رطوبة ' + escHtml(sec.weather.humidity == null ? '—' : sec.weather.humidity) + '%'
+      : 'غير متاح';
+
+    var popupContent =
       '<div style="direction:rtl; text-align:right; font-family:sans-serif; font-size:13px; color:#111;">' +
-        '<b style="font-size:14px; color:' + colorMapHex[sec.level] + '">' + sec.name + '</b><br>' +
-        '<b>المنفذ المستهدف:</b> ' + sec.ports + '<br>' +
-        '<b>البلديات المهددة:</b> ' + (Array.isArray(sec.municipalities) ? sec.municipalities.join('، ') : sec.municipalities) + '<br>' +
-        '<b>التهديد الحاكم:</b> ' + sec.threat + '<br>' +
-        '<b>مؤشر التهديد:</b> <b>' + sec.score + '%</b>' +
+        '<b style="font-size:14px; color:' + colorMapHex[safeLevel] + '">' + escHtml(sec.name) + '</b><br>' +
+        '<b>المنفذ المستهدف:</b> ' + escHtml(sec.ports) + '<br>' +
+        '<b>البلديات المهددة:</b> ' + escHtml(Array.isArray(sec.municipalities) ? sec.municipalities.join('، ') : sec.municipalities) + '<br>' +
+        '<b>التهديد الحاكم:</b> ' + escHtml(sec.threat) + '<br>' +
+        '<b>الطقس اللحظي:</b> ' + weatherText + '<br>' +
+        '<b>مؤشر التهديد:</b> <b>' + escHtml(sec.score) + '%</b> (' + escHtml(evidenceLabel(sec.confidence)) + ')' +
       '</div>';
     marker.bindPopup(popupContent);
 
     var item = document.createElement('div');
     item.className = 'sector-item';
-    item.onclick = function() { map.flyTo(sec.coords, 8, { duration: 1.2 }); };
-    item.innerHTML = 
+    item.onclick = function() { map.flyTo(sec.coords, 7.5, { duration: 1.1 }); };
+    item.innerHTML =
       '<div>' +
-        '<div class="sector-name">' + sec.name + '</div>' +
-        '<div class="sector-ports">' + sec.ports + '</div>' +
-        '<div style="font-size:0.75rem; color:' + (sec.level === 'red' ? 'var(--c-red)' : 'var(--accent)') + '; margin-top:2px;">التهديد: ' + sec.threat + '</div>' +
+        '<div class="sector-name">' + escHtml(sec.name) + '</div>' +
+        '<div class="sector-ports">' + escHtml(sec.ports) + '</div>' +
+        '<div style="font-size:0.75rem; color:' + (safeLevel === 'red' ? 'var(--c-red)' : 'var(--accent)') + '; margin-top:2px;">التهديد: ' + escHtml(sec.threat) + '</div>' +
         sectorNote(sec) +
+        '<button type="button" class="btn-why" data-sector-id="' + escHtml(sec.id) + '" onclick="event.stopPropagation(); openWhyModal(\'' + escHtml(sec.id) + '\')">؟ لماذا هذه النسبة؟</button>' +
       '</div>' +
-      '<span class="badge bg-' + sec.level + '">' + sec.score + '%</span>';
+      '<span class="badge bg-' + safeLevel + '">' + escHtml(sec.score) + '%</span>';
     sectorContainer.appendChild(item);
   });
 
@@ -1336,11 +2217,11 @@ function applyData(data, isLive, failReason) {
     map.removeLayer(heatLayer);
   }
   heatLayer = L.heatLayer(heatPoints, {
-    radius: 65,
-    blur: 35,
+    radius: 58,
+    blur: 32,
     maxZoom: 9,
     max: 0.65,
-    minOpacity: 0.35,
+    minOpacity: 0.25,
     gradient: {
       0.15: '#00b4d8',
       0.30: '#10b981',
@@ -1359,22 +2240,83 @@ function escHtml(s) {
   });
 }
 
+function evidenceLabel(conf) {
+  if (conf === 'high') return 'إدخال يدوي رسمي';
+  if (conf === 'medium') return 'أحداث موثَّقة';
+  if (conf === 'who_gho') return 'WHO GHO رسمي';
+  if (conf === 'baseline') return 'خط أساس بنيوي';
+  return 'لا توجد بيانات حديثة';
+}
+
+function evidenceClass(conf) {
+  if (conf === 'high') return 'ev-manual';
+  if (conf === 'medium') return 'ev-events';
+  if (conf === 'who_gho') return 'ev-who';
+  return 'ev-baseline';
+}
+
+function fmtNum(v) {
+  if (v === null || v === undefined || v === '') return '—';
+  var n = Number(v);
+  if (!isFinite(n)) return '—';
+  return n.toLocaleString('en-US');
+}
+
+function renderWhoTable(sectors) {
+  var tbody = document.getElementById('who-table-body');
+  var yearEl = document.getElementById('who-table-year');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+  var years = {};
+  sectors.forEach(function(sec) {
+    var map = {};
+    (sec.who_stats || []).forEach(function(st) {
+      map[st.code] = st;
+      if (st.year) years[st.year] = true;
+    });
+    var meas = map['IMM-06'];
+    var mal = map['WKL-15'];
+    var tb = map['WKL-19'];
+    var diph = map['IMM-04'];
+    var pert = map['IMM-17'];
+    var rub = map['IMM-11'];
+    var shortName = (sec.name.split(' ')[1] || sec.name);
+    var weatherStr = (sec.weather && sec.weather.temp_c != null)
+      ? escHtml(sec.weather.temp_c) + '°C / ' + escHtml(sec.weather.humidity == null ? '—' : sec.weather.humidity) + '%'
+      : '—';
+    var malStr = mal
+      ? (mal.incidence_per_1k !== null && mal.incidence_per_1k !== undefined ? escHtml(mal.incidence_per_1k) : escHtml(fmtNum(mal.annual_cases)))
+      : '—';
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><strong>' + escHtml(shortName) + '</strong></td>' +
+      '<td style="color:var(--text-muted); direction:ltr; text-align:right;">' + weatherStr + '</td>' +
+      '<td>' + (meas ? escHtml(fmtNum(meas.annual_cases)) : '—') + '</td>' +
+      '<td>' + malStr + '</td>' +
+      '<td>' + (tb ? escHtml(fmtNum(tb.annual_cases)) : '—') + '</td>' +
+      '<td>' + (diph ? escHtml(fmtNum(diph.annual_cases)) : '—') + '</td>' +
+      '<td>' + escHtml(pert ? fmtNum(pert.annual_cases) : '—') + ' / ' + escHtml(rub ? fmtNum(rub.annual_cases) : '—') + '</td>' +
+      '<td><span class="evidence-tag ' + evidenceClass(sec.confidence) + '">' + escHtml(evidenceLabel(sec.confidence)) + '</span></td>';
+    tbody.appendChild(tr);
+  });
+  var yList = Object.keys(years).sort().reverse();
+  if (yearEl && yList.length) {
+    yearEl.textContent = 'WHO GHO: ' + yList.slice(0, 2).join('–');
+  }
+}
+
 function sectorNote(sec) {
-  var out = '';
-  if (sec.confidence === 'none') {
-    out += '<div style="font-size:0.7rem; color:var(--c-yellow); margin-top:2px;">⚠ لا توجد بيانات وبائية حديثة</div>';
-  } else if (sec.confidence === 'baseline') {
-    out += '<div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">خط أساس بنيوي — لا أخبار موثَّقة حديثة</div>';
+  var out = '<span class="evidence-tag ' + evidenceClass(sec.confidence) + '">' + escHtml(evidenceLabel(sec.confidence)) + '</span>';
+  if (sec.weather && sec.weather.temp_c != null) {
+    out += '<span style="font-size:0.68rem; color:var(--text-muted); margin-right:6px;">' + escHtml(sec.weather.temp_c) + '°C · ' + escHtml(sec.weather.humidity == null ? '—' : sec.weather.humidity) + '%</span>';
   }
   var le = sec.latest_event;
   if (le && le.title) {
     var t = String(le.title);
     if (t.length > 80) t = t.slice(0, 80) + '…';
-    out += '<div dir="auto" style="font-size:0.68rem; color:var(--text-muted); margin-top:2px;">آخر خبر (' +
+    out += '<div dir="auto" style="font-size:0.68rem; color:var(--text-muted); margin-top:3px;">آخر خبر (' +
       escHtml(String(le.date || '').slice(0, 10)) + (le.verified ? '' : '، غير مؤكد') + '): ' +
       escHtml(t) + ' — ' + escHtml(le.source || '') + '</div>';
-  } else {
-    out += '<div style="font-size:0.68rem; color:var(--text-muted); margin-top:2px;">لا أخبار تفشٍّ مرصودة حديثاً لهذه الدولة</div>';
   }
   return out;
 }
@@ -1470,15 +2412,53 @@ async function loadTrend() {
       '<polyline fill="none" stroke="#00b4d8" stroke-width="1.6" points="' + line('national') + '"/>' +
       '</svg>';
     var last = days[days.length - 1];
+    var prev = days.length >= 2 ? days[days.length - 2] : null;
+    computeDailyDelta(last, prev);
     box.innerHTML = svg +
       '<div style="display:flex; gap:14px; margin-top:6px; flex-wrap:wrap;">' +
-      '<span><span style="color:#00b4d8;">●</span> العام: ' + last.national + '%</span>' +
-      '<span><span style="color:#ef4444;">●</span> أعلى قطاع: ' + last.max + '%</span>' +
+      '<span><span style="color:#00b4d8;">●</span> ' + (currentLang === 'en' ? 'Overall' : 'العام') + ': ' + escHtml(last.national) + '% ' + renderDeltaBadge(dailyDelta.national) + '</span>' +
+      '<span><span style="color:#ef4444;">●</span> ' + (currentLang === 'en' ? 'Highest Sector' : 'أعلى قطاع') + ': ' + escHtml(last.max) + '%</span>' +
       '</div>';
-    if (rng) rng.textContent = days[0].date + ' ← ' + last.date;
+    if (rng) rng.textContent = days[0].date + (currentLang === 'en' ? ' → ' : ' ← ') + last.date;
+    if (currentGlobalData) {
+      updateDeltaBadgesInDom();
+    }
   } catch (e) {
     /* السجل اختياري: لا شيء يُعرض عند غيابه */
   }
+}
+
+async function pollLatestFromServer(forceApply) {
+  try {
+    var res = await fetch('/api/data?' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) return false;
+    var payload = await res.json();
+    if (!payload || !payload.risk || !Array.isArray(payload.risk.sectors)) return false;
+    var isNewer = payload.risk.updated_at && payload.risk.updated_at !== lastRenderedUpdatedAt;
+    if (forceApply || isNewer) {
+      applyData(payload.risk, true, '');
+      loadEvents();
+      loadTrend();
+    }
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function startAutoPolling() {
+  if (autoPollTimer) clearInterval(autoPollTimer);
+  // Check server automatically every 60 seconds without manual reload
+  autoPollTimer = setInterval(function() {
+    if (!document.hidden) {
+      pollLatestFromServer(false);
+    }
+  }, 60 * 1000);
+  document.addEventListener('visibilitychange', function() {
+    if (!document.hidden) {
+      pollLatestFromServer(false);
+    }
+  });
 }
 
 async function initDashboard() {
@@ -1486,6 +2466,10 @@ async function initDashboard() {
   loadTrend();
   loadEvents();
   setTimeout(function() { map.invalidateSize(); }, 350);
+
+  var loaded = await pollLatestFromServer(true);
+  startAutoPolling();
+  if (loaded) return;
   
   var fallback = {
     national_score: 23.2,
@@ -1526,6 +2510,776 @@ async function initDashboard() {
   applyData(fallback, false, failReason);
 }
 
+async function triggerLiveRefresh() {
+  var btn = document.getElementById('btn-refresh');
+  var label = document.getElementById('btn-refresh-text');
+  if (!btn || btn.disabled) return;
+  btn.disabled = true;
+  if (label) label.textContent = 'جاري التحديث...';
+  try {
+    var res = await fetch('/api/refresh', { method: 'POST' });
+    var j = await res.json();
+    if (res.ok && j && j.risk) {
+      applyData(j.risk, true, '');
+      loadEvents();
+      loadTrend();
+      if (label) label.textContent = 'تم التحديث';
+      setTimeout(function() { if (label) label.textContent = 'تحديث حي للمصادر'; }, 2500);
+    } else {
+      if (label) label.textContent = (j && j.retry_after_seconds) ? 'انتظر ' + j.retry_after_seconds + 'ث' : 'تعذّر التحديث';
+      setTimeout(function() { if (label) label.textContent = 'تحديث حي للمصادر'; }, 2800);
+    }
+  } catch (e) {
+    if (label) label.textContent = 'تعذّر الاتصال';
+    setTimeout(function() { if (label) label.textContent = 'تحديث حي للمصادر'; }, 2800);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+</script>
+<script>
+// ===== ميزات العرض للمؤتمر: اللغة (AR/EN)، ملء الشاشة، شريط التحديث الفوري، المقارنة اليومية، التصدير =====
+var currentLang = 'ar';
+try { currentLang = localStorage.getItem('rasad_lang') === 'en' ? 'en' : 'ar'; } catch (e) {}
+var dailyDelta = { national: null, prevDate: null, sectors: {} };
+var presentationActive = false;
+
+var SECTOR_EN = {
+  SD: 'Sudan Sector (Southeast)',
+  TD: 'Chad Sector (South)',
+  NE: 'Niger Sector (Southwest)',
+  TN: 'Tunisia Sector (Northwest)',
+  EG: 'Egypt Sector (East)',
+  DZ: 'Algeria Sector (West)'
+};
+var COUNTRY_SHORT_EN = {
+  SD: 'Sudan', TD: 'Chad', NE: 'Niger', TN: 'Tunisia', EG: 'Egypt', DZ: 'Algeria'
+};
+
+var I18N = {
+  ar: {
+    brandBadge: 'منظومة رصد | RASAD',
+    appTitle: 'الإنذار المبكر والتنبؤ بالأوبئة العابرة للحدود',
+    appSubhead: 'غرفة العمليات المركزية — للمراقبة الوبائية للمنافذ',
+    headerAuthor: 'إعداد وتطوير: محمد جلال النفاتي',
+    fullscreenBtn: 'ملء الشاشة',
+    exitFullscreenBtn: 'إنهاء العرض',
+    refreshBtn: 'تحديث حي للمصادر',
+    sitrepBtn: 'تقرير موقف رسمي (SitRep)',
+    kpiNationalTitle: 'مؤشر الخطر العام',
+    kpiCriticalTitle: 'بؤر الخطر الحرج (المستوى الأحمر)',
+    kpiDominantTitle: 'القطاع الحاكم للتهديد',
+    kpiSourcesTitle: 'حالة مصادر البيانات',
+    kpiUpdatedTitle: 'آخر تحديث للبيانات',
+    methodSummary: 'كيف يُحسب المؤشر؟ (المنهجية وحدود البيانات)',
+    methodP1: 'المؤشر قيمة مركّبة تُحسب آلياً من مصادر رسمية وموثقة (<strong>WHO GHO</strong> للإحصائيات الوبائية الرسمية لكل دولة، <strong>Open-Meteo</strong> للطقس اللحظي بالمنافذ، <strong>WHO DON</strong>، وأخبار التفشي الموثقة بمصدرين مستقلين من <strong>Google News</strong> و<strong>Bing News</strong>)، مع خط أساس بنيوي احتياطي (<code>data/baseline.json</code>) عند غياب الدليل الحديث.',
+    methodP2: 'هو تقدير احتمالي للخطر وليس عدد حالات مؤكدة، ولا يعني بالضرورة وجود حالة داخل المنفذ. المنظومة أداة دعم قرار ولا تُغني عن الإبلاغ الرسمي عبر القنوات المعتمدة.',
+    priorityLabel: 'أبرز تحذير اليوم:',
+    copyAlertBtn: 'نسخ وإرسال التحديث',
+    mapHeader: 'خريطة قوقل الحرارية التفاعلية للمنافذ وبؤر العبور',
+    mapHint: 'يمكنك التبديل بين الخريطة الليلية أو القمر الصناعي من الزاوية',
+    legRed: 'طوارئ قصوى (75% - 100%)',
+    legOrange: 'تأهب مرتفع (50% - 74%)',
+    legYellow: 'تنبيه مبكر (25% - 49%)',
+    legGreen: 'رصد روتيني (0% - 24%)',
+    statsTitle: 'شاشة العرض الإحصائي المبسّط',
+    statsHint: 'اضغط على أي قطاع للانتقال إليه على الخريطة',
+    statsActiveDisLabel: 'الأمراض ذات النشاط المرصود',
+    statsActiveDisSub: 'من أصل 48 مرضاً معتمداً',
+    statsEventsLabel: 'الأحداث والتقارير الموثّقة',
+    statsEventsSub: 'بلاغات وتقارير رسمية',
+    statsCoverageLabel: 'تغطية الأدلة الرسمية الحية',
+    statsCoverageSub: 'قطاعات بأدلة موثوقة غير احتياطية',
+    statsDonutTitle: 'توزيع مستويات الخطورة',
+    statsSixSectors: '6 قطاعات',
+    statsRankTitle: 'ترتيب القطاعات من الأعلى خطورة',
+    statsRankHint: 'مقارنة سريعة مع التغير اليومي',
+    statsTopDisTitle: 'أبرز 5 أمراض نشاطاً حالياً',
+    statsTopDisHint: 'حسب أعلى مؤشر حي عبر المنافذ',
+    whoTitle: 'بيانات منظمة الصحة العالمية الرسمية للقطاعات الست (WHO GHO)',
+    thSector: 'القطاع', thWeather: 'الطقس اللحظي', thMeasles: 'الحصبة',
+    thMalaria: 'الملاريا (معدل/1000)', thTb: 'السل (حالة سنوية)',
+    thDiph: 'الدفتيريا', thPertRub: 'السعال الديكي / الحصبة الألمانية',
+    thSource: 'مصدر القيمة الحالية',
+    whoNote: 'تُجلب هذه القيم مباشرةً من واجهة منظمة الصحة العالمية (WHO Global Health Observatory API) وخدمة Open-Meteo للطقس اللحظي عند إحداثيات المنافذ الحدودية.',
+    sopTitle: 'مصفوفة الإجراءات والتدخلات الإلزامية (SOPs)',
+    sectorsTitle: 'مؤشرات القطاعات الحدودية الست',
+    eventsTitle: 'آخر التفشيات المرصودة',
+    trendTitle: 'اتجاه المؤشر العام',
+    flashTitle: 'أحدث بلاغ طوارئ فوري (Flash Dispatch)',
+    copyDispatchBtn: 'نسخ نص البلاغ للتعميم',
+    registryTitle: 'سجل الأمراض المعتمدة في منظومة رصد (قائمة الـ 48 — محدَّث تلقائياً)',
+    activeOnlyLabel: 'الأمراض ذات النشاط فقط',
+    searchPlaceholder: 'ابحث باسم المرض، الكود، القطاع، أو الحالة...',
+    exportCsvBtn: 'تصدير CSV',
+    exportJsonBtn: 'تصدير JSON',
+    dThCode: 'الكود', dThAr: 'الاسم باللغة العربية', dThEn: 'الاسم بالإنجليزية',
+    dThTier: 'الفئة الرسمية', dThMode: 'طبيعة الانتقال والعبور',
+    dThLive: 'المؤشر الحي / أعلى قطاع', dThStatus: 'حالة الرصد والأحداث / WHO',
+    dThInc: 'فترة الحضانة (تقريبية)', dThBench: 'مستوى الخطورة المرجعي',
+    registryNote: 'تُحدَّث أعمدة المؤشر الحي وحالة الرصد وإحصائيات منظمة الصحة العالمية (WHO GHO) تلقائياً دون تدخل يدوي؛ بينما القيم المرجعية (فترة الحضانة، معدل الوفيات CFR) تقريبية للفرز الأولي.',
+    footerAuthor: 'تصميم وتطوير: محمد جلال النفاتي',
+    footerNote: 'منظومة رصد أداة دعم قرار تعتمد على نمذجة تقديرية وبيانات منشورة من مصادر رسمية وخارجية، وليست بديلاً عن الإبلاغ الرسمي ولا عن التقييم الوبائي الميداني المؤكد.',
+    footerPdfBtn: '📄 فتح وطباعة تقرير الموقف (A4 / PDF)',
+    whyScoreBtn: 'لماذا هذه النسبة؟'
+  },
+  en: {
+    brandBadge: 'RASAD | Early Warning',
+    appTitle: 'Cross-Border Epidemic Early Warning & Forecasting',
+    appSubhead: 'Central Operations Room — Border Port Surveillance',
+    headerAuthor: 'Design & Development: Mohamed Jalal Alnfati',
+    fullscreenBtn: 'Fullscreen',
+    exitFullscreenBtn: 'Exit View',
+    refreshBtn: 'Live Refresh',
+    sitrepBtn: 'Official SitRep',
+    kpiNationalTitle: 'Overall Risk Index',
+    kpiCriticalTitle: 'Critical Hotspots (Red)',
+    kpiDominantTitle: 'Primary Threat Sector',
+    kpiSourcesTitle: 'Data Sources Status',
+    kpiUpdatedTitle: 'Last Data Update',
+    methodSummary: 'How is the index calculated? (Methodology & Limits)',
+    methodP1: 'The composite index is computed automatically from official and verified sources (<strong>WHO GHO</strong> country statistics, <strong>Open-Meteo</strong> live border weather, <strong>WHO DON</strong>, and outbreak reports verified by 2+ independent outlets via <strong>Google News</strong> & <strong>Bing News</strong>), with a structural baseline fallback (<code>data/baseline.json</code>) only when recent evidence is unavailable.',
+    methodP2: 'It represents a probabilistic risk estimate rather than confirmed port cases, and serves as a decision-support tool alongside official health reporting.',
+    priorityLabel: "Today's Top Alert:",
+    copyAlertBtn: 'Copy & Share Alert',
+    mapHeader: 'Interactive Border Ports Heatmap',
+    mapHint: 'Switch between dark tactical and satellite layers from the corner',
+    legRed: 'Extreme Emergency (75% - 100%)',
+    legOrange: 'High Alert (50% - 74%)',
+    legYellow: 'Early Warning (25% - 49%)',
+    legGreen: 'Routine Surveillance (0% - 24%)',
+    statsTitle: 'Simplified Statistical Display',
+    statsHint: 'Click any sector to focus it on the map',
+    statsActiveDisLabel: 'Active / Reported Diseases',
+    statsActiveDisSub: 'Out of 48 approved diseases',
+    statsEventsLabel: 'Verified Events & Reports',
+    statsEventsSub: 'Official reports & bulletins',
+    statsCoverageLabel: 'Live Official Evidence Coverage',
+    statsCoverageSub: 'Sectors backed by non-baseline evidence',
+    statsDonutTitle: 'Risk Level Distribution',
+    statsSixSectors: '6 sectors',
+    statsRankTitle: 'Sectors Ranked by Risk Score',
+    statsRankHint: 'Quick view with daily change',
+    statsTopDisTitle: 'Top 5 Active Diseases',
+    statsTopDisHint: 'Ranked by highest live border score',
+    whoTitle: 'Official WHO Statistics — Six Border Sectors (WHO GHO)',
+    thSector: 'Sector', thWeather: 'Live Weather', thMeasles: 'Measles',
+    thMalaria: 'Malaria (per 1,000)', thTb: 'TB (annual)',
+    thDiph: 'Diphtheria', thPertRub: 'Pertussis / Rubella',
+    thSource: 'Current Source',
+    whoNote: 'Fetched live from the WHO Global Health Observatory API and Open-Meteo weather service at border crossing coordinates.',
+    sopTitle: 'Mandatory Action Matrix (SOPs)',
+    sectorsTitle: 'Six Border Sector Indices',
+    eventsTitle: 'Latest Detected Outbreaks',
+    trendTitle: 'Overall Index Trend',
+    flashTitle: 'Latest Flash Dispatch',
+    copyDispatchBtn: 'Copy Flash Dispatch',
+    registryTitle: 'Approved Disease Registry (48 Diseases — Auto-Updated)',
+    activeOnlyLabel: 'Active / reported only',
+    searchPlaceholder: 'Search by disease, code, sector, or status...',
+    exportCsvBtn: 'Export CSV',
+    exportJsonBtn: 'Export JSON',
+    dThCode: 'Code', dThAr: 'Arabic Name', dThEn: 'English Name',
+    dThTier: 'Tier', dThMode: 'Transmission',
+    dThLive: 'Live Score / Top Sector', dThStatus: 'Status / WHO Data',
+    dThInc: 'Incubation (est.)', dThBench: 'Reference Benchmark',
+    registryNote: 'Live scores, outbreak verification, and WHO GHO totals update automatically without manual intervention; incubation and CFR values are approximate screening references.',
+    footerAuthor: 'Design & Development: Mohamed Jalal Alnfati',
+    footerNote: 'RASAD is a decision-support tool based on automated modeling and published external data; it does not replace official epidemiological reporting.',
+    footerPdfBtn: '📄 Open & Print SitRep (A4 / PDF)',
+    whyScoreBtn: 'Why this score?'
+  }
+};
+
+function computeDailyDelta(last, prev) {
+  dailyDelta = { national: null, prevDate: null, sectors: {} };
+  if (!last || !prev) return;
+  dailyDelta.prevDate = prev.date || null;
+  if (last.national != null && prev.national != null) {
+    dailyDelta.national = Number((Number(last.national) - Number(prev.national)).toFixed(1));
+  }
+  var curSec = last.sectors || {};
+  var prevSec = prev.sectors || {};
+  Object.keys(curSec).forEach(function(id) {
+    if (prevSec[id] !== undefined && prevSec[id] !== null) {
+      dailyDelta.sectors[id] = Number((Number(curSec[id]) - Number(prevSec[id])).toFixed(1));
+    }
+  });
+}
+
+function renderDeltaBadge(val) {
+  if (val === null || val === undefined || isNaN(val)) return '';
+  var tip = dailyDelta.prevDate
+    ? (currentLang === 'en' ? 'vs ' : 'مقارنةً بـ ') + dailyDelta.prevDate
+    : '';
+  if (val > 0) return '<span class="delta-pill delta-up" title="' + escHtml(tip) + '">▲ +' + escHtml(val.toFixed(1)) + '</span>';
+  if (val < 0) return '<span class="delta-pill delta-down" title="' + escHtml(tip) + '">▼ ' + escHtml(val.toFixed(1)) + '</span>';
+  return '<span class="delta-pill delta-flat" title="' + escHtml(tip) + '">— 0.0</span>';
+}
+
+function updatePriorityBar(data) {
+  var bar = document.getElementById('priority-bar');
+  var content = document.getElementById('priority-content');
+  if (!bar || !content || !data || !Array.isArray(data.sectors) || !data.sectors.length) return;
+  var top = getTopSector(data);
+  if (!top) return;
+  var safeLvl = (top.level === 'red' || top.level === 'orange' || top.level === 'yellow') ? top.level : 'green';
+  bar.className = 'priority-bar lvl-' + safeLvl;
+
+  var srcLabel = evidenceLabel(top.confidence);
+  var secName = currentLang === 'en' ? (COUNTRY_SHORT_EN[top.id] || top.name) : (top.name.split(' ')[1] || top.name);
+  var dInfo = ALL_DISEASES.find(function(x) { return x.code === top.threat_code; });
+  var threatLabel = currentLang === 'en' && dInfo ? dInfo.en + ' (' + top.threat_code + ')' : top.threat;
+  var deltaTxt = '';
+  if (dailyDelta.sectors[top.id] !== undefined && dailyDelta.sectors[top.id] !== null) {
+    var dv = dailyDelta.sectors[top.id];
+    deltaTxt = ' (' + (dv > 0 ? '▲ +' : (dv < 0 ? '▼ ' : '— ')) + dv.toFixed(1) + (currentLang === 'en' ? ' vs yesterday)' : ' عن أمس)');
+  }
+  if (currentLang === 'en') {
+    content.textContent = 'Highest priority: ' + secName + ' — ' + threatLabel + ' at ' + top.score + '%' + deltaTxt + ' · Source: ' + (top.confidence === 'medium' ? 'Verified Official Reports' : (top.confidence === 'who_gho' ? 'WHO GHO Official' : (top.confidence === 'high' ? 'Manual Official Input' : 'Baseline')));
+  } else {
+    content.textContent = 'أعلى أولوية حالياً: قطاع ' + secName + ' — ' + threatLabel + ' بمؤشر ' + top.score + '%' + deltaTxt + ' · المصدر: ' + srcLabel;
+  }
+}
+
+function updateDeltaBadgesInDom() {
+  if (!currentGlobalData) return;
+  updatePriorityBar(currentGlobalData);
+
+  // Add/update delta badge beside national KPI value
+  var kpi = document.getElementById('kpi-national');
+  if (kpi) {
+    var existing = kpi.querySelector('.delta-pill');
+    if (existing) existing.remove();
+    if (dailyDelta.national !== null) {
+      kpi.insertAdjacentHTML('beforeend', ' ' + renderDeltaBadge(dailyDelta.national));
+    }
+  }
+
+  // Add/update delta badge beside each sector score badge
+  var items = document.querySelectorAll('#sectors-list .sector-item');
+  (currentGlobalData.sectors || []).forEach(function(sec, idx) {
+    var item = items[idx];
+    if (!item) return;
+    var oldWrap = item.querySelector('.sector-delta-wrap');
+    if (oldWrap) oldWrap.remove();
+    var dv = dailyDelta.sectors[sec.id];
+    if (dv !== undefined && dv !== null) {
+      var badge = item.querySelector('.badge');
+      if (badge) {
+        var wrap = document.createElement('div');
+        wrap.className = 'sector-delta-wrap';
+        wrap.style.cssText = 'display:flex; flex-direction:column; align-items:center; gap:4px;';
+        badge.parentNode.insertBefore(wrap, badge);
+        wrap.appendChild(badge);
+        wrap.insertAdjacentHTML('beforeend', renderDeltaBadge(dv));
+      }
+    }
+  });
+
+  renderStatsScreen(currentGlobalData);
+}
+
+function levelColorHex(lvl) {
+  if (lvl === 'red') return '#ef4444';
+  if (lvl === 'orange') return '#f97316';
+  if (lvl === 'yellow') return '#f59e0b';
+  return '#10b981';
+}
+
+function renderStatsScreen(data) {
+  if (!data || !Array.isArray(data.sectors)) return;
+  var sectors = data.sectors.slice();
+  var isEn = currentLang === 'en';
+  var merged = mergeDiseasesWithLive();
+  var activeDiseases = merged.filter(function(d) {
+    return d.max_score > 0 || d.verified_events > 0 || (d.who_total_cases != null && d.who_total_cases > 0);
+  });
+  var totalEvents = merged.reduce(function(sum, d) { return sum + Number(d.verified_events || 0); }, 0);
+  if (!totalEvents) {
+    totalEvents = sectors.reduce(function(sum, s) { return sum + Number(s.verified_events_30d || 0); }, 0);
+  }
+  var officialCount = sectors.filter(function(s) {
+    return s.confidence === 'high' || s.confidence === 'medium' || s.confidence === 'who_gho';
+  }).length;
+
+  var elActive = document.getElementById('stat-active-diseases');
+  var elEvents = document.getElementById('stat-verified-events');
+  var elCov = document.getElementById('stat-official-coverage');
+  if (elActive) elActive.textContent = activeDiseases.length + ' / ' + ALL_DISEASES.length;
+  if (elEvents) elEvents.textContent = String(totalEvents);
+  if (elCov) {
+    var pct = sectors.length ? Math.round((officialCount / sectors.length) * 100) : 0;
+    elCov.textContent = officialCount + ' / ' + sectors.length + ' (' + pct + '%)';
+    elCov.style.color = pct >= 80 ? 'var(--c-green)' : (pct >= 50 ? 'var(--c-yellow)' : 'var(--c-orange)');
+  }
+
+  // Donut SVG distribution of 6 sectors
+  var donutWrap = document.getElementById('stats-donut-wrap');
+  if (donutWrap) {
+    var counts = { red: 0, orange: 0, yellow: 0, green: 0 };
+    sectors.forEach(function(s) {
+      if (counts[s.level] !== undefined) counts[s.level]++;
+      else counts.green++;
+    });
+    var total = sectors.length || 1;
+    var radius = 44;
+    var circ = 2 * Math.PI * radius;
+    var offset = 0;
+    var order = [
+      { key: 'red', color: '#ef4444', label: isEn ? 'Critical' : 'طوارئ قصوى' },
+      { key: 'orange', color: '#f97316', label: isEn ? 'High Alert' : 'تأهب مرتفع' },
+      { key: 'yellow', color: '#f59e0b', label: isEn ? 'Early Warning' : 'تنبيه مبكر' },
+      { key: 'green', color: '#10b981', label: isEn ? 'Routine' : 'رصد روتيني' }
+    ];
+    var circles = '';
+    var legendHtml = '';
+    order.forEach(function(item) {
+      var c = counts[item.key];
+      var frac = c / total;
+      var seg = frac * circ;
+      if (c > 0) {
+        circles += '<circle cx="60" cy="60" r="' + radius + '" fill="none" stroke="' + item.color + '" stroke-width="14" ' +
+          'stroke-dasharray="' + seg.toFixed(2) + ' ' + circ.toFixed(2) + '" ' +
+          'stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 60 60)" />';
+        offset += seg;
+      }
+      legendHtml += '<div class="donut-leg-row">' +
+        '<span class="donut-leg-left"><span class="legend-color" style="background:' + item.color + '"></span>' + escHtml(item.label) + '</span>' +
+        '<span class="donut-leg-val">' + c + '</span>' +
+      '</div>';
+    });
+    var natNum = Number(data.national_score || 0);
+    var natScore = natNum.toFixed(1);
+    var natColor = natNum >= 75 ? '#ef4444' : (natNum >= 50 ? '#f97316' : (natNum >= 25 ? '#f59e0b' : '#10b981'));
+    donutWrap.innerHTML =
+      '<svg class="donut-svg" viewBox="0 0 120 120" aria-label="' + escHtml(isEn ? 'Risk level distribution' : 'توزيع مستويات الخطورة') + '">' +
+        '<circle cx="60" cy="60" r="' + radius + '" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="14" />' +
+        circles +
+        '<text x="60" y="57" text-anchor="middle" fill="' + natColor + '" font-size="18" font-weight="700">' + escHtml(natScore) + '%</text>' +
+        '<text x="60" y="73" text-anchor="middle" fill="#829ea8" font-size="9">' + escHtml(isEn ? 'Overall Index' : 'المؤشر العام') + '</text>' +
+      '</svg>' +
+      '<div class="donut-legend">' + legendHtml + '</div>';
+  }
+
+  // Ranked horizontal bars for the 6 sectors
+  var rankList = document.getElementById('stats-rank-list');
+  if (rankList) {
+    rankList.innerHTML = '';
+    sectors.sort(function(a, b) { return Number(b.score || 0) - Number(a.score || 0); });
+    sectors.forEach(function(sec) {
+      var color = levelColorHex(sec.level);
+      var sName = isEn ? (COUNTRY_SHORT_EN[sec.id] || sec.name) : (sec.name.split(' ')[1] || sec.name);
+      var dInfo = ALL_DISEASES.find(function(x) { return x.code === sec.threat_code; });
+      var tName = isEn && dInfo ? dInfo.en : (sec.threat || '');
+      var pctW = Math.max(2, Math.min(100, Number(sec.score || 0)));
+      var dv = dailyDelta.sectors[sec.id];
+      var row = document.createElement('div');
+      row.className = 'rank-row';
+      row.title = isEn ? 'Focus on map' : 'التركيز على الخريطة';
+      row.innerHTML =
+        '<div class="rank-meta">' +
+          '<span class="rank-name">' + escHtml(sName) + ' <span class="rank-threat">' + escHtml(tName) + '</span></span>' +
+          '<span class="rank-score-wrap" style="color:' + color + '">' +
+            escHtml(Number(sec.score || 0).toFixed(1)) + '%' +
+            (dv !== undefined && dv !== null ? ' ' + renderDeltaBadge(dv) : '') +
+          '</span>' +
+        '</div>' +
+        '<div class="rank-track"><div class="rank-fill" style="width:' + pctW + '%; background:' + color + ';"></div></div>';
+      row.onclick = function() {
+        if (sec.coords) map.flyTo(sec.coords, 7.2, { duration: 1.0 });
+      };
+      rankList.appendChild(row);
+    });
+  }
+
+  // Top 5 active diseases mini cards
+  var topDisEl = document.getElementById('stats-top-diseases');
+  if (topDisEl) {
+    var top5 = activeDiseases.slice(0, 5);
+    if (!top5.length) {
+      topDisEl.innerHTML = '<div style="font-size:0.78rem; color:var(--text-muted); padding:6px;">' +
+        escHtml(isEn ? 'No active disease signals recorded yet.' : 'لا توجد إشارات أمراض نشطة مسجّلة حالياً.') + '</div>';
+    } else {
+      topDisEl.innerHTML = top5.map(function(d) {
+        var color = levelColorHex(d.level);
+        var dName = isEn ? d.en : d.ar;
+        var secShort = d.top_sector_id
+          ? (isEn ? (COUNTRY_SHORT_EN[d.top_sector_id] || d.top_sector_id) : (d.top_sector_name || d.top_sector_id))
+          : (d.top_sector_name || (isEn ? 'Multi' : 'متعدد'));
+        var w = Math.max(4, Math.min(100, Number(d.max_score || 0)));
+        var evTxt = d.evidence === 'events' ? (isEn ? 'Verified Reports' : 'بلاغات موثّقة')
+          : d.evidence === 'who_gho' ? 'WHO GHO'
+          : d.evidence === 'manual' ? (isEn ? 'Manual' : 'يدوي رسمي')
+          : (isEn ? 'Baseline' : 'خط أساس');
+        return '<div class="top-dis-item">' +
+          '<div class="top-dis-head">' +
+            '<span class="top-dis-name" title="' + escHtml(dName) + '">' + escHtml(dName) + '</span>' +
+            '<span class="top-dis-score" style="color:' + color + '">' + escHtml(Number(d.max_score || 0).toFixed(1)) + '%</span>' +
+          '</div>' +
+          '<div class="rank-track" style="height:5px;"><div class="rank-fill" style="width:' + w + '%; background:' + color + ';"></div></div>' +
+          '<div class="top-dis-sub">' +
+            '<span>' + escHtml(secShort) + '</span>' +
+            '<span>' + escHtml(evTxt) + '</span>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+  }
+}
+
+function copyPriorityUpdate() {
+  var content = document.getElementById('priority-content');
+  var btn = document.getElementById('btn-copy-priority');
+  if (!content || !btn) return;
+  var header = currentLang === 'en' ? '[RASAD Update] ' : '[تحديث منظومة رصد] ';
+  var stamp = dataMeta.updated ? ' (' + fmtDateTime(dataMeta.updated) + ')' : '';
+  var text = header + content.textContent + stamp;
+  var original = btn.textContent;
+  navigator.clipboard.writeText(text).then(function() {
+    btn.textContent = currentLang === 'en' ? 'Copied!' : 'تم النسخ!';
+    setTimeout(function() { btn.textContent = original; }, 2000);
+  }).catch(function() {
+    btn.textContent = currentLang === 'en' ? 'Copy failed' : 'تعذّر النسخ';
+    setTimeout(function() { btn.textContent = original; }, 2000);
+  });
+}
+
+function togglePresentationMode() {
+  presentationActive = !presentationActive;
+  document.body.classList.toggle('presentation-mode', presentationActive);
+  var txt = document.getElementById('btn-fullscreen-text');
+  var dict = I18N[currentLang];
+  if (txt) txt.textContent = presentationActive ? dict.exitFullscreenBtn : dict.fullscreenBtn;
+
+  if (presentationActive) {
+    if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(function() {});
+    }
+  } else if (document.fullscreenElement && document.exitFullscreen) {
+    document.exitFullscreen().catch(function() {});
+  }
+  [60, 260, 500].forEach(function(ms) {
+    setTimeout(function() { map.invalidateSize(); }, ms);
+  });
+}
+
+document.addEventListener('fullscreenchange', function() {
+  if (!document.fullscreenElement && presentationActive) {
+    presentationActive = false;
+    document.body.classList.remove('presentation-mode');
+    var txt = document.getElementById('btn-fullscreen-text');
+    if (txt) txt.textContent = I18N[currentLang].fullscreenBtn;
+    [60, 260].forEach(function(ms) {
+      setTimeout(function() { map.invalidateSize(); }, ms);
+    });
+  }
+});
+
+function applyLanguageStatic() {
+  var dict = I18N[currentLang];
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === 'en' ? 'ltr' : 'rtl';
+  var langBtn = document.getElementById('btn-lang');
+  if (langBtn) langBtn.textContent = currentLang === 'en' ? 'عربي' : 'EN';
+
+  document.querySelectorAll('[data-i18n]').forEach(function(el) {
+    var key = el.getAttribute('data-i18n');
+    if (!dict[key]) return;
+    if (key === 'methodP1') {
+      el.innerHTML = dict[key];
+    } else if (key === 'fullscreenBtn' && presentationActive) {
+      el.textContent = dict.exitFullscreenBtn;
+    } else {
+      el.textContent = dict[key];
+    }
+  });
+  var searchEl = document.getElementById('search-disease');
+  if (searchEl) searchEl.placeholder = dict.searchPlaceholder;
+}
+
+function toggleLanguage() {
+  currentLang = currentLang === 'en' ? 'ar' : 'en';
+  try { localStorage.setItem('rasad_lang', currentLang); } catch (e) {}
+  applyLanguageStatic();
+  if (currentGlobalData) {
+    applyData(currentGlobalData, dataMeta.live, dataMeta.reason);
+    updateDeltaBadgesInDom();
+    if (currentLang === 'en') {
+      // Translate sector headers in sidebar & WHO table to clean English names
+      document.querySelectorAll('#sectors-list .sector-name').forEach(function(el, idx) {
+        var s = currentGlobalData.sectors[idx];
+        if (s && SECTOR_EN[s.id]) el.textContent = SECTOR_EN[s.id];
+      });
+      document.querySelectorAll('#who-table-body tr').forEach(function(tr, idx) {
+        var s = currentGlobalData.sectors[idx];
+        var td = tr.querySelector('td strong');
+        if (s && td && COUNTRY_SHORT_EN[s.id]) td.textContent = COUNTRY_SHORT_EN[s.id];
+      });
+      var pillText = document.getElementById('status-text');
+      if (pillText && dataMeta.live && !dataMeta.stale) pillText.textContent = 'Surveillance Active';
+      var natSub = document.getElementById('kpi-national-sub');
+      var natTop = getTopSector(currentGlobalData);
+      if (natSub && natTop) {
+        natSub.textContent = 'Mean of 6 sectors — Top: ' + (COUNTRY_SHORT_EN[natTop.id] || natTop.id) + ' (' + natTop.score + '%)';
+      }
+      var critSub = document.getElementById('kpi-critical-sub');
+      if (critSub && currentGlobalData.sectors.every(function(s) { return s.level !== 'red'; })) {
+        critSub.textContent = 'All sectors below critical emergency threshold';
+      }
+    }
+  }
+  loadTrend();
+}
+
+function csvCell(v) {
+  var s = String(v == null ? '' : v);
+  if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+
+function exportData(format) {
+  if (!currentGlobalData) return;
+  var stamp = new Date().toISOString().slice(0, 10);
+  var filename = 'rasad-data-' + stamp + '.' + format;
+
+  if (format === 'json') {
+    var payload = {
+      exported_at: new Date().toISOString(),
+      updated_at: currentGlobalData.updated_at || null,
+      national_score: currentGlobalData.national_score,
+      daily_delta: dailyDelta,
+      sectors: currentGlobalData.sectors || [],
+      diseases_live: mergeDiseasesWithLive()
+    };
+    downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' }), filename);
+    return;
+  }
+
+  // UTF-8 BOM ensures Arabic opens properly in Excel
+  var rows = [];
+  rows.push(['Section', 'Code/ID', 'Name (AR)', 'Name (EN)', 'Score (%)', 'Delta vs Yesterday', 'Level', 'Top Sector / Ports', 'Evidence Source', 'Verified Events', 'WHO Total Cases', 'WHO Year'].map(csvCell).join(','));
+  (currentGlobalData.sectors || []).forEach(function(s) {
+    var dv = dailyDelta.sectors[s.id];
+    rows.push([
+      'Sector', s.id, s.name, SECTOR_EN[s.id] || s.id, s.score,
+      dv !== undefined && dv !== null ? dv : '', s.level, s.ports,
+      s.confidence, s.verified_events_30d || 0, '', ''
+    ].map(csvCell).join(','));
+  });
+  mergeDiseasesWithLive().forEach(function(d) {
+    rows.push([
+      'Disease', d.code, d.ar, d.en, d.max_score,
+      '', d.level, d.top_sector_name || '',
+      d.evidence, d.verified_events || 0,
+      d.who_total_cases != null ? d.who_total_cases : '', d.who_year || ''
+    ].map(csvCell).join(','));
+  });
+  downloadBlob(new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' }), filename);
+}
+
+function downloadBlob(blob, filename) {
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function() {
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, 100);
+}
+
+// Wrap applyData so priority strip & daily delta stay synced automatically on every refresh
+var _origApplyData = applyData;
+applyData = function(data, isLive, failReason) {
+  _origApplyData(data, isLive, failReason);
+  updateDeltaBadgesInDom();
+  if (currentLang === 'en') {
+    document.querySelectorAll('#sectors-list .sector-name').forEach(function(el, idx) {
+      var s = data.sectors[idx];
+      if (s && SECTOR_EN[s.id]) el.textContent = SECTOR_EN[s.id];
+    });
+    document.querySelectorAll('#who-table-body tr').forEach(function(tr, idx) {
+      var s = data.sectors[idx];
+      var td = tr.querySelector('td strong');
+      if (s && td && COUNTRY_SHORT_EN[s.id]) td.textContent = COUNTRY_SHORT_EN[s.id];
+    });
+  }
+  setTimeout(function() { map.invalidateSize(); }, 120);
+  document.querySelectorAll('#sectors-list .btn-why').forEach(function(btn) {
+    btn.textContent = currentLang === 'en' ? '? Why this score?' : '؟ لماذا هذه النسبة؟';
+  });
+};
+
+function safeHttpUrl(raw) {
+  try {
+    var u = new URL(String(raw || ''));
+    return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function openTopWhyModal() {
+  if (!currentGlobalData) return;
+  var top = getTopSector(currentGlobalData);
+  if (top) openWhyModal(top.id);
+}
+
+function openWhyModal(sectorId) {
+  if (!currentGlobalData || !Array.isArray(currentGlobalData.sectors)) return;
+  var sec = currentGlobalData.sectors.find(function(s) { return s.id === sectorId; });
+  if (!sec) return;
+  var isEn = currentLang === 'en';
+  var modal = document.getElementById('why-modal');
+  var titleEl = document.getElementById('why-modal-title');
+  var subEl = document.getElementById('why-modal-sub');
+  var bodyEl = document.getElementById('why-modal-body');
+  var closeLbl = document.getElementById('why-close-label');
+  if (!modal || !titleEl || !subEl || !bodyEl) return;
+
+  var sName = isEn ? (SECTOR_EN[sec.id] || sec.name) : sec.name;
+  var dInfo = ALL_DISEASES.find(function(x) { return x.code === sec.threat_code; });
+  var threatLabel = isEn && dInfo ? (dInfo.en + ' (' + sec.threat_code + ')') : sec.threat;
+  var lvlHex = levelColorHex(sec.level);
+  var lvlTxt = sec.level === 'red' ? (isEn ? 'Critical' : 'طوارئ قصوى')
+    : sec.level === 'orange' ? (isEn ? 'High Alert' : 'تأهب مرتفع')
+    : sec.level === 'yellow' ? (isEn ? 'Early Warning' : 'تنبيه مبكر')
+    : (isEn ? 'Routine' : 'رصد روتيني');
+  var evTxt = sec.confidence === 'medium' ? (isEn ? 'Verified Official Reports' : 'أحداث وتقارير رسمية موثّقة')
+    : sec.confidence === 'who_gho' ? (isEn ? 'WHO GHO Official Annual Data' : 'بيانات منظمة الصحة العالمية الرسمية (WHO GHO)')
+    : sec.confidence === 'high' ? (isEn ? 'Manual Official Input' : 'إدخال يدوي رسمي')
+    : (isEn ? 'Structural Baseline Fallback' : 'خط أساس بنيوي احتياطي');
+
+  if (closeLbl) closeLbl.textContent = isEn ? 'Close' : 'إغلاق';
+  titleEl.textContent = (isEn ? 'Why is this score ' : 'لماذا مؤشر ') + sName + ' = ' + sec.score + '%؟';
+  subEl.textContent = (sec.ports || '') + ' · ' + lvlTxt + ' · ' + evTxt;
+
+  var epi = sec.epi || {};
+  var actPct = Math.round(Number(epi.activity || 0) * 100);
+  var sevPct = Math.round(Number(epi.severity || 0) * 100);
+  var climPct = Math.round(Number(epi.climate_suitability || 0) * 100);
+  var mobPct = Math.round(Number(epi.mobility || 0) * 100);
+
+  var weatherNote = (sec.weather && sec.weather.temp_c != null)
+    ? (isEn
+      ? 'Temp ' + sec.weather.temp_c + '°C · Humidity ' + (sec.weather.humidity == null ? '—' : sec.weather.humidity + '%') + ' · Rain ' + (sec.weather.rain_mm == null ? '0' : sec.weather.rain_mm) + ' mm'
+      : 'حرارة ' + sec.weather.temp_c + '°C · رطوبة ' + (sec.weather.humidity == null ? '—' : sec.weather.humidity + '%') + ' · مطر ' + (sec.weather.rain_mm == null ? '0' : sec.weather.rain_mm) + ' مم')
+    : (isEn ? 'Live weather unavailable' : 'الطقس اللحظي غير متاح');
+
+  var deltaInfo = '';
+  var dv = dailyDelta.sectors[sec.id];
+  if (dv !== undefined && dv !== null) {
+    deltaInfo = ' ' + renderDeltaBadge(dv);
+  }
+
+  var reasonHtml = '';
+  if (isEn) {
+    reasonHtml = '<strong>Primary driver:</strong> <strong>' + escHtml(threatLabel) + '</strong> at <strong style="color:' + lvlHex + '">' + escHtml(sec.score) + '%</strong>' + deltaInfo +
+      ', based on <strong>' + escHtml(evTxt) + '</strong>' +
+      (epi.as_of ? ' (as of ' + escHtml(epi.as_of) + ')' : '') +
+      '. The composite score weighs epidemic activity, disease severity, live port weather suitability, and cross-border mobility.';
+  } else {
+    reasonHtml = '<strong>السبب الرئيسي للمؤشر:</strong> تهديد <strong>' + escHtml(threatLabel) + '</strong> بمؤشر <strong style="color:' + lvlHex + '">' + escHtml(sec.score) + '%</strong>' + deltaInfo +
+      ' استناداً إلى <strong>' + escHtml(evTxt) + '</strong>' +
+      (epi.as_of ? ' (بتاريخ ' + escHtml(epi.as_of) + ')' : '') +
+      '. تُحسب النسبة من دمج أربعة عوامل: النشاط الوبائي، شدة المرض، ملاءمة الطقس اللحظي بالمنفذ، وكثافة العبور الحدودي.';
+  }
+
+  var factors = [
+    { label: isEn ? 'Epidemic Activity' : 'النشاط الوبائي', val: actPct, note: isEn ? 'Derived from ' + evTxt : 'مستخلص من ' + evTxt, color: lvlHex },
+    { label: isEn ? 'Disease Severity' : 'شدة المرض', val: sevPct, note: threatLabel, color: '#f97316' },
+    { label: isEn ? 'Weather Suitability' : 'ملاءمة الطقس والبيئة', val: climPct, note: weatherNote, color: '#00b4d8' },
+    { label: isEn ? 'Border Mobility' : 'قابلية العبور والانتقال', val: mobPct, note: isEn ? 'Cross-border corridor factor' : 'عامل الحركة عبر المنفذ الحدودي', color: '#a78bfa' }
+  ];
+  var factorsHtml = '<div class="why-factors-grid">' + factors.map(function(f) {
+    return '<div class="why-factor-card">' +
+      '<div class="why-factor-head"><span>' + escHtml(f.label) + '</span><span class="why-factor-val" style="color:' + f.color + '">' + f.val + '%</span></div>' +
+      '<div class="rank-track"><div class="rank-fill" style="width:' + Math.max(3, Math.min(100, f.val)) + '%; background:' + f.color + ';"></div></div>' +
+      '<div class="why-factor-note">' + escHtml(f.note) + '</div>' +
+    '</div>';
+  }).join('') + '</div>';
+
+  var eventHtml = '';
+  if (sec.latest_event && sec.latest_event.title) {
+    var safeUrl = safeHttpUrl(sec.latest_event.url);
+    var evDate = sec.latest_event.date ? String(sec.latest_event.date).slice(0, 10) : '';
+    eventHtml = '<div class="why-event-box">' +
+      '<div style="font-weight:700; color:#fcd34d; margin-bottom:4px;">' + escHtml(isEn ? 'Latest Verified Official Report:' : 'آخر تقرير رسمي موثّق:') + '</div>' +
+      '<div>' + escHtml(sec.latest_event.title) + '</div>' +
+      '<div style="margin-top:4px; color:var(--text-muted); font-size:0.72rem;">' +
+        escHtml(sec.latest_event.source || '') + (evDate ? ' · ' + escHtml(evDate) : '') +
+        (safeUrl ? ' · <a href="' + escHtml(safeUrl) + '" target="_blank" rel="noopener noreferrer">' + escHtml(isEn ? 'Open Source' : 'فتح المصدر') + '</a>' : '') +
+      '</div>' +
+    '</div>';
+  }
+
+  var topDisRows = (sec.diseases || []).slice(0, 5).map(function(d) {
+    var dName = isEn ? (d.en || d.name) : d.name;
+    var srcLabel = d.evidence === 'events' ? (isEn ? 'Verified Reports' : 'بلاغات موثّقة')
+      : d.evidence === 'who_gho' ? 'WHO GHO'
+      : d.evidence === 'manual' ? (isEn ? 'Manual' : 'يدوي رسمي')
+      : (isEn ? 'Baseline' : 'خط أساس');
+    var whoVal = (d.who_stat && d.who_stat.annual_cases != null)
+      ? fmtNum(d.who_stat.annual_cases) + (d.who_stat.year ? ' (' + d.who_stat.year + ')' : '')
+      : '—';
+    return '<tr>' +
+      '<td><strong>' + escHtml(dName) + '</strong></td>' +
+      '<td style="direction:ltr; font-weight:700;">' + escHtml(d.score) + '%</td>' +
+      '<td>' + escHtml(srcLabel) + '</td>' +
+      '<td style="direction:ltr;">' + escHtml(whoVal) + '</td>' +
+    '</tr>';
+  }).join('');
+
+  var disTableHtml = topDisRows
+    ? '<div><div style="font-size:0.8rem; font-weight:700; margin-bottom:6px;">' + escHtml(isEn ? 'Top Contributing Diseases in This Sector' : 'أعلى الأمراض المساهِمة في مؤشر هذا القطاع') + '</div>' +
+      '<div style="overflow-x:auto;"><table class="why-dis-table"><thead><tr>' +
+        '<th>' + escHtml(isEn ? 'Disease' : 'المرض') + '</th>' +
+        '<th>' + escHtml(isEn ? 'Score' : 'المؤشر') + '</th>' +
+        '<th>' + escHtml(isEn ? 'Source' : 'المصدر') + '</th>' +
+        '<th>' + escHtml(isEn ? 'WHO Annual' : 'إحصائية WHO السنوية') + '</th>' +
+      '</tr></thead><tbody>' + topDisRows + '</tbody></table></div></div>'
+    : '';
+
+  bodyEl.innerHTML =
+    '<div class="why-summary-box" style="border-inline-start-color:' + lvlHex + ';">' + reasonHtml + '</div>' +
+    factorsHtml +
+    eventHtml +
+    disTableHtml +
+    '<div class="why-disclaimer">' +
+      escHtml(isEn
+        ? 'Note: This index is an automated probabilistic decision-support estimate, not a confirmed case count inside the border port.'
+        : 'ملاحظة: هذه النسبة تقدير احتمالي آلي لدعم القرار وليست عدد حالات مؤكدة داخل المنفذ الحدودي.') +
+    '</div>';
+
+  modal.style.display = 'flex';
+}
+
+function closeWhyModal() {
+  var modal = document.getElementById('why-modal');
+  if (modal) modal.style.display = 'none';
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeWhyModal();
+    closeSitRepModal();
+  }
+});
+
+if (typeof ResizeObserver !== 'undefined') {
+  var _mapEl = document.getElementById('map');
+  if (_mapEl) {
+    new ResizeObserver(function() {
+      map.invalidateSize({ animate: false });
+    }).observe(_mapEl);
+  }
+}
+
+applyLanguageStatic();
 initDashboard();
 </script>
 </body>
