@@ -1009,6 +1009,168 @@ html[dir="ltr"] .why-dis-table th, html[dir="ltr"] .why-dis-table td { text-alig
   padding-top: 10px;
   line-height: 1.55;
 }
+#about-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 8, 11, 0.78);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.about-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 620px) {
+  .about-steps { grid-template-columns: 1fr; }
+}
+.about-step {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.about-step-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.about-step p {
+  font-size: 0.77rem;
+  line-height: 1.65;
+  color: var(--text-main);
+}
+.about-priority-strip {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.76rem;
+  line-height: 1.65;
+  color: var(--text-main);
+}
+.about-scale-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 560px) {
+  .about-scale-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.about-scale-pill {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 7px 9px;
+  font-size: 0.72rem;
+  text-align: center;
+  font-weight: 600;
+}
+.about-credit {
+  background: rgba(0, 180, 216, 0.08);
+  border: 1px solid rgba(0, 180, 216, 0.35);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.76rem;
+  line-height: 1.6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.about-eq-box {
+  background: #0d161b;
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: 9px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.about-eq-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.about-formula-main {
+  background: rgba(0, 180, 216, 0.1);
+  border: 1px solid rgba(0, 180, 216, 0.38);
+  border-radius: 7px;
+  padding: 9px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #67e8f9;
+  direction: ltr;
+  text-align: center;
+  letter-spacing: 0.2px;
+  overflow-x: auto;
+}
+.about-eq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 620px) {
+  .about-eq-grid { grid-template-columns: 1fr; }
+}
+.about-eq-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: var(--text-main);
+}
+.about-eq-item code {
+  display: block;
+  margin-top: 4px;
+  padding: 6px 8px;
+  background: rgba(9, 14, 17, 0.75);
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  line-height: 1.6;
+  white-space: pre;
+  color: #cbd5e1;
+  direction: ltr;
+  text-align: left;
+  overflow-x: auto;
+}
+.about-eq-live {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 7px;
+  padding: 8px 11px;
+  font-size: 0.74rem;
+  line-height: 1.6;
+  color: var(--text-main);
+}
+.about-eq-live code {
+  display: inline-block;
+  direction: ltr;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: #6ee7b7;
+  font-weight: 700;
+}
 
 @media print {
   body * { visibility: hidden; }
@@ -1098,6 +1260,7 @@ html[dir="ltr"] .why-dis-table th, html[dir="ltr"] .why-dis-table td { text-alig
     </div>
   </div>
   <div class="header-tools">
+    <button class="btn-tool" id="btn-about" type="button" onclick="openAboutModal()" data-i18n="aboutBtn">ⓘ نبذة</button>
     <button class="btn-tool" id="btn-lang" type="button" onclick="toggleLanguage()" title="Switch language">EN</button>
     <button class="btn-tool" id="btn-fullscreen" type="button" onclick="togglePresentationMode()">
       <span id="btn-fullscreen-icon">⛶</span>
@@ -1459,6 +1622,20 @@ html[dir="ltr"] .why-dis-table th, html[dir="ltr"] .why-dis-table td { text-alig
       <button type="button" class="why-close-btn" onclick="closeWhyModal()" id="why-close-label">إغلاق</button>
     </div>
     <div id="why-modal-body"></div>
+  </div>
+</div>
+
+<!-- نافذة نبذة: آلية عمل منظومة رصد -->
+<div id="about-modal" onclick="if (event.target === this) closeAboutModal()">
+  <div class="why-sheet" style="max-width:720px;" role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
+    <div class="why-head">
+      <div>
+        <div class="why-title" id="about-modal-title">نبذة عن منظومة رصد وآلية عملها</div>
+        <div class="why-sub" id="about-modal-sub">منظومة إنذار مبكر وتنبؤ بالأوبئة العابرة للحدود</div>
+      </div>
+      <button type="button" class="why-close-btn" onclick="closeAboutModal()" id="about-close-label">إغلاق</button>
+    </div>
+    <div id="about-modal-body"></div>
   </div>
 </div>
 
@@ -2622,7 +2799,8 @@ var I18N = {
     footerAuthor: 'تصميم وتطوير: محمد جلال النفاتي',
     footerNote: 'منظومة رصد أداة دعم قرار تعتمد على نمذجة تقديرية وبيانات منشورة من مصادر رسمية وخارجية، وليست بديلاً عن الإبلاغ الرسمي ولا عن التقييم الوبائي الميداني المؤكد.',
     footerPdfBtn: '📄 فتح وطباعة تقرير الموقف (A4 / PDF)',
-    whyScoreBtn: 'لماذا هذه النسبة؟'
+    whyScoreBtn: 'لماذا هذه النسبة؟',
+    aboutBtn: 'ⓘ نبذة'
   },
   en: {
     brandBadge: 'RASAD | Early Warning',
@@ -2688,7 +2866,8 @@ var I18N = {
     footerAuthor: 'Design & Development: Mohamed Jalal Alnfati',
     footerNote: 'RASAD is a decision-support tool based on automated modeling and published external data; it does not replace official epidemiological reporting.',
     footerPdfBtn: '📄 Open & Print SitRep (A4 / PDF)',
-    whyScoreBtn: 'Why this score?'
+    whyScoreBtn: 'Why this score?',
+    aboutBtn: 'ⓘ About'
   }
 };
 
@@ -3263,8 +3442,115 @@ function closeWhyModal() {
   if (modal) modal.style.display = 'none';
 }
 
+function openAboutModal() {
+  var modal = document.getElementById('about-modal');
+  var titleEl = document.getElementById('about-modal-title');
+  var subEl = document.getElementById('about-modal-sub');
+  var bodyEl = document.getElementById('about-modal-body');
+  var closeLbl = document.getElementById('about-close-label');
+  if (!modal || !titleEl || !subEl || !bodyEl) return;
+
+  var isEn = currentLang === 'en';
+  if (closeLbl) closeLbl.textContent = isEn ? 'Close' : 'إغلاق';
+  titleEl.textContent = isEn ? 'About RASAD & How It Works' : 'نبذة عن منظومة رصد وآلية عملها';
+  subEl.textContent = isEn
+    ? 'Autonomous Cross-Border Epidemic Early Warning & Decision Support'
+    : 'منظومة آلية للإنذار المبكر ودعم القرار الوبائي عبر المنافذ الحدودية';
+
+  var topSec = currentGlobalData ? getTopSector(currentGlobalData) : null;
+  var liveExampleHtml = '';
+  if (topSec && topSec.epi) {
+    var exA = Number(topSec.epi.activity || 0).toFixed(2);
+    var exS = Number(topSec.epi.severity || 0).toFixed(2);
+    var exC = Number(topSec.epi.climate_suitability || 0).toFixed(2);
+    var exM = Number(topSec.epi.mobility || 0).toFixed(2);
+    var exName = isEn ? (COUNTRY_SHORT_EN[topSec.id] || topSec.id) : (topSec.name.split(' ')[1] || topSec.name);
+    var exEq = '100 × ' + exA + ' × (0.45×' + exS + ' + 0.20×' + exC + ' + 0.35×' + exM + ') ≈ ' + topSec.score + '%';
+    liveExampleHtml = '<div class="about-eq-live">' +
+      '<strong>' + escHtml(isEn ? 'Live Worked Example (' + exName + '):' : 'مثال تطبيقي حيّ (قطاع ' + exName + '):') + '</strong><br>' +
+      '<code>' + escHtml(exEq) + '</code>' +
+    '</div>';
+  }
+
+  if (isEn) {
+    bodyEl.innerHTML =
+      '<div class="why-summary-box"><strong>Core mission:</strong> RASAD continuously monitors epidemiological signals across Libya\'s <strong>6 border sectors</strong> and <strong>48 approved diseases</strong> to provide early warning before potential cross-border health threats escalate at ports of entry.</div>' +
+      '<div class="about-steps">' +
+        '<div class="about-step"><span class="about-step-num">1 · Automated Data Collection</span><p>Every 15 minutes, the platform pulls live border weather (<strong>Open-Meteo</strong>), official annual statistics (<strong>WHO GHO</strong> — 8 indicators), outbreak alerts (<strong>WHO DON</strong>), and verified reports from <strong>Google News</strong> & <strong>Bing News</strong> (prioritizing ReliefWeb & UN sources with strict noise filtering).</p></div>' +
+        '<div class="about-step"><span class="about-step-num">2 · Risk Estimation Model</span><p>Each sector score combines four weighted epidemiological factors: <strong>epidemic activity (A)</strong>, <strong>disease severity (S)</strong>, <strong>weather suitability (C)</strong>, and <strong>border mobility (M)</strong>.</p></div>' +
+        '<div class="about-step"><span class="about-step-num">3 · Visual Simplification</span><p>Results update live on the interactive heatmap, simplified statistical overview (donut & ranking bars), 48-disease registry, daily delta comparison, and mandatory <strong>SOP</strong> action matrix.</p></div>' +
+        '<div class="about-step"><span class="about-step-num">4 · Transparency & Reporting</span><p>Every sector includes a <strong>"Why this score?"</strong> button detailing its exact evidence, plus a printable/shareable official <strong>SitRep (A4/PDF)</strong> report with a built-in live <strong>QR code</strong> and CSV/JSON export.</p></div>' +
+      '</div>' +
+      '<div class="about-eq-box">' +
+        '<div class="about-eq-title"><span>Epidemiological Risk Index Equations</span><span style="font-size:0.7rem; color:var(--text-muted); font-weight:400;">Weights sum: 0.45 + 0.20 + 0.35 = 1.00</span></div>' +
+        '<div class="about-formula-main">Risk Score (%) = 100 × A × (0.45 × S + 0.20 × C + 0.35 × M)</div>' +
+        '<div class="about-formula-main" style="font-size:0.76rem; color:#e6f1f4; background:rgba(21,34,41,0.75); border-color:var(--border);">National Index (%) = ( Σ Risk_i ) / N &nbsp;&nbsp;(N = 6 border sectors)</div>' +
+        '<div class="about-eq-grid">' +
+          '<div class="about-eq-item"><strong>A · Epidemic Activity (0–1)</strong> — by evidence priority:<code>Manual (14d): clamp(cases_14d / max(50, ref), 0.05, 1.00)\nOfficial event: 0.80 (≤60d) | 0.40 (≤180d)\nNews (≥2 src): 0.60 (≤14d) | 0.30 (≤45d)\nWHO GHO (cases): clamp((annual/26) / max(50, ref), 0.03, 0.50)\nWHO GHO (malaria/1k): clamp(inc_1k / 900, 0.04, 0.48)\nBaseline fallback: {1: 0.10, 2: 0.16, 3: 0.24}</code></div>' +
+          '<div class="about-eq-item"><strong>C · Climate Suitability (0–1)</strong> — from Open-Meteo (T °C, H %, R mm):<code>Waterborne: 0.45·T + 0.35·R + 0.20·H\nVector-borne: 0.45·T_opt(25°C) + 0.40·H + 0.15·R\nMeningitis/Dry: 0.70·Dry(65−H) + 0.30·Warm(T−10)\nRespiratory: 0.65·Cool(28−T) + 0.35·H</code></div>' +
+          '<div class="about-eq-item"><strong>S · Disease Severity (0–1)</strong> — epidemiological weight per disease registry (higher for high-CFR/immediate threats like Cholera & Meningitis).<code>Range: 0.20 – 1.00 (defined in registry.json)</code></div>' +
+          '<div class="about-eq-item"><strong>M · Border Mobility (0–1)</strong> — cross-border exposure weight at the port corridor (default neutral = 0.50).<code>clamp(x) = min(hi, max(lo, x))</code></div>' +
+        '</div>' +
+        liveExampleHtml +
+      '</div>' +
+      '<div class="about-priority-strip"><strong>Evidence Priority Order:</strong> Official Manual Input → Verified Outbreak Reports (WHO / ReliefWeb / UN) → Official WHO GHO Annual Data → Structural Baseline Fallback (used only when no recent evidence exists).</div>' +
+      '<div class="about-scale-grid">' +
+        '<div class="about-scale-pill" style="color:var(--c-green); border-color:rgba(16,185,129,0.4);">0% – 24.9%<br>Routine</div>' +
+        '<div class="about-scale-pill" style="color:var(--c-yellow); border-color:rgba(245,158,11,0.4);">25% – 49.9%<br>Early Warning</div>' +
+        '<div class="about-scale-pill" style="color:var(--c-orange); border-color:rgba(249,115,22,0.4);">50% – 74.9%<br>High Alert</div>' +
+        '<div class="about-scale-pill" style="color:var(--c-red); border-color:rgba(239,68,68,0.4);">75% – 100%<br>Critical</div>' +
+      '</div>' +
+      '<div class="about-credit">' +
+        '<span><strong>Design & Development:</strong> Mohamed Jalal Alnfati</span>' +
+        '<span style="color:var(--text-muted); font-size:0.72rem;">Raw data verified from official APIs · Scores are probabilistic estimates</span>' +
+      '</div>' +
+      '<div class="why-disclaimer">Scientific note: RASAD is a decision-support tool built on automated modeling and published external sources; it does not confirm cases inside ports or replace official epidemiological reporting.</div>';
+  } else {
+    bodyEl.innerHTML =
+      '<div class="why-summary-box"><strong>الهدف الرئيسي:</strong> تراقب منظومة رصد المؤشرات الوبائية عبر <strong>6 قطاعات حدودية</strong> و<strong>48 مرضاً معتمداً</strong> بشكل آلي ومستمر لتقديم إنذار مبكر يدعم الجاهزية الصحية عند المنافذ قبل تفاقم أي تهديد عابر للحدود.</div>' +
+      '<div class="about-steps">' +
+        '<div class="about-step"><span class="about-step-num">1 · جمع البيانات الرسمية تلقائياً</span><p>كل 15 دقيقة، تجلب المنظومة الطقس اللحظي عند إحداثيات المنافذ (<strong>Open-Meteo</strong>)، الإحصائيات الرسمية السنوية (<strong>WHO GHO</strong> — 8 مؤشرات)، إشعارات <strong>WHO DON</strong>، وتقارير التفشي الموثّقة عبر <strong>Google News</strong> و<strong>Bing News</strong> مع إعطاء الأولوية لمصادر <strong>ReliefWeb</strong> والأمم المتحدة وتنقية الضوضاء الإخبارية.</p></div>' +
+        '<div class="about-step"><span class="about-step-num">2 · حساب مؤشر الخطورة</span><p>تُحسب نسبة كل قطاع بدمج أربعة عوامل وبائية موزونة: <strong>النشاط الوبائي (A)</strong>، <strong>شدة المرض (S)</strong>، <strong>ملاءمة الطقس والبيئة (C)</strong>، و<strong>كثافة العبور الحدودي (M)</strong>.</p></div>' +
+        '<div class="about-step"><span class="about-step-num">3 · تبسيط المعلومة بصرياً</span><p>تُحدَّث تلقائياً الخريطة الحرارية، شاشة العرض الإحصائي المبسّطة، سجل الـ 48 مرضاً الحي، مقارنة اليوم بأمس، ومصفوفة الإجراءات الإلزامية (<strong>SOPs</strong>).</p></div>' +
+        '<div class="about-step"><span class="about-step-num">4 · الشفافية والتقارير الرسمية</span><p>يتوفر زر <strong>«لماذا هذه النسبة؟»</strong> لكل قطاع لشرح الدليل بالتفصيل، إضافة إلى تقرير الموقف الرسمي (<strong>SitRep A4/PDF</strong>) القابل للطباعة والمشاركة مع <strong>رمز QR</strong> للوصول الفوري وتصدير CSV/JSON.</p></div>' +
+      '</div>' +
+      '<div class="about-eq-box">' +
+        '<div class="about-eq-title"><span>المعادلات الرياضية لمؤشر الخطورة (علم الأوبئة)</span><span style="font-size:0.7rem; color:var(--text-muted); font-weight:400;">مجموع الأوزان الداخلية: 0.45 + 0.20 + 0.35 = 1.00</span></div>' +
+        '<div class="about-formula-main">Risk Score (%) = 100 × A × (0.45 × S + 0.20 × C + 0.35 × M)</div>' +
+        '<div class="about-formula-main" style="font-size:0.76rem; color:#e6f1f4; background:rgba(21,34,41,0.75); border-color:var(--border);">National Index (%) = ( Σ Risk_i ) / N &nbsp;&nbsp;(N = 6 قطاعات حدودية)</div>' +
+        '<div class="about-eq-grid">' +
+          '<div class="about-eq-item"><strong>A · معامل النشاط الوبائي (0–1)</strong> — حسب أولوية الدليل (يدوي ← تقرير رسمي ← خبر موثّق ← WHO GHO ← خط أساس):<code>Manual (14d): clamp(cases_14d / max(50, ref), 0.05, 1.00)\nOfficial event: 0.80 (≤60d) | 0.40 (≤180d)\nNews (≥2 src): 0.60 (≤14d) | 0.30 (≤45d)\nWHO GHO (cases): clamp((annual/26) / max(50, ref), 0.03, 0.50)\nWHO GHO (malaria/1k): clamp(inc_1k / 900, 0.04, 0.48)\nBaseline fallback: {1: 0.10, 2: 0.16, 3: 0.24}</code></div>' +
+          '<div class="about-eq-item"><strong>C · ملاءمة الطقس والبيئة (0–1)</strong> — من Open-Meteo (الحرارة T، الرطوبة H، المطر R) حسب طبيعة الانتقال (مياه / نواقل / سحايا / تنفسية):<code>Waterborne: 0.45·T + 0.35·R + 0.20·H\nVector-borne: 0.45·T_opt(25°C) + 0.40·H + 0.15·R\nMeningitis/Dry: 0.70·Dry(65−H) + 0.30·Warm(T−10)\nRespiratory: 0.65·Cool(28−T) + 0.35·H</code></div>' +
+          '<div class="about-eq-item"><strong>S · شدة المرض (0–1)</strong> — وزن خطورة كل مرض في سجل الـ 48 مرضاً (أعلى للأمراض ذات معدل الوفيات المرتفع والعبور السريع مثل الكوليرا والسحايا).<code>Range: 0.20 – 1.00 (registry.json)</code></div>' +
+          '<div class="about-eq-item"><strong>M · قابلية العبور والانتقال (0–1)</strong> — معامل التعرض عبر المنفذ الحدودي (القيمة المحايدة الافتراضية = 0.50). مع دالة التحجيم القياسية:<code>clamp(x, lo, hi) = min(hi, max(lo, x))</code></div>' +
+        '</div>' +
+        liveExampleHtml +
+      '</div>' +
+      '<div class="about-priority-strip"><strong>ترتيب أولوية الأدلة:</strong> إدخال يدوي رسمي ← تقارير تفشي موثّقة (WHO / ReliefWeb / UN) ← إحصائيات منظمة الصحة العالمية الرسمية (WHO GHO) ← خط أساس بنيوي احتياطي (عند غياب دليل حديث فقط).</div>' +
+      '<div class="about-scale-grid">' +
+        '<div class="about-scale-pill" style="color:var(--c-green); border-color:rgba(16,185,129,0.4);">0% – 24.9%<br>رصد روتيني</div>' +
+        '<div class="about-scale-pill" style="color:var(--c-yellow); border-color:rgba(245,158,11,0.4);">25% – 49.9%<br>تنبيه مبكر</div>' +
+        '<div class="about-scale-pill" style="color:var(--c-orange); border-color:rgba(249,115,22,0.4);">50% – 74.9%<br>تأهب مرتفع</div>' +
+        '<div class="about-scale-pill" style="color:var(--c-red); border-color:rgba(239,68,68,0.4);">75% – 100%<br>طوارئ قصوى</div>' +
+      '</div>' +
+      '<div class="about-credit">' +
+        '<span><strong>تصميم وتطوير:</strong> محمد جلال النفاتي | Mohamed Jalal Alnfati</span>' +
+        '<span style="color:var(--text-muted); font-size:0.72rem;">المدخلات الخام من مصادر رسمية • النسب تقدير احتمالي</span>' +
+      '</div>' +
+      '<div class="why-disclaimer">ملاحظة علمية: منظومة رصد أداة دعم قرار تعتمد على نمذجة تقديرية آلية ومصادر رسمية منشورة، ولا تُثبت وجود حالات داخل المنفذ كما لا تُغني عن الإبلاغ الرسمي عبر القنوات المعتمدة.</div>';
+  }
+
+  modal.style.display = 'flex';
+}
+
+function closeAboutModal() {
+  var modal = document.getElementById('about-modal');
+  if (modal) modal.style.display = 'none';
+}
+
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') {
+    closeAboutModal();
     closeWhyModal();
     closeSitRepModal();
   }
