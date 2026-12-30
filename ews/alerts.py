@@ -73,7 +73,7 @@ def compose(sector, old_level, data, site_url):
     if w:
         lines.append(f"الطقس: {w['temp_c']}°C، رطوبة {w['humidity']}%")
     conf = sector.get("confidence")
-    lines.append("جودة البيانات: " + {"high": "مرتفعة (إدخال يدوي حديث)", "medium": "متوسطة (مصدر منشور)", "none": "لا توجد بيانات وبائية حديثة"}.get(conf, "غير محددة"))
+    lines.append("جودة البيانات: " + {"high": "مرتفعة (إدخال يدوي حديث)", "medium": "متوسطة (مصدر منشور)", "baseline": "خط أساس بنيوي فقط", "none": "لا توجد بيانات وبائية حديثة"}.get(conf, "غير محددة"))
     lines.append(f"المؤشر العام: {data['national_score']}%")
     lines.append("")
     lines.append("هذا تقدير نموذجي آلي وأداة دعم قرار، وليس بلاغاً ميدانياً مؤكداً ولا بديلاً عن الإبلاغ الرسمي.")
