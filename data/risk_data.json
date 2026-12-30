@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-30T03:22:16.449574+00:00",
-  "national_score": 7.1,
+  "updated_at": "2026-12-30T11:41:18.764621+00:00",
+  "national_score": 5.1,
   "national_max": {
     "id": "SD",
-    "score": 42.8
+    "score": 30.9
   },
   "events_summary": {
     "total": 18,
-    "verified": 15
+    "verified": 16
   },
   "methodology": [
     "المؤشر العام = المتوسط الحسابي لمؤشرات القطاعات الست؛ ويُعرض أعلى قطاع بجانبه.",
@@ -22,43 +22,43 @@
     {
       "name": "Open-Meteo",
       "status": "ok",
-      "last_sync": "2026-12-30 03:22 UTC",
+      "last_sync": "2026-12-30 11:41 UTC",
       "note": "6/6 قطاعات"
     },
     {
       "name": "WHO DON",
-      "status": "ok",
-      "last_sync": "2026-12-30 03:22 UTC",
-      "note": "100 إشعاراً"
+      "status": "error",
+      "last_sync": "2026-12-30 11:41 UTC",
+      "note": "HTTPError: 500 Server Error: Internal Server Error for url: https://www.who.int/api/news/diseaseoutbreaknews?sf_culture=en&%24orderby=PublicationDateAndTime+desc&%24top=100"
     },
     {
       "name": "ECDC (كوليرا)",
       "status": "ok",
-      "last_sync": "2026-12-30 03:22 UTC",
+      "last_sync": "2026-12-30 11:41 UTC",
       "note": "0 حالات بأرقام حديثة"
     },
     {
       "name": "أخبار (GDELT)",
       "status": "error",
-      "last_sync": "2026-12-30 03:22 UTC",
+      "last_sync": "2026-12-30 11:41 UTC",
       "note": "0/9 دول — HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=Niger+%28outbreak+OR+epid"
     },
     {
       "name": "أخبار (Google News)",
       "status": "ok",
-      "last_sync": "2026-12-30 03:22 UTC",
+      "last_sync": "2026-12-30 11:41 UTC",
       "note": "9/9 دول"
     },
     {
       "name": "أخبار (Bing News)",
       "status": "ok",
-      "last_sync": "2026-12-30 03:22 UTC",
+      "last_sync": "2026-12-30 11:41 UTC",
       "note": "9/9 دول"
     },
     {
       "name": "إدخال يدوي",
       "status": "error",
-      "last_sync": "2026-12-30 03:22 UTC",
+      "last_sync": "2026-12-30 11:41 UTC",
       "note": "0 إدخالات حديثة"
     }
   ],
@@ -72,9 +72,9 @@
         "تازربو",
         "ربيانة"
       ],
-      "threat": "الشلل الرخو الحاد (IMM-01)",
-      "threat_code": "IMM-01",
-      "score": 42.8,
+      "threat": "الهيضة (الكوليرا) (IMM-03)",
+      "threat_code": "IMM-03",
+      "score": 30.9,
       "level": "yellow",
       "confidence": "medium",
       "coords": [
@@ -82,8 +82,8 @@
         23.3
       ],
       "weather": {
-        "temp_c": 8.3,
-        "humidity": 61,
+        "temp_c": 15.1,
+        "humidity": 36,
         "rain_mm": 0.0
       },
       "epi": {
@@ -91,26 +91,26 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.0,
-        "activity": 0.8,
-        "severity": 0.8,
+        "climate_suitability": 0.12,
+        "activity": 0.6,
+        "severity": 0.7,
         "mobility": 0.5,
         "evidence": "events",
-        "events": 1
+        "events": 2
       },
       "diseases": [
         {
-          "code": "IMM-01",
-          "name": "الشلل الرخو الحاد",
-          "score": 42.8,
-          "activity": 0.8,
-          "severity": 0.8,
-          "climate_suitability": 0.0,
+          "code": "IMM-03",
+          "name": "الهيضة (الكوليرا)",
+          "score": 30.9,
+          "activity": 0.6,
+          "severity": 0.7,
+          "climate_suitability": 0.12,
           "evidence": "events",
-          "events": 1
+          "events": 2
         }
       ],
-      "verified_events_30d": 1
+      "verified_events_30d": 2
     },
     {
       "id": "TD",
@@ -131,8 +131,8 @@
         14.64
       ],
       "weather": {
-        "temp_c": 5.6,
-        "humidity": 64,
+        "temp_c": 16.8,
+        "humidity": 27,
         "rain_mm": 0.0
       },
       "epi": {
@@ -140,7 +140,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.0,
+        "climate_suitability": 0.18,
         "activity": 0.0,
         "severity": 0.4,
         "mobility": 0.5,
@@ -168,8 +168,8 @@
         10.18
       ],
       "weather": {
-        "temp_c": 5.1,
-        "humidity": 65,
+        "temp_c": 16.7,
+        "humidity": 27,
         "rain_mm": 0.0
       },
       "epi": {
@@ -177,7 +177,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.08,
+        "climate_suitability": 0.72,
         "activity": 0.0,
         "severity": 0.8,
         "mobility": 0.5,
@@ -205,8 +205,8 @@
         11.57
       ],
       "weather": {
-        "temp_c": 13.2,
-        "humidity": 94,
+        "temp_c": 16.7,
+        "humidity": 72,
         "rain_mm": 0.0
       },
       "epi": {
@@ -214,7 +214,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.59,
+        "climate_suitability": 0.42,
         "activity": 0.0,
         "severity": 0.5,
         "mobility": 0.5,
@@ -243,8 +243,8 @@
         25.05
       ],
       "weather": {
-        "temp_c": 10.9,
-        "humidity": 97,
+        "temp_c": 15.0,
+        "humidity": 74,
         "rain_mm": 0.0
       },
       "epi": {
@@ -252,7 +252,7 @@
         "cfr_percent": null,
         "as_of": null,
         "window": null,
-        "climate_suitability": 0.7,
+        "climate_suitability": 0.5,
         "activity": 0.0,
         "severity": 0.2,
         "mobility": 0.5,
@@ -280,8 +280,8 @@
         9.5
       ],
       "weather": {
-        "temp_c": 7.5,
-        "humidity": 86,
+        "temp_c": 14.6,
+        "humidity": 65,
         "rain_mm": 0.0
       },
       "epi": {
@@ -300,5 +300,5 @@
       "verified_events_30d": 0
     }
   ],
-  "flash_report": "🚨 بلاغ عاجل لإدارة الرصد والاستجابة السريعة:\nالمرض: الشلل الرخو الحاد (IMM-01)\nالقطاع: قطاع السودان (الجنوب الشرقي)\nالمنافذ المستهدفة: منفذ العوينات البري — مطار الكفرة\nالبلديات المهددة: الكفرة، تازربو، ربيانة\nمؤشر التهديد المحسوب: 42.8% (المستوى: YELLOW)\nالطقس الميداني بالمنفذ: 8.3°C، رطوبة 61%\nالتوجيه: تفعيل الرصد النشط وفحص الوافدين فوراً، وتأمين المخزون الوقائي بمستشفى القطاع."
+  "flash_report": "🚨 بلاغ عاجل لإدارة الرصد والاستجابة السريعة:\nالمرض: الهيضة (الكوليرا) (IMM-03)\nالقطاع: قطاع السودان (الجنوب الشرقي)\nالمنافذ المستهدفة: منفذ العوينات البري — مطار الكفرة\nالبلديات المهددة: الكفرة، تازربو، ربيانة\nمؤشر التهديد المحسوب: 30.9% (المستوى: YELLOW)\nالطقس الميداني بالمنفذ: 15.1°C، رطوبة 36%\nالتوجيه: تفعيل الرصد النشط وفحص الوافدين فوراً، وتأمين المخزون الوقائي بمستشفى القطاع."
 }
