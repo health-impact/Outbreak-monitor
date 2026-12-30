@@ -1222,6 +1222,10 @@ function applyData(data, isLive, failReason) {
       kpi.innerHTML = '<span style="color:var(--text-muted)">غير محدد</span> <span class="badge bg-yellow">بيانات غير كافية</span>';
       if (natSub) natSub.textContent = 'لا توجد بيانات وبائية حديثة في ' + noneCnt + ' من ' + data.sectors.length + ' قطاعات — الصفر لا يعني غياب الخطر';
     }
+    var baseCnt = data.sectors.filter(function(s) { return s.confidence === 'baseline'; }).length;
+    if (baseCnt > 0 && natSub && noneCnt * 2 < data.sectors.length) {
+      natSub.textContent += ' — يتضمن خط أساس بنيوياً لـ ' + baseCnt + ' قطاعات';
+    }
   }
 
   // تحديث كرت الخطر الحرج
@@ -1260,7 +1264,8 @@ function applyData(data, isLive, failReason) {
       dominantEl.style.color = 'var(--text-muted)';
       dominantEl.innerHTML = shortName + ' <span style="font-size:0.85rem; font-weight:normal">(بلا بيانات وبائية حديثة)</span>';
     }
-    dominantSub.textContent = topSector.ports.split('—')[0] + ' — التهديد: ' + topSector.threat.split(' ')[0];
+    dominantSub.textContent = topSector.ports.split('—')[0] + ' — التهديد: ' + topSector.threat.split(' ')[0] +
+      (topSector.confidence === 'baseline' ? ' (خط أساس بنيوي)' : '');
     updateSOPMatrix(topSector.level, topSector);
   }
 
@@ -1321,7 +1326,7 @@ function applyData(data, isLive, failReason) {
         '<div class="sector-name">' + sec.name + '</div>' +
         '<div class="sector-ports">' + sec.ports + '</div>' +
         '<div style="font-size:0.75rem; color:' + (sec.level === 'red' ? 'var(--c-red)' : 'var(--accent)') + '; margin-top:2px;">التهديد: ' + sec.threat + '</div>' +
-        (sec.confidence === 'none' ? '<div style="font-size:0.7rem; color:var(--c-yellow); margin-top:2px;">⚠ لا توجد بيانات وبائية حديثة</div>' : '') +
+        sectorNote(sec) +
       '</div>' +
       '<span class="badge bg-' + sec.level + '">' + sec.score + '%</span>';
     sectorContainer.appendChild(item);
@@ -1346,6 +1351,32 @@ function applyData(data, isLive, failReason) {
   }).addTo(map);
 
   map.invalidateSize();
+}
+
+function escHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+function sectorNote(sec) {
+  var out = '';
+  if (sec.confidence === 'none') {
+    out += '<div style="font-size:0.7rem; color:var(--c-yellow); margin-top:2px;">⚠ لا توجد بيانات وبائية حديثة</div>';
+  } else if (sec.confidence === 'baseline') {
+    out += '<div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">خط أساس بنيوي — لا أخبار موثَّقة حديثة</div>';
+  }
+  var le = sec.latest_event;
+  if (le && le.title) {
+    var t = String(le.title);
+    if (t.length > 80) t = t.slice(0, 80) + '…';
+    out += '<div dir="auto" style="font-size:0.68rem; color:var(--text-muted); margin-top:2px;">آخر خبر (' +
+      escHtml(String(le.date || '').slice(0, 10)) + (le.verified ? '' : '، غير مؤكد') + '): ' +
+      escHtml(t) + ' — ' + escHtml(le.source || '') + '</div>';
+  } else {
+    out += '<div style="font-size:0.68rem; color:var(--text-muted); margin-top:2px;">لا أخبار تفشٍّ مرصودة حديثاً لهذه الدولة</div>';
+  }
+  return out;
 }
 
 async function loadEvents() {
