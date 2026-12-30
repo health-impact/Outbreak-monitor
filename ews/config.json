@@ -4,11 +4,6 @@
     "orange": 50,
     "red": 75
   },
-  "weights": {
-    "severity": 0.45,
-    "climate": 0.2,
-    "mobility": 0.35
-  },
   "manual_stale_days": 30,
   "sectors": [
     {
@@ -134,63 +129,72 @@
       "ar": "السودان",
       "en": "Sudan",
       "regex": "(?<!South )\\bSudan\\b",
-      "role": "sector"
+      "role": "sector",
+      "iso3": "SDN"
     },
     {
       "id": "TD",
       "ar": "تشاد",
       "en": "Chad",
       "regex": "\\bChad\\b",
-      "role": "sector"
+      "role": "sector",
+      "iso3": "TCD"
     },
     {
       "id": "NE",
       "ar": "النيجر",
       "en": "Niger",
       "regex": "\\bNiger\\b",
-      "role": "sector"
+      "role": "sector",
+      "iso3": "NER"
     },
     {
       "id": "TN",
       "ar": "تونس",
       "en": "Tunisia",
       "regex": "\\bTunisia\\b",
-      "role": "sector"
+      "role": "sector",
+      "iso3": "TUN"
     },
     {
       "id": "EG",
       "ar": "مصر",
       "en": "Egypt",
       "regex": "\\bEgypt\\b",
-      "role": "sector"
+      "role": "sector",
+      "iso3": "EGY"
     },
     {
       "id": "DZ",
       "ar": "الجزائر",
       "en": "Algeria",
       "regex": "\\bAlgeria\\b",
-      "role": "sector"
+      "role": "sector",
+      "iso3": "DZA"
     },
     {
       "id": "LY",
       "ar": "ليبيا",
       "en": "Libya",
       "regex": "\\bLibya\\b",
-      "role": "domestic"
+      "role": "domestic",
+      "iso3": "LBY"
     },
     {
       "id": "IT",
       "ar": "إيطاليا",
       "en": "Italy",
       "regex": "\\bItaly\\b",
-      "role": "watch"
+      "role": "watch",
+      "iso3": "ITA"
     },
     {
       "id": "MT",
       "ar": "مالطا",
       "en": "Malta",
       "regex": "\\bMalta\\b",
-      "role": "watch"
+      "role": "watch",
+      "iso3": "MLT"
     }
   ],
   "official_domains": [
@@ -226,5 +230,52 @@
     "official_warm_days": 180,
     "verified_hot_days": 14,
     "verified_warm_days": 45
+  },
+  "stats_indicators": {
+    "IMM-03": {
+      "code": "CHOLERA_0000000001"
+    },
+    "IMM-06": {
+      "code": "WHS3_62"
+    },
+    "IMM-11": {
+      "code": "WHS3_57"
+    },
+    "IMM-04": {
+      "name": "Diphtheria - number of reported cases"
+    },
+    "IMM-17": {
+      "name": "Pertussis - number of reported cases"
+    },
+    "IMM-01": {
+      "name": "Poliomyelitis - number of reported cases"
+    },
+    "WKL-17": {
+      "name": "Mumps - number of reported cases"
+    }
+  },
+  "stats_refresh_hours": 24,
+  "probability": {
+    "slope": 1.0,
+    "annualize_14d": 26,
+    "event_multipliers": {
+      "official_hot": 3.0,
+      "official_warm": 1.5,
+      "verified_hot": 2.0,
+      "verified_warm": 1.3
+    },
+    "baseline_factor": {
+      "1": 0.25,
+      "2": 0.5,
+      "3": 1.0
+    },
+    "screening_effectiveness": {
+      "SD": 0.0,
+      "TD": 0.0,
+      "NE": 0.0,
+      "TN": 0.0,
+      "EG": 0.0,
+      "DZ": 0.0
+    }
   }
 }
