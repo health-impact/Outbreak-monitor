@@ -11,6 +11,7 @@
 الأحداث غير المؤكدة تُعرض بوسم "غير مؤكد" ولا تدخل في حساب المؤشر.
 """
 import hashlib
+import os
 import html as htmllib
 import re
 import sys
@@ -150,17 +151,43 @@ def classify(text, dis_matchers, ctr_matchers):
     return codes[:3], ctrs[:3]
 
 
+def fetch_reliefweb(country_en, appname):
+    """ReliefWeb API (اختياري): يحتاج اسم تطبيق مسجّلاً مجاناً، ويُفعَّل بالسر RELIEFWEB_APPNAME."""
+    params = [("appname", appname), ("limit", "40"), ("sort[]", "date.created:desc"),
+              ("filter[field]", "country.name"), ("filter[value]", country_en),
+              ("query[value]", "cholera OR measles OR meningitis OR malaria OR diphtheria OR plague OR hemorrhagic OR outbreak OR epidemic"),
+              ("fields[include][]", "title"), ("fields[include][]", "url"),
+              ("fields[include][]", "date.created"), ("fields[include][]", "source.name")]
+    last = None
+    for i in range(2):
+        try:
+            r = requests.get("https://api.reliefweb.int/v2/reports", params=params, headers=HEADERS, timeout=TIMEOUT)
+            r.raise_for_status()
+            items = []
+            for d in r.json().get("data", []):
+                f = d.get("fields", {})
+                dt = _parse_date((f.get("date") or {}).get("created", ""))
+                src = (f.get("source") or [{}])[0].get("name", "ReliefWeb")
+                items.append({"title": strip_tags(f.get("title", "")), "link": f.get("url", ""), "date": dt,
+                              "summary": "", "source_name": src, "source_url": "https://reliefweb.int"})
+            return items
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(3)
+    raise last
+
+
 QUERY_TERMS = ('outbreak OR epidemic OR cholera OR measles OR meningitis OR malaria OR '
                '"hemorrhagic fever" OR diphtheria OR plague')
 
 
-def fetch_gdelt(country_en):
-    """GDELT DOC API: مجاني وبدون مفتاح ويعمل عادةً من خوادم CI."""
+def fetch_gdelt(names):
+    """GDELT DOC API: مجاني وبدون مفتاح. نجمع عدة دول في طلب واحد لتفادي خطأ 429."""
     import json as _json
-    q = f'{country_en} ({QUERY_TERMS}) sourcelang:english'
+    q = "(" + " OR ".join(names) + f") ({QUERY_TERMS}) sourcelang:english"
     url = ("https://api.gdeltproject.org/api/v2/doc/doc?query=" + quote_plus(q) +
-           "&mode=artlist&format=json&maxrecords=75&timespan=14d&sort=datedesc")
-    txt = _get_text(url, attempts=2, backoff=7)
+           "&mode=artlist&format=json&maxrecords=250&timespan=14d&sort=datedesc")
+    txt = _get_text(url, attempts=3, backoff=12)
     data = _json.loads(txt)
     items = []
     for a in data.get("articles", []):
@@ -175,14 +202,16 @@ def fetch_gdelt(country_en):
     return items
 
 
-def fetch_google(country_en):
+def fetch_google(names):
+    country_en = names[0]
     q = f'{country_en} ({QUERY_TERMS} OR "disease") when:14d'
     url = "https://news.google.com/rss/search?q=" + quote_plus(q) + "&hl=en&gl=US&ceid=US:en"
     return parse_feed(_get_text(url, attempts=2, backoff=3, browser=True))
 
 
-def fetch_bing(country_en):
+def fetch_bing(names):
     from urllib.parse import parse_qs
+    country_en = names[0]
     q = f'{country_en} ({QUERY_TERMS})'
     url = "https://www.bing.com/news/search?q=" + quote_plus(q) + "&format=rss&setlang=en"
     items = parse_feed(_get_text(url, attempts=2, backoff=3, browser=True))
@@ -196,10 +225,11 @@ def fetch_bing(country_en):
     return items
 
 
+# (الاسم، الدالة، الفاصل بالثواني بين الطلبات، حجم المجموعة من الدول في الطلب الواحد)
 PROVIDERS = {
-    "gdelt": ("أخبار (GDELT)", fetch_gdelt, 5.5),
-    "google": ("أخبار (Google News)", fetch_google, 1.5),
-    "bing": ("أخبار (Bing News)", fetch_bing, 1.5),
+    "gdelt": ("أخبار (GDELT)", fetch_gdelt, 10, 3),
+    "google": ("أخبار (Google News)", fetch_google, 1.5, 1),
+    "bing": ("أخبار (Bing News)", fetch_bing, 1.5, 1),
 }
 
 
@@ -224,19 +254,21 @@ def collect(cfg, registry, now, don_items=None):
                 "title": it["title"], "link": it.get("url") or "https://www.who.int/emergencies/disease-outbreak-news",
                 "date": it["date"], "summary": "", "source_name": "WHO", "source_url": "https://www.who.int"}))
 
-    # --- مزودو الأخبار (كلها تُجمع لزيادة فرص التحقق بمصدرين)
+    # --- مزودو الأخبار (كلها تُجمع لزيادة فرص التوثيق بمصدرين)
     wanted = news_cfg.get("providers") or (["gdelt", "google", "bing"] if news_cfg.get("google_news", True) else [])
     for pname in wanted:
         if pname not in PROVIDERS:
             continue
-        label, fn, gap = PROVIDERS[pname]
+        label, fn, gap, batch = PROVIDERS[pname]
+        groups = [countries[i:i + batch] for i in range(0, len(countries), batch)]
         ok, fail, consecutive, last_err = 0, 0, 0, None
-        for idx, c in enumerate(countries):
+        for idx, grp in enumerate(groups):
             if consecutive >= 3:  # قاطع دائرة: لا نضيّع الوقت إن كان المصدر محجوباً
-                fail += len(countries) - idx
+                fail += len(groups) - idx
                 break
+            names = [c["en"] for c in grp]
             try:
-                for it in fn(c["en"]):
+                for it in fn(names):
                     raw.append(("news", it))
                 ok += 1
                 consecutive = 0
@@ -244,9 +276,26 @@ def collect(cfg, registry, now, don_items=None):
                 fail += 1
                 consecutive += 1
                 last_err = f"{type(e).__name__}: {str(e)[:120]}"
-                print(f"تحذير: فشل {label} ({c['en']}) — {last_err}", file=sys.stderr)
+                print(f"تحذير: فشل {label} ({', '.join(names)}) — {last_err}", file=sys.stderr)
             time.sleep(gap)
         status.append({"name": label, "ok": ok > 0,
+                       "note": f"{ok}/{ok + fail} طلبات" + (f" — {last_err}" if last_err and not ok else "")})
+
+    # --- ReliefWeb (اختياري)
+    rw_app = os.environ.get("RELIEFWEB_APPNAME", "").strip()
+    if rw_app:
+        ok, fail, last_err = 0, 0, None
+        for c in countries:
+            try:
+                for it in fetch_reliefweb(c["en"], rw_app):
+                    raw.append(("official_feed", it))
+                ok += 1
+            except Exception as e:  # noqa: BLE001
+                fail += 1
+                last_err = f"{type(e).__name__}: {str(e)[:120]}"
+                print(f"تحذير: فشل ReliefWeb ({c['en']}) — {last_err}", file=sys.stderr)
+            time.sleep(1)
+        status.append({"name": "ReliefWeb", "ok": ok > 0,
                        "note": f"{ok}/{ok + fail} دول" + (f" — {last_err}" if last_err and not ok else "")})
 
     # --- خلاصات إضافية
