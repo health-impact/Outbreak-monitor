@@ -37,6 +37,8 @@ jobs:
           fi
 
       - name: Run Risk Engine
+        env:
+          RELIEFWEB_APPNAME: ${{ secrets.RELIEFWEB_APPNAME }}
         run: |
           set -e
           if [ -f "ews/pipeline.py" ]; then
