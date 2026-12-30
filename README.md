@@ -36,4 +36,6 @@ TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS
 • يُحدَّث كل ساعة: الطقس، إشعارات WHO DON، أخبار التفشي (Google News)، وأرقام كوليرا ECDC عند صدورها.
 • لا يُحتسب حدث إلا إذا كان من مصدر رسمي أو مؤكداً من مصدرين مستقلين؛ غير المؤكد يُعرض ولا يدخل في المؤشر.
 • أرقام الحالات الفعلية لغير الكوليرا تُدخل يدوياً في data/epi_manual.json (لا مصدر مجاني لحظي).
+• خط الأساس البنيوي (ews/baseline.json): أمراض متوطنة معروفة تعطي كل قطاع قيمة منخفضة خضراء دائماً، ويحل محلها الدليل الفعلي تلقائياً.
+• (اختياري) مصدر ReliefWeb الرسمي: سجّل اسم تطبيق مجاني ثم أضفه كسر RELIEFWEB_APPNAME.
 • لإضافة خلاصات RSS رسمية (مثل Africa CDC) ضعها في ews/config.json ← news.extra_feeds: {"name": "...", "url": "...", "official": true}.
