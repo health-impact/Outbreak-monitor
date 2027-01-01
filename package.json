@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
+    "sync": "node --input-type=module -e \"import { runLiveSync } from './ews/sync.js'; const r = await runLiveSync({ intervalMinutes: 30 }); console.log('Synced:', r.risk.updated_at, 'national:', r.risk.national_score, 'diseases:', r.risk.diseases_live.length);\"",
     "build": "node --check server.js && node --check ews/sync.js",
     "lint": "node --check server.js && node --check ews/sync.js"
   },

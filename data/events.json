@@ -1,53 +1,21 @@
 {
-  "updated_at": "2026-12-30T14:00:22.193Z",
+  "updated_at": "2027-01-01T14:23:12.373Z",
   "events": [
     {
-      "id": "cf360c41468d",
-      "date": "2026-12-25T12:39:00.000Z",
-      "country_id": "IT",
-      "country": "إيطاليا",
+      "id": "64420afff11e",
+      "date": "2026-12-24T02:16:16.000Z",
+      "country_id": "MT",
+      "country": "مالطا",
       "role": "watch",
       "disease_code": "WKL-29",
       "disease": "كوفيد-19",
       "tier": "weekly",
-      "title": "Two countries, two coronaviruses: Italy records over 4,500 COVID cases, MERS resurfaces in China as 2026 draws to close - WION",
-      "source": "WION",
-      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOYTlaN045N2tsaXFIcW5qQ2RPaE1ycVNFRW1Jd0p6dTZ5bkxMNmNFZF9ocW5sTkcyMG5LcGJSMDJWbUlKQ2ZLdlp0cHBBYjNPcUZHQkxIakRUbnQ0OERqeHpIbnhWS0o1bE9pU2pjQTdsa1NTOXFiRWllXzhuNkhSQm1ZZXlVRnkwd0x4WF9aZ3BOelA0X3lCN1ZibE0yN1Nic1VVNERxWC1DUG9ZSGtkMGZVN2RGUHk0ekVBbGxqNFdWaWw0eVdIa3RQZnc3NXowRUYySXMxempZRVFuUEhhTXNFaGkxclNocldkMzdrVFRMd9IB9wFBVV95cUxQSkJFeW5tU28wYnBuaVdmczA4bkpqSDM4TVlmMGVPcThqY0NoVlNVWGVnN3RjVVMxUXprSzhZd3ZKQXJPX3BRSUNBb2FCblR0bmZ0dENMYktOT1BTdGpUVUphYmJQamc4eXdFVjJkTldITEE5SFhjTVZ3T3VicUpJVmZmVkpoYVcxMXZ0Nkl3NFlpanVUcWVCUV8ydmJuTGpoSTdBR3lKTVMzckt6NFROUk03RUVoZ3FkLWFDT2x6cC1nVHM0emZ0bzF2Znpzc2kyT2tpWTFhRGtmenVlNU9rYVFFSFVhOWlaZGdneHZqd0RaZlVHMjVj?oc=5",
+      "title": "COVID-19 update: 1 new case reported in Malta - GuideMeMalta",
+      "source": "GuideMeMalta",
+      "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNSkFHZHFibXFtY3otTWtUcmFFNnNnb19icjlJTUl4blJSaDZFWm5HeVZlRGF2bzhZcmtPZW1BcC1rTVlxUkpTa1p1QVNOZ2M1bWlDbkZhbUgwdGMxaVRMc3NxZWwxc1BVVEliN1JyTFdzTmlfRW5rRG1xbTdYTk1zd1NPUGY4WHlCU2F4eWY1a19kbzRCSi12TDIxMUZqWFgwcmNIaExvVkNFNmItQlZIM25jTm8xTGFpX0N3bk82d0RCaEVTRW92UjVRNFNDR1k5MlBKX2duenI5d1l5VlBWemUwY3BEXzdoeXBQcHdQLVZjZjNp?oc=5",
       "official": false,
-      "sources_count": 4,
-      "verified": true
-    },
-    {
-      "id": "57526574c144",
-      "date": "2026-12-25T09:35:00.000Z",
-      "country_id": "IT",
-      "country": "إيطاليا",
-      "role": "watch",
-      "disease_code": "WKL-29",
-      "disease": "كوفيد-19",
-      "tier": "weekly",
-      "title": "Nearly 900 hospitalised as COVID-19 surges in Italy - bdnews24.com",
-      "source": "bdnews24.com",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5CUHdKakU4SWs4cURpdmx1R2JpbUZtLUdqbi1vcDZXZ3o5ZjZaSDdHdlZ0U0VBS05DY2RWNkhucGJxWlVldW42cmo2ZDdrVjA?oc=5",
-      "official": false,
-      "sources_count": 4,
-      "verified": true
-    },
-    {
-      "id": "86aef7ab16e8",
-      "date": "2026-12-24T14:15:12.000Z",
-      "country_id": "IT",
-      "country": "إيطاليا",
-      "role": "watch",
-      "disease_code": "WKL-29",
-      "disease": "كوفيد-19",
-      "tier": "weekly",
-      "title": "Italy’s Covid-19 surge puts spotlight on respiratory infections, doctors advise vigilance - BusinessLine",
-      "source": "BusinessLine",
-      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPNlFmb01DclJUUHN0TWE0Skl6OXpHRlpObHpyRDFvVXI0Vmo5ZGhGZE03MmFxVmxGTU9xbmxNNGtNU0xQZ0ZGSnh4WUQwX0R1OTdhOGx3U1NOaUhQQWFfNGVCMnRIVWVrLXM1VjBwRkFjbndaZVIxM0h4X01IYlhKMjg3QlZxdWZabUw4WEJidVJsNDU4NE05OXZGc25mN24zR05WYnZiRTlpOXpiX3FwalQ3YkJ2Uy02cDlzV1BaTFJleUlUTmZnaHgwNjNrTDBNNFVsRURLbE80NGJLaDFXdW1hRdIB6gFBVV95cUxOZ2hBZDU3UVV0WGNmZDZoWDk1aU5BS3MtSXdqMEZKckJZUXJHemF5ajV1WnlMMzhEN3U1Tm41Y3dYRU52MXoyR1RSSC1TRnFZZm9NVTVpa2RHcE9Eai00ZVR0NXQtXzkwbWMweTZGNmFGU1JzcWRqT2M3UjZfeWNNV1ZFbjFPdWtKVHQ2RmtnbE1FOUl2ejRXaGZqelFWalNPYk9SMG51REJWMHh0WDFCOUhNSmt1NE5RMllkbWdXX2o3OVRKM2NUSnVZRTJ5ckQ1Wk1qaF9Xcm9MaWxYRmlhLVNBY2p6RWEzV0E?oc=5",
-      "official": false,
-      "sources_count": 4,
-      "verified": true
+      "sources_count": 1,
+      "verified": false
     },
     {
       "id": "934d486df5bb",
@@ -62,8 +30,8 @@
       "source": "Anadolu Ajansı",
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOdUl0alVkVEtoYW5RX2o0OTdkZ3VycHNzQWNoYTBkMkxHMFZjWmt3SFRueEhHNWFXcnBJdmdpMnRxbWExakFVSnZvS1hBQUZ1ZGZlcXMtb1J2ZzdCQ0hmNDJibnRIRDB4WDJoT012YU9nS3NPdV8teURtaTQ5alFnaF9wUHBQYjRvRFdJUWVNWXQ5bHdWNzI0?oc=5",
       "official": false,
-      "sources_count": 4,
-      "verified": true
+      "sources_count": 1,
+      "verified": false
     },
     {
       "id": "ccd08a69f1c6",

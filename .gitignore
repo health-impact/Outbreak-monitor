@@ -1,4 +1,17 @@
-__pycache__/
-*.pyc
-.DS_Store
+# Dependencies
+node_modules/
 
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & temp files
+*.log
+npm-debug.log*
+tmp/
+.cache/
+
+# OS files
+.DS_Store
+Thumbs.db

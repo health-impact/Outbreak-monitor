@@ -21,8 +21,7 @@
         24.18,
         23.3
       ],
-      "mobility": 0.5,
-      "ecdc_name": "Sudan"
+      "mobility": 0.5
     },
     {
       "id": "TD",
@@ -39,8 +38,7 @@
         24.93,
         14.64
       ],
-      "mobility": 0.5,
-      "ecdc_name": "Chad"
+      "mobility": 0.5
     },
     {
       "id": "NE",
@@ -56,8 +54,7 @@
         24.96,
         10.18
       ],
-      "mobility": 0.5,
-      "ecdc_name": "Niger"
+      "mobility": 0.5
     },
     {
       "id": "TN",
@@ -73,8 +70,7 @@
         33.15,
         11.57
       ],
-      "mobility": 0.5,
-      "ecdc_name": "Tunisia"
+      "mobility": 0.5
     },
     {
       "id": "EG",
@@ -91,8 +87,7 @@
         31.58,
         25.05
       ],
-      "mobility": 0.5,
-      "ecdc_name": "Egypt"
+      "mobility": 0.5
     },
     {
       "id": "DZ",
@@ -108,21 +103,9 @@
         30.13,
         9.5
       ],
-      "mobility": 0.5,
-      "ecdc_name": "Algeria"
+      "mobility": 0.5
     }
   ],
-  "ecdc_codes": [
-    "IMM-03"
-  ],
-  "ecdc_stale_days": 60,
-  "alerts": {
-    "mode": "auto",
-    "min_level": "yellow",
-    "cooldown_hours": 24,
-    "max_data_age_hours": 3,
-    "site_url": "https://health-impact.github.io/Outbreak-monitor1/"
-  },
   "countries": [
     {
       "id": "SD",
@@ -217,65 +200,12 @@
     "verify_min_sources": 2,
     "official_max_days": 180,
     "news_max_days": 45,
-    "store_items": 80,
-    "extra_feeds": [],
-    "providers": [
-      "gdelt",
-      "google",
-      "bing"
-    ]
+    "store_items": 80
   },
   "event_signals": {
     "official_hot_days": 60,
     "official_warm_days": 180,
     "verified_hot_days": 14,
     "verified_warm_days": 45
-  },
-  "stats_indicators": {
-    "IMM-03": {
-      "code": "CHOLERA_0000000001"
-    },
-    "IMM-06": {
-      "code": "WHS3_62"
-    },
-    "IMM-11": {
-      "code": "WHS3_57"
-    },
-    "IMM-04": {
-      "name": "Diphtheria - number of reported cases"
-    },
-    "IMM-17": {
-      "name": "Pertussis - number of reported cases"
-    },
-    "IMM-01": {
-      "name": "Poliomyelitis - number of reported cases"
-    },
-    "WKL-17": {
-      "name": "Mumps - number of reported cases"
-    }
-  },
-  "stats_refresh_hours": 24,
-  "probability": {
-    "slope": 1.0,
-    "annualize_14d": 26,
-    "event_multipliers": {
-      "official_hot": 3.0,
-      "official_warm": 1.5,
-      "verified_hot": 2.0,
-      "verified_warm": 1.3
-    },
-    "baseline_factor": {
-      "1": 0.25,
-      "2": 0.5,
-      "3": 1.0
-    },
-    "screening_effectiveness": {
-      "SD": 0.0,
-      "TD": 0.0,
-      "NE": 0.0,
-      "TN": 0.0,
-      "EG": 0.0,
-      "DZ": 0.0
-    }
   }
 }
