@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T14:23:12.373Z",
+  "updated_at": "2027-01-01T14:25:35.336Z",
   "national_score": 15.8,
   "national_max": {
     "id": "TD",
@@ -26,37 +26,37 @@
     {
       "name": "Open-Meteo",
       "status": "ok",
-      "last_sync": "2027-01-01 14:23 UTC",
+      "last_sync": "2027-01-01 14:25 UTC",
       "note": "6/6 قطاعات"
     },
     {
       "name": "WHO GHO",
       "status": "ok",
-      "last_sync": "2027-01-01 14:23 UTC",
+      "last_sync": "2027-01-01 14:25 UTC",
       "note": "8/8 مؤشرات رسمية"
     },
     {
       "name": "WHO DON",
       "status": "ok",
-      "last_sync": "2027-01-01 14:23 UTC",
+      "last_sync": "2027-01-01 14:25 UTC",
       "note": "1 إشعار مطابق لدول الرصد"
     },
     {
       "name": "أخبار (Google News)",
       "status": "ok",
-      "last_sync": "2027-01-01 14:23 UTC",
+      "last_sync": "2027-01-01 14:25 UTC",
       "note": "9/9 دول"
     },
     {
       "name": "أخبار (Bing News)",
       "status": "ok",
-      "last_sync": "2027-01-01 14:23 UTC",
+      "last_sync": "2027-01-01 14:25 UTC",
       "note": "9/9 دول"
     },
     {
       "name": "إدخال يدوي",
       "status": "idle",
-      "last_sync": "2027-01-01 14:23 UTC",
+      "last_sync": "2027-01-01 14:25 UTC",
       "note": "اختياري — لا توجد إدخالات حالياً"
     }
   ],
@@ -712,17 +712,17 @@
           "incidence_per_100k": null
         },
         {
-          "code": "IMM-17",
-          "disease": "الشاهوق (السعال الديكي)",
-          "year": 2025,
+          "code": "WKL-17",
+          "disease": "النكاف",
+          "year": 2021,
           "annual_cases": 0,
           "incidence_per_1k": null,
           "incidence_per_100k": null
         },
         {
-          "code": "WKL-17",
-          "disease": "النكاف",
-          "year": 2021,
+          "code": "IMM-17",
+          "disease": "الشاهوق (السعال الديكي)",
+          "year": 2025,
           "annual_cases": 0,
           "incidence_per_1k": null,
           "incidence_per_100k": null
